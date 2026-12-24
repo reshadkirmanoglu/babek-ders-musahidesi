@@ -6,6 +6,10 @@
   <meta name="theme-color" content="#121212" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ARTİ Müşahidə" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
   <title>Babək RTŞ • ARTİ Dərs Müşahidəsi Sistemi (36 Məktəb)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
@@ -1232,7 +1236,7 @@
     // =========================================================================
     // LOGIN & REGISTRATION SCREEN (Green Deck Dark-First Minimalist Architecture)
     // =========================================================================
-    function LoginScreen({ onLogin, isAdminRoute = false }) {
+    function LoginScreen({ onLogin, isAdminRoute = false, canInstall = false, onInstall }) {
       const configured = isSupabaseConfigured();
       const [authTab, setAuthTab] = useState("login"); // login | register
       const [selectedRole, setSelectedRole] = useState(isAdminRoute ? "rts_mudir" : "direktor");
@@ -1622,8 +1626,20 @@
               )}
             </div>
 
-            <div className="text-center text-[11px] text-[#A7A7A7]">
-              Rəsmi Elektron Monitorinq Sistemi • ARTİ Rubrik Standartı
+            <div className="text-center space-y-2">
+              {canInstall && (
+                <button
+                  type="button"
+                  onClick={onInstall}
+                  className="gd-btn-secondary !h-9 !px-5 !text-xs font-bold uppercase tracking-wider gap-2"
+                >
+                  <Icon name="download" size={14} />
+                  <span>Tətbiqi Yüklə (PWA)</span>
+                </button>
+              )}
+              <div className="text-[11px] text-[#A7A7A7]">
+                Rəsmi Elektron Monitorinq Sistemi • ARTİ Rubrik Standartı
+              </div>
             </div>
           </div>
         </div>
@@ -1714,6 +1730,7 @@
       const isAdminRoute = window.location.pathname.toLowerCase().startsWith("/admin");
       const [user, setUser] = useState(null);
       const [sessionLoading, setSessionLoading] = useState(() => isSupabaseConfigured());
+      const [installPrompt, setInstallPrompt] = useState(null);
       const [observations, setObservations] = useState([]);
       const [tab, setTab] = useState("center"); // center | overview | new | list
       const [chartMode, setChartMode] = useState("criteria"); // criteria | trend
@@ -1752,6 +1769,33 @@
       };
 
       const availableGrades = useMemo(() => getGradesForSchool(user?.school_id), [user]);
+
+      useEffect(() => {
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker.register("/sw.js").catch(() => {});
+        }
+        const onBeforeInstall = (e) => {
+          e.preventDefault();
+          setInstallPrompt(e);
+        };
+        const onInstalled = () => setInstallPrompt(null);
+        window.addEventListener("beforeinstallprompt", onBeforeInstall);
+        window.addEventListener("appinstalled", onInstalled);
+        return () => {
+          window.removeEventListener("beforeinstallprompt", onBeforeInstall);
+          window.removeEventListener("appinstalled", onInstalled);
+        };
+      }, []);
+
+      const handleInstallApp = async () => {
+        if (!installPrompt) return;
+        installPrompt.prompt();
+        const choice = await installPrompt.userChoice;
+        if (choice?.outcome === "accepted") {
+          setInstallPrompt(null);
+          showToast("Tətbiq cihazınıza quraşdırıldı.");
+        }
+      };
 
       useEffect(() => {
         if (!isSupabaseConfigured()) return;
@@ -2091,7 +2135,7 @@
       }
 
       if (!user) {
-        return <LoginScreen onLogin={setUser} isAdminRoute={isAdminRoute} />;
+        return <LoginScreen onLogin={setUser} isAdminRoute={isAdminRoute} canInstall={!!installPrompt} onInstall={handleInstallApp} />;
       }
 
       const currentSchoolObj = getSchoolObj(user.school_id);
@@ -2636,8 +2680,18 @@
                       )}
                     </div>
 
-                    {/* User Pill + Logout */}
+                    {/* User Pill + Install + Logout */}
                     <div className="flex items-center gap-2.5 shrink-0">
+                      {installPrompt && (
+                        <button
+                          type="button"
+                          onClick={handleInstallApp}
+                          className="gd-btn-secondary !px-4 !h-9 !text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"
+                        >
+                          <Icon name="download" size={14} />
+                          <span className="hidden sm:inline">TƏTBİQİ YÜKLƏ</span>
+                        </button>
+                      )}
                       <div className="hidden sm:flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 rounded-full bg-[#181818]">
                         <div className="w-7 h-7 rounded-full bg-[#282828] text-white text-xs font-bold flex items-center justify-center">
                           {(user.full_name || "İ")[0].toUpperCase()}
