@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="az">
+<html lang="az" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#121212" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Babək RTŞ • ARTİ Dərs Müşahidəsi Sistemi (36 Məktəb)</title>
@@ -15,124 +15,149 @@
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-primary: #121212;
+      --surface-card: #1E1E1E;
+      --surface-hover: #252525;
+      --border-subtle: #2C2C2E;
+      --accent-cyan: #00E5FF;
+      --accent-red: #FF453A;
+      --accent-green: #32D74B;
+      --accent-green-area: #30D158;
+      --alert-bg: #3A1C1C;
+      --text-primary: #FFFFFF;
+      --text-secondary: #98989D;
+    }
+
     * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
-    body {
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    html, body {
+      background-color: #121212;
+      color: #FFFFFF;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
       margin: 0;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
-    @keyframes floatSlow {
-      0%, 100% { transform: translate(0px, 0px) scale(1); }
-      50% { transform: translate(28px, -22px) scale(1.07); }
-    }
-    @keyframes floatSlow2 {
-      0%, 100% { transform: translate(0px, 0px) scale(1); }
-      50% { transform: translate(-26px, 24px) scale(1.09); }
-    }
-    .orb-1 { animation: floatSlow 16s ease-in-out infinite; }
-    .orb-2 { animation: floatSlow2 20s ease-in-out infinite; }
 
-    /* Ultra-Premium Dark Surface (Linear / Vercel / Apple Pro) */
-    .glass-dark {
-      background: linear-gradient(180deg, rgba(17, 24, 39, 0.78) 0%, rgba(11, 15, 28, 0.86) 100%);
-      backdrop-filter: blur(28px) saturate(160%);
-      -webkit-backdrop-filter: blur(28px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    .font-mono-kpi {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Ultra-Premium Light Surface (Stripe / Apple Crisp White) */
-    .glass-light {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid rgba(226, 232, 240, 0.95);
-      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+    .wv-bg-grid {
+      background-color: #121212;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
     }
 
-    /* High-contrast adaptive utility classes for light mode visibility */
-    .theme-light .btn-indigo-soft {
-      background: #eef2ff !important;
-      color: #4338ca !important;
-      border-color: #c7d2fe !important;
+    .wv-card {
+      background-color: #1E1E1E;
+      border: 1px solid #2C2C2E;
+      border-radius: 16px;
+      padding: 20px;
     }
-    .theme-light .btn-indigo-soft:hover {
-      background: #e0e7ff !important;
-      color: #3730a3 !important;
+
+    .wv-card-flush {
+      background-color: #1E1E1E;
+      border: 1px solid #2C2C2E;
+      border-radius: 16px;
     }
-    .theme-light .btn-blue-soft {
-      background: #eff6ff !important;
-      color: #1d4ed8 !important;
-      border-color: #bfdbfe !important;
+
+    .wv-alert {
+      background-color: #3A1C1C;
+      color: #FF453A;
+      border-left: 4px solid #FF453A;
+      border-radius: 12px;
     }
-    .theme-light .btn-blue-soft:hover {
-      background: #dbeafe !important;
-      color: #1e40af !important;
+
+    .wv-input {
+      width: 100%;
+      background-color: #121212;
+      border: 1px solid #2C2C2E;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      color: #FFFFFF;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .theme-light .btn-emerald-soft {
-      background: #ecfdf5 !important;
-      color: #047857 !important;
-      border-color: #a7f3d0 !important;
+    .wv-input::placeholder {
+      color: #636366;
     }
-    .theme-light .btn-emerald-soft:hover {
-      background: #d1fae5 !important;
-      color: #065f46 !important;
+    .wv-input:focus {
+      border-color: #00E5FF;
+      box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.16);
     }
-    .theme-light .btn-amber-soft {
-      background: #fffbeb !important;
-      color: #b45309 !important;
-      border-color: #fde68a !important;
+
+    .wv-btn-primary {
+      background-color: #00E5FF;
+      color: #121212;
+      font-weight: 700;
+      border-radius: 12px;
+      transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
     }
-    .theme-light .btn-amber-soft:hover {
-      background: #fef3c7 !important;
+    .wv-btn-primary:hover:not(:disabled) {
+      background-color: #33ECFF;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.25);
     }
-    .theme-light .btn-red-soft {
-      background: #fef2f2 !important;
-      color: #b91c1c !important;
-      border-color: #fecaca !important;
+    .wv-btn-primary:active:not(:disabled) {
+      transform: scale(0.99);
     }
-    .theme-light .btn-red-soft:hover {
-      background: #fee2e2 !important;
+    .wv-btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
-    .theme-light .btn-neutral-soft {
-      background: #f1f5f9 !important;
-      color: #334155 !important;
-      border-color: #cbd5e1 !important;
+
+    .wv-btn-secondary {
+      background-color: #252525;
+      color: #FFFFFF;
+      border: 1px solid #2C2C2E;
+      border-radius: 12px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
-    .theme-light .btn-neutral-soft:hover {
-      background: #e2e8f0 !important;
-      color: #0f172a !important;
+    .wv-btn-secondary:hover {
+      background-color: #2C2C2E;
+      border-color: #3A3A3C;
     }
-    .theme-light .card-inner {
-      background: #f8fafc !important;
-      border-color: #e2e8f0 !important;
+
+    .wv-table tbody tr {
+      border-bottom: 1px solid #2C2C2E;
+      transition: background-color 0.12s ease;
     }
-    .theme-light .table-head {
-      background: #f1f5f9 !important;
-      color: #475569 !important;
+    .wv-table tbody tr:last-child {
+      border-bottom: none;
     }
-    .theme-light .table-divide > :not([hidden]) ~ :not([hidden]) {
-      border-color: #e2e8f0 !important;
+    .wv-table tbody tr:hover {
+      background-color: #252525;
     }
-    .theme-light .text-accent-blue { color: #2563eb !important; }
-    .theme-light .text-accent-emerald { color: #059669 !important; }
-    .theme-light .text-accent-amber { color: #d97706 !important; }
-    .theme-light .text-accent-indigo { color: #4f46e5 !important; }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .live-dot {
+      animation: pulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
 
     /* Custom subtle scrollbars */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+    ::-webkit-scrollbar-track { background: #121212; }
+    ::-webkit-scrollbar-thumb { background: #2C2C2E; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #48484A; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+    select option {
+      background-color: #1E1E1E;
+      color: #FFFFFF;
+    }
+
     @media print {
-      body { background: #ffffff !important; color: #000000 !important; }
+      html, body { background: #ffffff !important; color: #000000 !important; }
       .no-print { display: none !important; }
       .print-only { display: block !important; }
       .print-break-inside { break-inside: avoid; }
@@ -868,25 +893,96 @@
     };
 
     // =========================================================================
-    // CIRCULAR SCORE RING (SVG)
+    // TECHNICAL SVG ICON SET (WattVision Style — Clean Stroke Icons)
     // =========================================================================
-    function ScoreRing({ score, max = 100, size = 62, dark }) {
-      const pct = Math.round((score / max) * 100);
+    const Icon = ({ name, size = 16, className = "" }) => {
+      const p = {
+        width: size,
+        height: size,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 1.85,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        className: `shrink-0 ${className}`
+      };
+      switch (name) {
+        case "bolt":
+          return <svg {...p}><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>;
+        case "gauge":
+          return <svg {...p}><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>;
+        case "activity":
+          return <svg {...p}><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>;
+        case "alert":
+          return <svg {...p}><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>;
+        case "checkCircle":
+          return <svg {...p}><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>;
+        case "check":
+          return <svg {...p}><polyline points="20 6 9 17 4 12"/></svg>;
+        case "building":
+          return <svg {...p}><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>;
+        case "user":
+          return <svg {...p}><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>;
+        case "phone":
+          return <svg {...p}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>;
+        case "shield":
+          return <svg {...p}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>;
+        case "plus":
+          return <svg {...p}><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>;
+        case "folder":
+          return <svg {...p}><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>;
+        case "download":
+          return <svg {...p}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>;
+        case "printer":
+          return <svg {...p}><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>;
+        case "fileText":
+          return <svg {...p}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>;
+        case "eye":
+          return <svg {...p}><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>;
+        case "edit":
+          return <svg {...p}><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>;
+        case "trash":
+          return <svg {...p}><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>;
+        case "search":
+          return <svg {...p}><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>;
+        case "logout":
+          return <svg {...p}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>;
+        case "sliders":
+          return <svg {...p}><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>;
+        case "qr":
+          return <svg {...p}><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14h1v4h-4v-1M14 20h7"/></svg>;
+        case "chevronDown":
+          return <svg {...p}><polyline points="6 9 12 15 18 9"/></svg>;
+        case "x":
+          return <svg {...p}><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>;
+        case "arrowRight":
+          return <svg {...p}><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>;
+        default:
+          return null;
+      }
+    };
+
+    // =========================================================================
+    // CIRCULAR SCORE RING (SVG — WattVision Telemetry Tokens)
+    // =========================================================================
+    function ScoreRing({ score, max = 100, size = 64 }) {
+      const pct = Math.min(100, Math.max(0, Math.round((score / max) * 100)));
       const r = (size - 10) / 2;
       const circ = 2 * Math.PI * r;
       const offset = circ - (pct / 100) * circ;
-      const color = pct >= 80 ? "#22c55e" : pct >= 60 ? "#3b82f6" : pct >= 40 ? "#f59e0b" : "#ef4444";
+      const color = pct >= 80 ? "#32D74B" : pct >= 65 ? "#00E5FF" : "#FF453A";
 
       return (
-        <div className="relative flex items-center justify-center" style={{ width: size, height: size }}>
+        <div className="relative flex items-center justify-center shrink-0" style={{ width: size, height: size }}>
           <svg width={size} height={size} className="-rotate-90">
             <circle
               cx={size / 2}
               cy={size / 2}
               r={r}
               fill="none"
-              stroke={dark ? "rgba(255,255,255,0.12)" : "rgba(15,23,42,0.1)"}
-              strokeWidth="5"
+              stroke="#2C2C2E"
+              strokeWidth="4.5"
             />
             <circle
               cx={size / 2}
@@ -894,32 +990,204 @@
               r={r}
               fill="none"
               stroke={color}
-              strokeWidth="5"
+              strokeWidth="4.5"
               strokeDasharray={circ}
               strokeDashoffset={offset}
               strokeLinecap="round"
-              style={{ transition: "stroke-dashoffset 0.4s ease" }}
+              style={{ transition: "stroke-dashoffset 0.35s ease" }}
             />
           </svg>
-          <div className="absolute text-center leading-tight">
-            <div className="text-xs font-bold">{score}</div>
-            <div className="text-[9px] opacity-60">/{max}</div>
+          <div className="absolute text-center leading-none">
+            <div className="font-mono-kpi text-sm font-bold text-white">{score}</div>
+            <div className="font-mono-kpi text-[9px] text-[#98989D] mt-0.5">/{max}</div>
           </div>
         </div>
       );
     }
 
     // =========================================================================
-    // TƏKMİLLƏŞDİRİLMİŞ GİRİŞ VƏ QEYDİYYAT EKRANI (UTİS + ŞİFRƏ + SİMA İMZA)
+    // SMOOTH SVG AREA CHART (WattVision: #00E5FF stroke, #30D158 gradient, #2C2C2E grid)
     // =========================================================================
-    function LoginScreen({ onLogin, dark, setDark }) {
+    function AreaTrendChart({ data, maxVal = 4, unit = "/ 4.0", emptyText = "Qrafik üçün məlumat yoxdur." }) {
+      const [hoveredIdx, setHoveredIdx] = useState(null);
+
+      if (!data || data.length === 0) {
+        return (
+          <div className="h-60 flex flex-col items-center justify-center text-[#98989D] border border-dashed border-[#2C2C2E] rounded-xl text-xs gap-2">
+            <Icon name="activity" size={22} className="text-[#98989D]/60" />
+            <span>{emptyText}</span>
+          </div>
+        );
+      }
+
+      const W = 720;
+      const H = 236;
+      const padL = 42;
+      const padR = 18;
+      const padT = 18;
+      const padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const coords = data.map((d, i) => {
+        const x = data.length === 1 ? padL + plotW / 2 : padL + (i / (data.length - 1)) * plotW;
+        const clamped = Math.max(0, Math.min(maxVal, Number(d.value) || 0));
+        const y = padT + plotH - (clamped / maxVal) * plotH;
+        return { x, y, ...d, value: clamped };
+      });
+
+      // Smooth cubic bezier path
+      const buildSmoothPath = (pts) => {
+        if (pts.length === 1) return `M ${pts[0].x} ${pts[0].y}`;
+        let d = `M ${pts[0].x} ${pts[0].y}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[i === 0 ? i : i - 1];
+          const p1 = pts[i];
+          const p2 = pts[i + 1];
+          const p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+          const cp1x = p1.x + (p2.x - p0.x) / 6;
+          const cp1y = Math.max(padT, Math.min(padT + plotH, p1.y + (p2.y - p0.y) / 6));
+          const cp2x = p2.x - (p3.x - p1.x) / 6;
+          const cp2y = Math.max(padT, Math.min(padT + plotH, p2.y - (p3.y - p1.y) / 6));
+          d += ` C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${p2.x} ${p2.y}`;
+        }
+        return d;
+      };
+
+      const linePath = buildSmoothPath(coords);
+      const areaPath =
+        coords.length > 1
+          ? `${linePath} L ${coords[coords.length - 1].x} ${padT + plotH} L ${coords[0].x} ${padT + plotH} Z`
+          : "";
+
+      const yTicks = [0, 0.25, 0.5, 0.75, 1].map((t) => ({
+        val: maxVal === 4 ? (t * 4).toFixed(1) : Math.round(t * maxVal),
+        y: padT + plotH - t * plotH
+      }));
+
+      const activePoint = hoveredIdx !== null ? coords[hoveredIdx] : null;
+      const gradId = `wvAreaGrad_${maxVal}`;
+
+      return (
+        <div className="relative w-full">
+          {activePoint && (
+            <div className="mb-2 px-3 py-1.5 rounded-lg bg-[#121212] border border-[#2C2C2E] flex items-center justify-between gap-3 text-xs">
+              <span className="text-[#98989D] truncate">{activePoint.fullLabel || activePoint.label}</span>
+              <span className="font-mono-kpi font-bold text-[#00E5FF] shrink-0">
+                {maxVal === 4 ? activePoint.value.toFixed(2) : activePoint.value} {unit}
+              </span>
+            </div>
+          )}
+          <div className="w-full overflow-x-auto no-scrollbar">
+            <svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[420px] h-auto select-none">
+              <defs>
+                <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#00E5FF" stopOpacity="0.28" />
+                  <stop offset="55%" stopColor="#30D158" stopOpacity="0.14" />
+                  <stop offset="100%" stopColor="#1E1E1E" stopOpacity="0.0" />
+                </linearGradient>
+              </defs>
+
+              {/* Horizontal #2C2C2E Gridlines */}
+              {yTicks.map((tk, i) => (
+                <g key={i}>
+                  <line
+                    x1={padL}
+                    y1={tk.y}
+                    x2={W - padR}
+                    y2={tk.y}
+                    stroke="#2C2C2E"
+                    strokeWidth="1"
+                    strokeDasharray={i === 0 ? "none" : "3 3"}
+                  />
+                  <text
+                    x={padL - 8}
+                    y={tk.y + 4}
+                    textAnchor="end"
+                    fill="#98989D"
+                    fontSize="10"
+                    className="font-mono-kpi"
+                  >
+                    {tk.val}
+                  </text>
+                </g>
+              ))}
+
+              {/* Area Fill */}
+              {areaPath && <path d={areaPath} fill={`url(#${gradId})`} />}
+
+              {/* Primary Cyan Curve */}
+              <path
+                d={linePath}
+                fill="none"
+                stroke="#00E5FF"
+                strokeWidth="2.25"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+
+              {/* Data Points + X Labels */}
+              {coords.map((pt, idx) => {
+                const isHover = hoveredIdx === idx;
+                const isLow = (pt.value / maxVal) < 0.65 && pt.value > 0;
+                const dotColor = isLow ? "#FF453A" : "#00E5FF";
+                return (
+                  <g
+                    key={idx}
+                    className="cursor-pointer"
+                    onMouseEnter={() => setHoveredIdx(idx)}
+                    onMouseLeave={() => setHoveredIdx(null)}
+                    onClick={() => setHoveredIdx(idx === hoveredIdx ? null : idx)}
+                  >
+                    {isHover && (
+                      <line
+                        x1={pt.x}
+                        y1={padT}
+                        x2={pt.x}
+                        y2={padT + plotH}
+                        stroke="#2C2C2E"
+                        strokeWidth="1"
+                      />
+                    )}
+                    <circle
+                      cx={pt.x}
+                      cy={pt.y}
+                      r={isHover ? 6 : 3.5}
+                      fill="#121212"
+                      stroke={dotColor}
+                      strokeWidth={isHover ? 2.5 : 2}
+                    />
+                    <circle cx={pt.x} cy={pt.y} r="14" fill="transparent" />
+                    <text
+                      x={pt.x}
+                      y={H - 10}
+                      textAnchor="middle"
+                      fill={isHover ? "#FFFFFF" : "#98989D"}
+                      fontSize="10"
+                      className="font-mono-kpi"
+                    >
+                      {pt.label}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // GİRİŞ VƏ QEYDİYYAT EKRANI (WattVision Power BI Aesthetic)
+    // =========================================================================
+    function LoginScreen({ onLogin }) {
       const configured = isSupabaseConfigured();
       const [authTab, setAuthTab] = useState("login"); // login | register | sima
-      const [selectedRole, setSelectedRole] = useState("direktor"); // direktor | ders_mudiri | rts_mudir
+      const [selectedRole, setSelectedRole] = useState("direktor");
       const [selectedSchool, setSelectedSchool] = useState(() => localStorage.getItem("babek_last_school") || "cehri_2");
       const [schoolSearch, setSchoolSearch] = useState("");
 
-      // Telefon + Şifrə sahələri
+      // Telefon + Ad/Soyad + Şifrə sahələri
       const [phone, setPhone] = useState("");
       const [firstName, setFirstName] = useState("");
       const [lastName, setLastName] = useState("");
@@ -933,11 +1201,6 @@
       const [loading, setLoading] = useState(false);
       const [error, setError] = useState("");
       const [successMsg, setSuccessMsg] = useState("");
-
-      // Supabase settings modal
-      const [showSettings, setShowSettings] = useState(false);
-      const [sbUrl, setSbUrl] = useState(localStorage.getItem("babek_sb_url") || (SUPABASE_URL.includes("SIZIN") ? "" : SUPABASE_URL));
-      const [sbKey, setSbKey] = useState(localStorage.getItem("babek_sb_key") || (SUPABASE_ANON_KEY.includes("SIZIN") ? "" : SUPABASE_ANON_KEY));
 
       const filteredSchools = useMemo(() => {
         if (!schoolSearch.trim()) return SCHOOLS;
@@ -1083,7 +1346,7 @@
         }
       };
 
-      // 3. SİMA RƏQƏMSAL İMZA İLƏ GİRİŞ (HAZIR İNTERFEYS + TEST REJİMİ)
+      // 3. SİMA RƏQƏMSAL İMZA İLƏ GİRİŞ
       const handleSimaGenerate = (e) => {
         e.preventDefault();
         setError("");
@@ -1106,354 +1369,392 @@
         });
       };
 
-      const saveSbSettings = () => {
-        if (sbUrl.trim()) localStorage.setItem("babek_sb_url", sbUrl.trim());
-        else localStorage.removeItem("babek_sb_url");
-        if (sbKey.trim()) localStorage.setItem("babek_sb_key", sbKey.trim());
-        else localStorage.removeItem("babek_sb_key");
-        setShowSettings(false);
-        window.location.reload();
-      };
-
-      const inputStyle = dark
-        ? "w-full px-4 py-3 rounded-2xl text-sm bg-white/[0.06] border border-white/15 text-white placeholder-slate-400 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 transition"
-        : "w-full px-4 py-3 rounded-2xl text-sm bg-white border border-slate-300 text-slate-900 placeholder-slate-400 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 shadow-sm transition";
-
       return (
-        <div className={`min-h-screen flex items-center justify-center p-4 relative overflow-hidden ${dark ? "theme-dark bg-[#070B14] text-slate-100" : "theme-light bg-gradient-to-br from-slate-50 via-indigo-50/40 to-blue-50/60 text-slate-900"}`}>
-          <div className="orb-1 fixed -top-24 -left-24 w-96 h-96 rounded-full bg-blue-500/30 blur-3xl pointer-events-none" />
-          <div className="orb-2 fixed -bottom-24 -right-24 w-96 h-96 rounded-full bg-indigo-500/30 blur-3xl pointer-events-none" />
-
-          <div className={`w-full max-w-md rounded-3xl p-6 sm:p-7 relative z-10 ${dark ? "glass-dark" : "glass-light"}`}>
-            {/* Top Brand */}
-            <div className="flex items-start justify-between mb-5 gap-2">
-              <div>
-                <div className="text-[11px] font-bold uppercase tracking-widest text-blue-500">Babək Rayon Təhsil Şöbəsi</div>
-                <h1 className="text-xl sm:text-2xl font-extrabold mt-0.5 tracking-tight">ARTİ Dərs Müşahidəsi</h1>
-                <div className="text-[11px] opacity-65 mt-0.5">36 ümumtəhsil məktəbi • Telefon & SİMA Giriş</div>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setDark(!dark)}
-                  className="btn-neutral-soft px-2.5 py-2 rounded-xl text-xs font-semibold bg-white/10 border border-white/20 hover:bg-white/20 transition"
-                >
-                  {dark ? "☀️" : "🌙"}
-                </button>
-              </div>
-            </div>
-
-            {/* 3 Auth Tabs: Giriş | İlk Qeydiyyat | SİMA İmza */}
-            <div className={`grid grid-cols-3 gap-1 p-1 rounded-2xl border mb-5 ${dark ? "bg-black/25 border-white/10" : "bg-slate-100 border-slate-200"}`}>
-              <button
-                type="button"
-                onClick={() => { setAuthTab("login"); setError(""); setSimaQrReady(false); }}
-                className={`py-2 rounded-xl text-xs font-bold transition ${authTab === "login" ? "bg-blue-600 text-white shadow" : "opacity-70 hover:opacity-100"}`}
-              >
-                🔑 Giriş
-              </button>
-              <button
-                type="button"
-                onClick={() => { setAuthTab("register"); setError(""); setSimaQrReady(false); }}
-                className={`py-2 rounded-xl text-xs font-bold transition ${authTab === "register" ? "bg-indigo-600 text-white shadow" : "opacity-70 hover:opacity-100"}`}
-              >
-                📝 Qeydiyyat
-              </button>
-              <button
-                type="button"
-                onClick={() => { setAuthTab("sima"); setError(""); }}
-                className={`py-2 rounded-xl text-xs font-bold transition ${authTab === "sima" ? "bg-emerald-600 text-white shadow" : "opacity-70 hover:opacity-100"}`}
-              >
-                📱 SİMA
-              </button>
-            </div>
-
-            {error && (
-              <div className="mb-4 p-3 rounded-2xl bg-red-500/15 border border-red-500/35 text-xs text-red-400 font-medium">
-                {error}
-              </div>
-            )}
-            {successMsg && (
-              <div className="mb-4 p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 text-xs text-emerald-400 font-medium">
-                {successMsg}
-              </div>
-            )}
-
-            {/* TAB 1: TELEFON NÖMRƏSİ VƏ ŞİFRƏ İLƏ GİRİŞ */}
-            {authTab === "login" && (
-              <form onSubmit={handleLogin} className="space-y-4">
-                <div>
-                  <label className="text-xs font-semibold opacity-80 block mb-1.5">Telefon nömrəsi</label>
-                  <input
-                    type="tel"
-                    required
-                    placeholder="Məs: 0501234567"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    className={inputStyle}
-                  />
+        <div className="min-h-screen wv-bg-grid text-white flex items-center justify-center p-4 sm:p-6">
+          <div className="w-full max-w-5xl grid grid-cols-12 gap-6 items-stretch">
+            {/* Left 5-col: Technical Identity & Telemetry Summary */}
+            <div className="col-span-12 lg:col-span-5 wv-card flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#121212] border border-[#2C2C2E] text-xs">
+                  <span className="w-2 h-2 rounded-full bg-[#32D74B] live-dot" />
+                  <span className="font-mono-kpi text-[#32D74B] font-semibold tracking-wide">CANLI • BULUD BAZASI</span>
                 </div>
-                <div>
-                  <label className="text-xs font-semibold opacity-80 block mb-1.5">Şifrə</label>
-                  <input
-                    type="password"
-                    required
-                    placeholder="••••••••"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className={inputStyle}
-                  />
-                </div>
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-blue-600/25 active:scale-[0.99] transition"
-                >
-                  {loading ? "Yoxlanılır..." : "Telefon nömrəsi ilə Daxil ol"}
-                </button>
-                <div className="text-center text-xs opacity-75 pt-1">
-                  Hələ qeydiyyatdan keçməmisiniz?{" "}
-                  <button
-                    type="button"
-                    onClick={() => { setAuthTab("register"); setError(""); }}
-                    className="text-accent-blue text-blue-400 font-bold underline"
-                  >
-                    İlk qeydiyyatdan keçin
-                  </button>
-                </div>
-              </form>
-            )}
 
-            {/* TAB 2: İLK QEYDİYYAT (MƏKTƏB + UTİS KODU + ŞİFRƏ TƏYİNİ) */}
-            {authTab === "register" && (
-              <form onSubmit={handleRegister} className="space-y-3.5">
-                <div>
-                  <label className="text-xs font-semibold opacity-80 block mb-1.5">Vəzifəniz:</label>
-                  <div className="grid grid-cols-3 gap-2">
-                    {[
-                      { id: "direktor", icon: "👨‍💼", label: "Direktor" },
-                      { id: "ders_mudiri", icon: "📋", label: "Dərs Müdiri" },
-                      { id: "rts_mudir", icon: "🏛️", label: "Babək RTŞ" }
-                    ].map((r) => (
-                      <button
-                        key={r.id}
-                        type="button"
-                        onClick={() => setSelectedRole(r.id)}
-                        className={`p-2.5 rounded-2xl border text-center transition ${
-                          selectedRole === r.id
-                            ? "bg-blue-600/20 border-blue-400 shadow-sm"
-                            : "card-inner bg-white/5 border-white/15 opacity-75 hover:opacity-100"
-                        }`}
-                      >
-                        <div className="text-lg">{r.icon}</div>
-                        <div className="text-[11px] font-bold mt-0.5">{r.label}</div>
-                      </button>
-                    ))}
+                <div className="flex items-center gap-3 pt-1">
+                  <div className="w-11 h-11 rounded-xl bg-[#00E5FF]/10 border border-[#00E5FF]/35 flex items-center justify-center text-[#00E5FF]">
+                    <Icon name="gauge" size={22} />
+                  </div>
+                  <div>
+                    <div className="text-[11px] font-semibold uppercase tracking-widest text-[#00E5FF]">
+                      Babək Rayon Təhsil Şöbəsi
+                    </div>
+                    <h1 className="text-[22px] sm:text-[24px] font-semibold tracking-tight text-white leading-tight mt-0.5">
+                      ARTİ Dərs Müşahidəsi
+                    </h1>
                   </div>
                 </div>
 
-                {selectedRole !== "rts_mudir" && (
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-semibold opacity-80 block">Məktəbiniz (36 məktəb):</label>
-                    <input
-                      type="text"
-                      placeholder="🔍 Məktəb axtar (Cəhri, Gülşənabad, Araz...)"
-                      value={schoolSearch}
-                      onChange={(e) => setSchoolSearch(e.target.value)}
-                      className={`${inputStyle} !py-2 !text-xs`}
-                    />
-                    <select
-                      value={selectedSchool}
-                      onChange={(e) => setSelectedSchool(e.target.value)}
-                      className={`${inputStyle} !py-2.5 font-medium`}
+                <p className="text-sm text-[#98989D] leading-relaxed">
+                  Rayon üzrə bütün ümumtəhsil məktəblərində dərs keyfiyyətinin 11 rəsmi ARTİ meyarı əsasında real-vaxt rejimində monitorinqi, analitikası və hesabatlılığı.
+                </p>
+              </div>
+
+              {/* Technical KPI Preview Strip */}
+              <div className="grid grid-cols-3 gap-3">
+                <div className="p-3.5 rounded-xl bg-[#121212] border border-[#2C2C2E]">
+                  <div className="text-[11px] text-[#98989D]">Məktəb</div>
+                  <div className="font-mono-kpi text-2xl font-bold text-[#00E5FF] mt-1">36</div>
+                  <div className="text-[10px] text-[#98989D] mt-0.5">34 tam • 2 üm.</div>
+                </div>
+                <div className="p-3.5 rounded-xl bg-[#121212] border border-[#2C2C2E]">
+                  <div className="text-[11px] text-[#98989D]">ARTİ Meyarı</div>
+                  <div className="font-mono-kpi text-2xl font-bold text-white mt-1">11</div>
+                  <div className="text-[10px] text-[#98989D] mt-0.5">1–4 səviyyə</div>
+                </div>
+                <div className="p-3.5 rounded-xl bg-[#121212] border border-[#2C2C2E]">
+                  <div className="text-[11px] text-[#98989D]">Şkala</div>
+                  <div className="font-mono-kpi text-2xl font-bold text-[#32D74B] mt-1">100</div>
+                  <div className="text-[10px] text-[#98989D] mt-0.5">Avto hesab</div>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-[#2C2C2E] flex items-center justify-between text-xs text-[#98989D]">
+                <span className="flex items-center gap-1.5">
+                  <Icon name="shield" size={14} className="text-[#00E5FF]" />
+                  RLS Məlumat Təhlükəsizliyi
+                </span>
+                <span className="font-mono-kpi text-[11px]">v4.0 • ARTİ</span>
+              </div>
+            </div>
+
+            {/* Right 7-col: Precision Auth Card */}
+            <div className="col-span-12 lg:col-span-7 wv-card sm:p-6 flex flex-col justify-center">
+              {/* 3 Segmented Auth Tabs */}
+              <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-xl bg-[#121212] border border-[#2C2C2E] mb-6">
+                {[
+                  { id: "login", label: "Giriş", icon: "phone" },
+                  { id: "register", label: "Qeydiyyat", icon: "user" },
+                  { id: "sima", label: "SİMA İmza", icon: "qr" }
+                ].map((t) => {
+                  const active = authTab === t.id;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => { setAuthTab(t.id); setError(""); setSimaQrReady(false); }}
+                      className={`py-2.5 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
+                        active
+                          ? "bg-[#00E5FF] text-[#121212] font-bold"
+                          : "text-[#98989D] hover:text-white hover:bg-[#1E1E1E]"
+                      }`}
                     >
-                      {filteredSchools.map((s) => (
-                        <option key={s.id} value={s.id} className="text-black">
-                          {s.name} {s.type === "umumi_orta" ? "(Ümumi orta • 1-9)" : ""}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                )}
+                      <Icon name={t.icon} size={14} />
+                      <span>{t.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
 
-                <div>
-                  <label className="text-xs font-semibold opacity-80 block mb-1">Telefon nömrəsi *</label>
-                  <input
-                    type="tel"
-                    required
-                    placeholder="Məs: 0501234567"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    className={inputStyle}
-                  />
+              {error && (
+                <div className="wv-alert mb-5 p-3.5 text-xs flex items-start gap-2.5 font-medium">
+                  <Icon name="alert" size={16} className="mt-0.5" />
+                  <span>{error}</span>
                 </div>
+              )}
+              {successMsg && (
+                <div className="mb-5 p-3.5 rounded-xl bg-[#32D74B]/10 border-l-4 border-[#32D74B] text-xs text-[#32D74B] flex items-start gap-2.5 font-medium">
+                  <Icon name="checkCircle" size={16} className="mt-0.5" />
+                  <span>{successMsg}</span>
+                </div>
+              )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {/* TAB 1: TELEFON NÖMRƏSİ VƏ ŞİFRƏ İLƏ GİRİŞ */}
+              {authTab === "login" && (
+                <form onSubmit={handleLogin} className="space-y-4">
                   <div>
-                    <label className="text-xs font-semibold opacity-80 block mb-1">Ad *</label>
+                    <label className="text-xs font-medium text-[#98989D] block mb-1.5">Telefon nömrəsi</label>
                     <input
-                      type="text"
+                      type="tel"
                       required
-                      placeholder="Məs: Rəşad"
-                      value={firstName}
-                      onChange={(e) => setFirstName(e.target.value)}
-                      className={inputStyle}
+                      placeholder="Məs: 0501234567"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      className="wv-input font-mono-kpi"
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold opacity-80 block mb-1">Soyad *</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="Məs: Rüstəmli"
-                      value={lastName}
-                      onChange={(e) => setLastName(e.target.value)}
-                      className={inputStyle}
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="text-xs font-semibold opacity-80 block mb-1">Şifrə təyin edin *</label>
+                    <label className="text-xs font-medium text-[#98989D] block mb-1.5">Şifrə</label>
                     <input
                       type="password"
                       required
-                      placeholder="Ən azı 6 simvol"
+                      placeholder="••••••••"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className={inputStyle}
+                      className="wv-input"
                     />
                   </div>
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="wv-btn-primary w-full py-3.5 text-sm flex items-center justify-center gap-2 mt-2"
+                  >
+                    <Icon name="bolt" size={16} />
+                    <span>{loading ? "Yoxlanılır..." : "Sistemə Daxil Ol"}</span>
+                  </button>
+                  <div className="text-center text-xs text-[#98989D] pt-2">
+                    Hesabınız yoxdur?{" "}
+                    <button
+                      type="button"
+                      onClick={() => { setAuthTab("register"); setError(""); }}
+                      className="text-[#00E5FF] font-semibold hover:underline"
+                    >
+                      İlk qeydiyyatdan keçin
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              {/* TAB 2: İLK QEYDİYYAT */}
+              {authTab === "register" && (
+                <form onSubmit={handleRegister} className="space-y-4">
                   <div>
-                    <label className="text-xs font-semibold opacity-80 block mb-1">Şifrəni təkrarlayın *</label>
-                    <input
-                      type="password"
-                      required
-                      placeholder="Təkrar şifrə"
-                      value={confirmPassword}
-                      onChange={(e) => setConfirmPassword(e.target.value)}
-                      className={inputStyle}
-                    />
+                    <label className="text-xs font-medium text-[#98989D] block mb-2">Vəzifəniz</label>
+                    <div className="grid grid-cols-3 gap-2">
+                      {[
+                        { id: "direktor", icon: "user", label: "Direktor" },
+                        { id: "ders_mudiri", icon: "sliders", label: "Dərs Müdiri" },
+                        { id: "rts_mudir", icon: "building", label: "Babək RTŞ" }
+                      ].map((r) => {
+                        const active = selectedRole === r.id;
+                        return (
+                          <button
+                            key={r.id}
+                            type="button"
+                            onClick={() => setSelectedRole(r.id)}
+                            className={`p-3 rounded-xl border text-center flex flex-col items-center gap-1.5 transition ${
+                              active
+                                ? "bg-[#00E5FF]/10 border-[#00E5FF] text-white"
+                                : "bg-[#121212] border-[#2C2C2E] text-[#98989D] hover:border-[#3A3A3C] hover:text-white"
+                            }`}
+                          >
+                            <Icon name={r.icon} size={18} className={active ? "text-[#00E5FF]" : ""} />
+                            <span className="text-xs font-semibold">{r.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
 
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/25 active:scale-[0.99] transition"
-                >
-                  {loading ? "Qeydiyyat aparılır..." : "Qeydiyyatı Tamamla və Daxil ol"}
-                </button>
-              </form>
-            )}
-
-            {/* TAB 3: SİMA RƏQƏMSAL İMZA İLƏ GİRİŞ */}
-            {authTab === "sima" && (
-              <div className="space-y-4">
-                <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs leading-relaxed">
-                  <div className="font-bold text-accent-emerald text-emerald-400 mb-1">📱 SİMA Rəqəmsal İmza (AzInTelecom)</div>
-                  <div className="opacity-80">
-                    FİN kodunuzu daxil edib SİMA mobil tətbiqi ilə QR kodu oxutmaqla təhlükəsiz daxil ola bilərsiniz.
-                  </div>
-                </div>
-
-                {!simaQrReady ? (
-                  <form onSubmit={handleSimaGenerate} className="space-y-3.5">
-                    <div>
-                      <label className="text-xs font-semibold opacity-80 block mb-1">Vəzifə</label>
+                  {selectedRole !== "rts_mudir" && (
+                    <div className="space-y-2">
+                      <label className="text-xs font-medium text-[#98989D] block">Məktəbiniz (36 məktəb)</label>
+                      <div className="relative">
+                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#98989D]">
+                          <Icon name="search" size={14} />
+                        </span>
+                        <input
+                          type="text"
+                          placeholder="Məktəb adı ilə axtar..."
+                          value={schoolSearch}
+                          onChange={(e) => setSchoolSearch(e.target.value)}
+                          className="wv-input !pl-9 !py-2 !text-xs"
+                        />
+                      </div>
                       <select
-                        value={selectedRole}
-                        onChange={(e) => setSelectedRole(e.target.value)}
-                        className={inputStyle}
+                        value={selectedSchool}
+                        onChange={(e) => setSelectedSchool(e.target.value)}
+                        className="wv-input !py-2.5 text-sm"
                       >
-                        <option value="direktor" className="text-black">👨‍💼 Məktəb Direktoru</option>
-                        <option value="ders_mudiri" className="text-black">📋 Dərs Müdiri</option>
-                        <option value="rts_mudir" className="text-black">🏛️ Babək RTŞ (Mərkəz)</option>
+                        {filteredSchools.map((s) => (
+                          <option key={s.id} value={s.id}>
+                            {s.name} {s.type === "umumi_orta" ? "(Ümumi orta • 1-9)" : ""}
+                          </option>
+                        ))}
                       </select>
                     </div>
-                    {selectedRole !== "rts_mudir" && (
-                      <div>
-                        <label className="text-xs font-semibold opacity-80 block mb-1">Məktəb</label>
-                        <select
-                          value={selectedSchool}
-                          onChange={(e) => setSelectedSchool(e.target.value)}
-                          className={inputStyle}
-                        >
-                          {SCHOOLS.map((s) => (
-                            <option key={s.id} value={s.id} className="text-black">{s.name}</option>
-                          ))}
-                        </select>
-                      </div>
-                    )}
+                  )}
+
+                  <div>
+                    <label className="text-xs font-medium text-[#98989D] block mb-1.5">Telefon nömrəsi *</label>
+                    <input
+                      type="tel"
+                      required
+                      placeholder="Məs: 0501234567"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      className="wv-input font-mono-kpi"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="text-xs font-semibold opacity-80 block mb-1">Şəxsiyyət vəsiqəsinin FİN kodu *</label>
+                      <label className="text-xs font-medium text-[#98989D] block mb-1.5">Ad *</label>
                       <input
                         type="text"
-                        maxLength={7}
                         required
-                        placeholder="Məs: 5AB12CD"
-                        value={finCode}
-                        onChange={(e) => setFinCode(e.target.value.toUpperCase())}
-                        className={`${inputStyle} uppercase tracking-widest font-bold`}
+                        placeholder="Məs: Rəşad"
+                        value={firstName}
+                        onChange={(e) => setFirstName(e.target.value)}
+                        className="wv-input"
                       />
                     </div>
-                    <button
-                      type="submit"
-                      className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 transition"
-                    >
-                      SİMA QR Kod Yarat →
-                    </button>
-                  </form>
-                ) : (
-                  <div className="text-center space-y-3.5 p-4 rounded-2xl card-inner bg-white/5 border border-white/15">
-                    <div className="w-36 h-36 mx-auto rounded-2xl bg-white p-3 flex items-center justify-center shadow-lg">
-                      <svg viewBox="0 0 100 100" className="w-full h-full text-slate-900">
-                        <rect x="6" y="6" width="28" height="28" rx="4" fill="none" stroke="currentColor" strokeWidth="6"/>
-                        <rect x="14" y="14" width="12" height="12" fill="currentColor"/>
-                        <rect x="66" y="6" width="28" height="28" rx="4" fill="none" stroke="currentColor" strokeWidth="6"/>
-                        <rect x="74" y="14" width="12" height="12" fill="currentColor"/>
-                        <rect x="6" y="66" width="28" height="28" rx="4" fill="none" stroke="currentColor" strokeWidth="6"/>
-                        <rect x="14" y="74" width="12" height="12" fill="currentColor"/>
-                        <rect x="44" y="12" width="10" height="10" fill="currentColor"/>
-                        <rect x="44" y="34" width="12" height="12" fill="currentColor"/>
-                        <rect x="44" y="56" width="10" height="10" fill="currentColor"/>
-                        <rect x="64" y="46" width="12" height="12" fill="currentColor"/>
-                        <rect x="80" y="62" width="12" height="12" fill="currentColor"/>
-                        <rect x="64" y="76" width="14" height="14" fill="currentColor"/>
-                      </svg>
-                    </div>
-                    <div className="text-xs font-bold">FİN: {finCode}</div>
-                    <div className="text-[11px] opacity-70">
-                      Real SİMA təsdiqi üçün AzInTelecom rəsmi API açarı (backend) qoşulmalıdır. Hazırda test rejimində daxil ola bilərsiniz:
-                    </div>
-                    <div className="flex gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setSimaQrReady(false)}
-                        className="btn-neutral-soft flex-1 py-2.5 rounded-xl bg-white/10 border border-white/15 text-xs font-bold"
-                      >
-                        ← Geri
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleSimaTestConfirm}
-                        className="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow"
-                      >
-                        ✓ SİMA Təsdiq (Test)
-                      </button>
+                    <div>
+                      <label className="text-xs font-medium text-[#98989D] block mb-1.5">Soyad *</label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="Məs: Rüstəmli"
+                        value={lastName}
+                        onChange={(e) => setLastName(e.target.value)}
+                        className="wv-input"
+                      />
                     </div>
                   </div>
-                )}
-              </div>
-            )}
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="text-xs font-medium text-[#98989D] block mb-1.5">Şifrə təyin edin *</label>
+                      <input
+                        type="password"
+                        required
+                        placeholder="Ən azı 6 simvol"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        className="wv-input"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-medium text-[#98989D] block mb-1.5">Şifrəni təkrarlayın *</label>
+                      <input
+                        type="password"
+                        required
+                        placeholder="Təkrar şifrə"
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        className="wv-input"
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="wv-btn-primary w-full py-3.5 text-sm flex items-center justify-center gap-2"
+                  >
+                    <Icon name="checkCircle" size={16} />
+                    <span>{loading ? "Qeydiyyat aparılır..." : "Qeydiyyatı Tamamla və Daxil Ol"}</span>
+                  </button>
+                </form>
+              )}
+
+              {/* TAB 3: SİMA RƏQƏMSAL İMZA */}
+              {authTab === "sima" && (
+                <div className="space-y-4">
+                  <div className="p-3.5 rounded-xl bg-[#121212] border border-[#2C2C2E] border-l-4 border-l-[#32D74B] text-xs leading-relaxed">
+                    <div className="font-semibold text-[#32D74B] mb-1 flex items-center gap-1.5">
+                      <Icon name="qr" size={15} />
+                      <span>SİMA Rəqəmsal İmza (AzInTelecom)</span>
+                    </div>
+                    <div className="text-[#98989D]">
+                      FİN kodunuzu daxil edib SİMA mobil tətbiqi ilə QR kodu oxutmaqla təhlükəsiz daxil ola bilərsiniz.
+                    </div>
+                  </div>
+
+                  {!simaQrReady ? (
+                    <form onSubmit={handleSimaGenerate} className="space-y-3.5">
+                      <div>
+                        <label className="text-xs font-medium text-[#98989D] block mb-1.5">Vəzifə</label>
+                        <select
+                          value={selectedRole}
+                          onChange={(e) => setSelectedRole(e.target.value)}
+                          className="wv-input"
+                        >
+                          <option value="direktor">Məktəb Direktoru</option>
+                          <option value="ders_mudiri">Dərs Müdiri</option>
+                          <option value="rts_mudir">Babək RTŞ (Mərkəz)</option>
+                        </select>
+                      </div>
+                      {selectedRole !== "rts_mudir" && (
+                        <div>
+                          <label className="text-xs font-medium text-[#98989D] block mb-1.5">Məktəb</label>
+                          <select
+                            value={selectedSchool}
+                            onChange={(e) => setSelectedSchool(e.target.value)}
+                            className="wv-input"
+                          >
+                            {SCHOOLS.map((s) => (
+                              <option key={s.id} value={s.id}>{s.name}</option>
+                            ))}
+                          </select>
+                        </div>
+                      )}
+                      <div>
+                        <label className="text-xs font-medium text-[#98989D] block mb-1.5">Şəxsiyyət vəsiqəsinin FİN kodu *</label>
+                        <input
+                          type="text"
+                          maxLength={7}
+                          required
+                          placeholder="Məs: 5AB12CD"
+                          value={finCode}
+                          onChange={(e) => setFinCode(e.target.value.toUpperCase())}
+                          className="wv-input font-mono-kpi uppercase tracking-widest font-bold"
+                        />
+                      </div>
+                      <button type="submit" className="wv-btn-primary w-full py-3.5 text-sm flex items-center justify-center gap-2">
+                        <span>SİMA QR Kod Yarat</span>
+                        <Icon name="arrowRight" size={16} />
+                      </button>
+                    </form>
+                  ) : (
+                    <div className="text-center space-y-4 p-5 rounded-xl bg-[#121212] border border-[#2C2C2E]">
+                      <div className="w-36 h-36 mx-auto rounded-xl bg-white p-3 flex items-center justify-center">
+                        <svg viewBox="0 0 100 100" className="w-full h-full text-[#121212]">
+                          <rect x="6" y="6" width="28" height="28" rx="4" fill="none" stroke="currentColor" strokeWidth="6"/>
+                          <rect x="14" y="14" width="12" height="12" fill="currentColor"/>
+                          <rect x="66" y="6" width="28" height="28" rx="4" fill="none" stroke="currentColor" strokeWidth="6"/>
+                          <rect x="74" y="14" width="12" height="12" fill="currentColor"/>
+                          <rect x="6" y="66" width="28" height="28" rx="4" fill="none" stroke="currentColor" strokeWidth="6"/>
+                          <rect x="14" y="74" width="12" height="12" fill="currentColor"/>
+                          <rect x="44" y="12" width="10" height="10" fill="currentColor"/>
+                          <rect x="44" y="34" width="12" height="12" fill="currentColor"/>
+                          <rect x="44" y="56" width="10" height="10" fill="currentColor"/>
+                          <rect x="64" y="46" width="12" height="12" fill="currentColor"/>
+                          <rect x="80" y="62" width="12" height="12" fill="currentColor"/>
+                          <rect x="64" y="76" width="14" height="14" fill="currentColor"/>
+                        </svg>
+                      </div>
+                      <div className="font-mono-kpi text-sm font-bold text-[#00E5FF]">FİN: {finCode}</div>
+                      <div className="text-xs text-[#98989D]">
+                        Real SİMA təsdiqi üçün AzInTelecom API açarı qoşulmalıdır. Hazırda test rejimində daxil ola bilərsiniz:
+                      </div>
+                      <div className="flex gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() => setSimaQrReady(false)}
+                          className="wv-btn-secondary flex-1 py-2.5 text-xs font-semibold"
+                        >
+                          Geri
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleSimaTestConfirm}
+                          className="flex-1 py-2.5 rounded-xl bg-[#32D74B] hover:bg-[#3CE455] text-[#121212] text-xs font-bold transition"
+                        >
+                          SİMA Təsdiq (Test)
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       );
     }
 
     // =========================================================================
-    // OFFICIAL PRINT VIEW (ARTİ FORM)
+    // OFFICIAL PRINT VIEW (ARTİ FORM — Clean White A4 Paper)
     // =========================================================================
     function PrintReport({ obs }) {
       if (!obs) return null;
@@ -1530,15 +1831,16 @@
     }
 
     // =========================================================================
-    // MAIN APPLICATION
+    // MAIN APPLICATION — 12-COLUMN POWER BI COMMAND CENTER
     // =========================================================================
     function App() {
-      const [dark, setDark] = useState(true);
       const [user, setUser] = useState(null);
       const [observations, setObservations] = useState([]);
-      const [tab, setTab] = useState("center"); // center | new | list
+      const [tab, setTab] = useState("center"); // center | overview | new | list
+      const [chartMode, setChartMode] = useState("criteria"); // criteria | trend
+      const [archiveView, setArchiveView] = useState("table"); // table | cards
       const [selectedSchoolFilter, setSelectedSchoolFilter] = useState("all");
-      const [schoolTypeFilter, setSchoolTypeFilter] = useState("all"); // all | tam_orta | umumi_orta
+      const [schoolTypeFilter, setSchoolTypeFilter] = useState("all");
       const [centerSearch, setCenterSearch] = useState("");
       const [archiveSearch, setArchiveSearch] = useState("");
       const [monthFilter, setMonthFilter] = useState(() => new Date().toISOString().slice(0, 7));
@@ -1638,8 +1940,7 @@
 
       useEffect(() => {
         if (!user) return;
-        setTab(user.role === "rts_mudir" ? "center" : "new");
-        // Ensure selected grade is valid for umumi orta schools (1-9)
+        setTab(user.role === "rts_mudir" ? "center" : "overview");
         const grades = getGradesForSchool(user.school_id);
         if (!grades.includes(grade)) setGrade(grades[0] || "5A");
         loadObservations();
@@ -1672,10 +1973,14 @@
         return Math.round((raw / 44) * 100);
       }, [rubricScores]);
 
+      const completedCriteriaCount = useMemo(() => {
+        return ARTI_CRITERIA.filter((c) => (rubricScores[c.id]?.score || 0) > 0).length;
+      }, [rubricScores]);
+
       const resetForm = () => {
         setEditingId(null);
         setTeacherName("");
-        setGrade("5A");
+        setGrade(availableGrades[0] || "5A");
         setSubject("Riyaziyyat");
         setTopic("");
         setLessonDate(new Date().toISOString().slice(0, 10));
@@ -1778,321 +2083,689 @@
         });
       }, [observations, user, selectedSchoolFilter, monthFilter, archiveSearch]);
 
-      const centerStats = useMemo(() => {
-        const monthObs = observations.filter((o) => monthFilter === "all" || o.lesson_date?.startsWith(monthFilter));
+      // Dashboard Analytics (works identically for RTŞ Center & School Overview)
+      const dashboardData = useMemo(() => {
+        const scopedObs = observations.filter((o) => {
+          if (user?.role !== "rts_mudir" && o.school_id !== user?.school_id) return false;
+          if (monthFilter !== "all" && !o.lesson_date?.startsWith(monthFilter)) return false;
+          return true;
+        });
+
         const bySchool = SCHOOLS.map((s) => {
-          const list = monthObs.filter((o) => o.school_id === s.id);
+          const list = scopedObs.filter((o) => o.school_id === s.id);
           const dirCount = list.filter((o) => o.observer_role === "direktor").length;
           const depCount = list.filter((o) => o.observer_role === "ders_mudiri").length;
           const avg = list.length ? Math.round(list.reduce((a, b) => a + b.total_score, 0) / list.length) : 0;
           return { ...s, total: list.length, dirCount, depCount, avg };
         });
-        const filteredRows = bySchool.filter((s) => {
+
+        const filteredSchools = bySchool.filter((s) => {
           if (schoolTypeFilter !== "all" && s.type !== schoolTypeFilter) return false;
           if (centerSearch.trim() && !s.name.toLowerCase().includes(centerSearch.toLowerCase())) return false;
           return true;
         });
-        const totalLessons = monthObs.length;
-        const avgAll = totalLessons ? Math.round(monthObs.reduce((a, b) => a + b.total_score, 0) / totalLessons) : 0;
+
+        const totalLessons = scopedObs.length;
+        const avgAll = totalLessons ? Math.round(scopedObs.reduce((a, b) => a + b.total_score, 0) / totalLessons) : 0;
         const activeSchools = bySchool.filter((s) => s.total > 0).length;
+        const inactiveSchools = 36 - activeSchools;
+        const lowScoreObs = scopedObs.filter((o) => o.total_score < 65);
+
         const criteriaStats = ARTI_CRITERIA.map((c) => {
-          const vals = monthObs.map((o) => o.rubric_scores?.[c.id]?.score || 0).filter((v) => v > 0);
+          const vals = scopedObs.map((o) => o.rubric_scores?.[c.id]?.score || 0).filter((v) => v > 0);
           const avg = vals.length ? +(vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2) : 0;
-          return { id: c.id, title: c.title, avg, count: vals.length };
+          return {
+            id: c.id,
+            label: `M${c.id}`,
+            fullLabel: c.title,
+            value: avg,
+            count: vals.length
+          };
         });
-        return { bySchool: filteredRows, allSchools: bySchool, totalLessons, avgAll, activeSchools, criteriaStats };
-      }, [observations, monthFilter, schoolTypeFilter, centerSearch]);
+
+        const weakCriteria = criteriaStats.filter((c) => c.count > 0 && c.value < 2.8).sort((a, b) => a.value - b.value);
+
+        const trendPoints = [...scopedObs]
+          .sort((a, b) => (a.lesson_date || "").localeCompare(b.lesson_date || ""))
+          .slice(-12)
+          .map((o) => ({
+            label: (o.lesson_date || "").slice(5),
+            fullLabel: `${o.teacher_name} • ${o.subject} (${o.grade}) — ${o.lesson_date}`,
+            value: o.total_score || 0
+          }));
+
+        return {
+          scopedObs,
+          bySchool: filteredSchools,
+          totalLessons,
+          avgAll,
+          activeSchools,
+          inactiveSchools,
+          lowScoreObs,
+          criteriaStats,
+          weakCriteria,
+          trendPoints
+        };
+      }, [observations, user, monthFilter, schoolTypeFilter, centerSearch]);
 
       if (!user) {
-        return <LoginScreen onLogin={setUser} dark={dark} setDark={setDark} />;
+        return <LoginScreen onLogin={setUser} />;
       }
 
-      const glassClass = dark ? "glass-dark" : "glass-light";
-      const inputClass = dark
-        ? "w-full px-3.5 py-2.5 rounded-xl text-sm bg-white/[0.06] border border-white/15 text-slate-100 placeholder-slate-400 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 transition"
-        : "w-full px-3.5 py-2.5 rounded-xl text-sm bg-white border border-slate-300/90 text-slate-900 placeholder-slate-400 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 shadow-sm transition";
-
       const currentSchoolObj = getSchoolObj(user.school_id);
+      const isRts = user.role === "rts_mudir";
+      const scoreBadgeClass = (s) =>
+        s >= 80
+          ? "bg-[#32D74B]/15 text-[#32D74B] border border-[#32D74B]/30"
+          : s >= 65
+          ? "bg-[#00E5FF]/15 text-[#00E5FF] border border-[#00E5FF]/30"
+          : s > 0
+          ? "bg-[#3A1C1C] text-[#FF453A] border border-[#FF453A]/40"
+          : "bg-[#252525] text-[#98989D] border border-[#2C2C2E]";
+
+      const renderDashboard = () => {
+        const alertCount =
+          dashboardData.weakCriteria.length +
+          dashboardData.lowScoreObs.length +
+          (isRts && dashboardData.inactiveSchools > 0 ? 1 : 0);
+
+        return (
+          <div className="space-y-6">
+            {/* Dashboard Title & Global Controls */}
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 className="text-[24px] font-semibold tracking-tight text-white leading-tight">
+                  {isRts ? "Rayon Monitorinq Paneli" : "Məktəb Analitika Paneli"}
+                </h2>
+                <p className="text-xs text-[#98989D] mt-1">
+                  {isRts
+                    ? "36 ümumtəhsil məktəbi (34 tam orta • 2 ümumi orta) üzrə real-vaxt ARTİ göstəriciləri"
+                    : `${getSchoolName(user.school_id)} • Dərs müşahidələrinin keyfiyyət dinamikası`}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  value={monthFilter}
+                  onChange={(e) => setMonthFilter(e.target.value)}
+                  className="wv-input !w-auto !py-2 !px-3.5 text-xs font-medium"
+                >
+                  {availableMonths.map((m) => (
+                    <option key={m} value={m}>{formatMonthLabel(m)}</option>
+                  ))}
+                  <option value="all">Bütün tarixlər</option>
+                </select>
+                {!isRts && (
+                  <button
+                    type="button"
+                    onClick={() => { resetForm(); setTab("new"); }}
+                    className="wv-btn-primary px-4 py-2 text-xs flex items-center gap-1.5"
+                  >
+                    <Icon name="plus" size={14} />
+                    <span>Yeni Müşahidə</span>
+                  </button>
+                )}
+                {isRts && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const rows = dashboardData.bySchool.map((s, idx) => ({
+                        "№": idx + 1,
+                        "Məktəb": s.name,
+                        "Növ": s.type === "umumi_orta" ? "Ümumi orta (1-9)" : "Tam orta (1-11)",
+                        "Direktor (dərs sayı)": s.dirCount,
+                        "Dərs Müdiri (dərs sayı)": s.depCount,
+                        "Cəmi Dinləmə": s.total,
+                        "Orta ARTİ Balı (100-dən)": s.avg || 0
+                      }));
+                      exportToExcel(rows, "Babek_RTS_Icmal", `Babek_RTS_Icmal_${monthFilter}`);
+                      showToast("Excel hesabatı yükləndi.");
+                    }}
+                    className="wv-btn-primary px-4 py-2 text-xs flex items-center gap-1.5"
+                  >
+                    <Icon name="download" size={14} />
+                    <span>Excel Hesabat</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* ROW 1: 3-COLUMN KPI STRIP (12-col grid: 4 + 4 + 4) */}
+            <div className="grid grid-cols-12 gap-4">
+              <div className="col-span-12 md:col-span-4 wv-card flex flex-col justify-between">
+                <div className="flex items-center justify-between text-xs text-[#98989D]">
+                  <span className="font-medium uppercase tracking-wider">Dinlənilən Dərslər</span>
+                  <span className="p-1.5 rounded-lg bg-[#00E5FF]/10 text-[#00E5FF]">
+                    <Icon name="activity" size={15} />
+                  </span>
+                </div>
+                <div className="mt-3 flex items-baseline gap-2">
+                  <span className="font-mono-kpi text-[32px] font-bold text-[#00E5FF] leading-none">
+                    {dashboardData.totalLessons}
+                  </span>
+                  <span className="text-xs text-[#98989D]">dərs • {formatMonthLabel(monthFilter)}</span>
+                </div>
+                <div className="mt-3 pt-3 border-t border-[#2C2C2E] flex items-center justify-between text-xs text-[#98989D]">
+                  <span>Müşahidə əhatəsi</span>
+                  <span className="font-mono-kpi text-white font-semibold">
+                    {isRts ? `${dashboardData.activeSchools} / 36 məktəb` : `${schoolTeachers.length} müəllim`}
+                  </span>
+                </div>
+              </div>
+
+              <div className="col-span-12 md:col-span-4 wv-card flex flex-col justify-between">
+                <div className="flex items-center justify-between text-xs text-[#98989D]">
+                  <span className="font-medium uppercase tracking-wider">Orta ARTİ Balı</span>
+                  <span className="p-1.5 rounded-lg bg-[#32D74B]/10 text-[#32D74B]">
+                    <Icon name="gauge" size={15} />
+                  </span>
+                </div>
+                <div className="mt-3 flex items-baseline gap-2">
+                  <span
+                    className={`font-mono-kpi text-[32px] font-bold leading-none ${
+                      dashboardData.avgAll >= 80
+                        ? "text-[#32D74B]"
+                        : dashboardData.avgAll >= 65
+                        ? "text-[#00E5FF]"
+                        : dashboardData.avgAll > 0
+                        ? "text-[#FF453A]"
+                        : "text-[#98989D]"
+                    }`}
+                  >
+                    {dashboardData.avgAll}
+                  </span>
+                  <span className="font-mono-kpi text-sm text-[#98989D]">/ 100 bal</span>
+                </div>
+                <div className="mt-3 pt-3 border-t border-[#2C2C2E] flex items-center justify-between text-xs text-[#98989D]">
+                  <span>Keyfiyyət statusu</span>
+                  <span className={`font-semibold ${dashboardData.avgAll >= 75 ? "text-[#32D74B]" : dashboardData.avgAll > 0 ? "text-[#00E5FF]" : "text-[#98989D]"}`}>
+                    {dashboardData.avgAll >= 80 ? "Yüksək" : dashboardData.avgAll >= 65 ? "Normal" : dashboardData.avgAll > 0 ? "Aşağı" : "Məlumat yoxdur"}
+                  </span>
+                </div>
+              </div>
+
+              <div className="col-span-12 md:col-span-4 wv-card flex flex-col justify-between">
+                <div className="flex items-center justify-between text-xs text-[#98989D]">
+                  <span className="font-medium uppercase tracking-wider">
+                    {isRts ? "Aktiv Məktəblər" : "Diqqət Tələb Edən"}
+                  </span>
+                  <span
+                    className={`p-1.5 rounded-lg ${
+                      (isRts ? dashboardData.activeSchools > 0 : dashboardData.lowScoreObs.length === 0)
+                        ? "bg-[#32D74B]/10 text-[#32D74B]"
+                        : "bg-[#3A1C1C] text-[#FF453A]"
+                    }`}
+                  >
+                    <Icon name={isRts ? "building" : "alert"} size={15} />
+                  </span>
+                </div>
+                <div className="mt-3 flex items-baseline gap-2">
+                  <span
+                    className={`font-mono-kpi text-[32px] font-bold leading-none ${
+                      isRts
+                        ? "text-white"
+                        : dashboardData.lowScoreObs.length > 0
+                        ? "text-[#FF453A]"
+                        : "text-[#32D74B]"
+                    }`}
+                  >
+                    {isRts ? dashboardData.activeSchools : dashboardData.lowScoreObs.length}
+                  </span>
+                  <span className="font-mono-kpi text-sm text-[#98989D]">
+                    {isRts ? "/ 36 məktəb" : "dərs (< 65 bal)"}
+                  </span>
+                </div>
+                <div className="mt-3 pt-3 border-t border-[#2C2C2E] flex items-center justify-between text-xs text-[#98989D]">
+                  <span>{isRts ? "Gözləyən məktəb" : "Zəif meyar (< 2.8)"}</span>
+                  <span className={`font-mono-kpi font-semibold ${(isRts ? dashboardData.inactiveSchools : dashboardData.weakCriteria.length) > 0 ? "text-[#FF453A]" : "text-[#32D74B]"}`}>
+                    {isRts ? `${dashboardData.inactiveSchools} məktəb` : `${dashboardData.weakCriteria.length} meyar`}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* ROW 2: 8-COL PRIMARY AREA CHART + 4-COL ALERTS PANEL */}
+            <div className="grid grid-cols-12 gap-4 items-stretch">
+              {/* 8-Column Main Area Chart */}
+              <div className="col-span-12 lg:col-span-8 wv-card flex flex-col justify-between gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-base font-semibold text-white">
+                      {chartMode === "criteria"
+                        ? "11 ARTİ Meyarı üzrə Orta Bal Əyrisi"
+                        : "Son Dərslər üzrə ARTİ Bal Dinamikası"}
+                    </h3>
+                    <div className="text-xs text-[#98989D] mt-0.5">
+                      {chartMode === "criteria"
+                        ? "M1–M11 meyarları üzrə 4.0 ballıq şkala"
+                        : "Xronoloji ardıcıllıqla 100 ballıq nəticələr"}
+                    </div>
+                  </div>
+                  <div className="flex p-1 rounded-lg bg-[#121212] border border-[#2C2C2E] gap-1">
+                    <button
+                      type="button"
+                      onClick={() => setChartMode("criteria")}
+                      className={`px-3 py-1 rounded-md text-xs font-semibold transition ${
+                        chartMode === "criteria" ? "bg-[#00E5FF] text-[#121212]" : "text-[#98989D] hover:text-white"
+                      }`}
+                    >
+                      11 Meyar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setChartMode("trend")}
+                      className={`px-3 py-1 rounded-md text-xs font-semibold transition ${
+                        chartMode === "trend" ? "bg-[#00E5FF] text-[#121212]" : "text-[#98989D] hover:text-white"
+                      }`}
+                    >
+                      Bal Dinamikası
+                    </button>
+                  </div>
+                </div>
+
+                <AreaTrendChart
+                  data={chartMode === "criteria" ? dashboardData.criteriaStats : dashboardData.trendPoints}
+                  maxVal={chartMode === "criteria" ? 4 : 100}
+                  unit={chartMode === "criteria" ? "/ 4.0" : "/ 100"}
+                  emptyText="Bu dövr üzrə qrafik göstəricisi yoxdur."
+                />
+
+                {/* Compact 11 Criteria Telemetry Readout */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 pt-2 border-t border-[#2C2C2E]">
+                  {dashboardData.criteriaStats.map((cs) => (
+                    <div key={cs.id} className="px-2.5 py-2 rounded-lg bg-[#121212] border border-[#2C2C2E] flex items-center justify-between gap-2">
+                      <span className="text-[11px] text-[#98989D] truncate" title={cs.fullLabel}>
+                        <span className="font-mono-kpi text-white font-semibold mr-1">{cs.label}</span>
+                        {cs.fullLabel.replace(/^\d+\.\s*/, "")}
+                      </span>
+                      <span
+                        className={`font-mono-kpi text-xs font-bold shrink-0 ${
+                          cs.value >= 3.2
+                            ? "text-[#32D74B]"
+                            : cs.value >= 2.6
+                            ? "text-[#00E5FF]"
+                            : cs.value > 0
+                            ? "text-[#FF453A]"
+                            : "text-[#636366]"
+                        }`}
+                      >
+                        {cs.value ? cs.value.toFixed(1) : "—"}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 4-Column Alerts & Priority Panel */}
+              <div className="col-span-12 lg:col-span-4 wv-card flex flex-col gap-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-base font-semibold text-white flex items-center gap-2">
+                    <Icon name="alert" size={16} className={alertCount > 0 ? "text-[#FF453A]" : "text-[#32D74B]"} />
+                    <span>Xəbərdarlıqlar</span>
+                  </h3>
+                  <span
+                    className={`font-mono-kpi px-2 py-0.5 rounded-md text-xs font-bold ${
+                      alertCount > 0 ? "bg-[#3A1C1C] text-[#FF453A]" : "bg-[#32D74B]/15 text-[#32D74B]"
+                    }`}
+                  >
+                    {alertCount}
+                  </span>
+                </div>
+
+                <div className="space-y-3 flex-1 overflow-y-auto max-h-[380px] pr-1">
+                  {alertCount === 0 ? (
+                    <div className="p-4 rounded-xl bg-[#121212] border border-[#2C2C2E] border-l-4 border-l-[#32D74B] space-y-1.5">
+                      <div className="text-xs font-semibold text-[#32D74B] flex items-center gap-1.5">
+                        <Icon name="checkCircle" size={15} />
+                        <span>Bütün göstəricilər normaldır</span>
+                      </div>
+                      <p className="text-xs text-[#98989D] leading-relaxed">
+                        Seçilmiş dövrdə aşağı bal (&lt;65) və ya kritik meyar (&lt;2.8) qeydə alınmayıb.
+                      </p>
+                    </div>
+                  ) : (
+                    <>
+                      {isRts && dashboardData.inactiveSchools > 0 && (
+                        <div className="wv-alert p-3.5 space-y-1">
+                          <div className="flex items-center justify-between text-xs font-bold">
+                            <span>Aktiv olmayan məktəblər</span>
+                            <span className="font-mono-kpi">{dashboardData.inactiveSchools} / 36</span>
+                          </div>
+                          <div className="text-[11px] text-[#FF453A]/90">
+                            {formatMonthLabel(monthFilter)} dövründə hələ dərs dinləməsi daxil edilməyən məktəblər mövcuddur.
+                          </div>
+                        </div>
+                      )}
+
+                      {dashboardData.weakCriteria.map((wc) => (
+                        <div key={wc.id} className="wv-alert p-3.5 space-y-1">
+                          <div className="flex items-center justify-between gap-2 text-xs font-bold">
+                            <span className="truncate">{wc.fullLabel}</span>
+                            <span className="font-mono-kpi shrink-0">{wc.value.toFixed(1)} / 4</span>
+                          </div>
+                          <div className="text-[11px] text-[#FF453A]/90">
+                            Orta göstərici 2.8 həddindən aşağıdır — metodiki dəstək tövsiyə olunur.
+                          </div>
+                        </div>
+                      ))}
+
+                      {dashboardData.lowScoreObs.slice(0, 5).map((obs) => (
+                        <div key={obs.id} className="wv-alert p-3.5 space-y-1.5">
+                          <div className="flex items-center justify-between gap-2 text-xs font-bold">
+                            <span className="truncate">{obs.teacher_name}</span>
+                            <span className="font-mono-kpi shrink-0">{obs.total_score} / 100</span>
+                          </div>
+                          <div className="text-[11px] text-[#FF453A]/90 truncate">
+                            {obs.subject} ({obs.grade}) • {obs.lesson_date}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setViewingObs(obs)}
+                            className="text-[11px] font-bold underline text-white/90 hover:text-white"
+                          >
+                            Müşahidəyə bax →
+                          </button>
+                        </div>
+                      ))}
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* ROW 3: 12-COL FULL DATA TABLE */}
+            {isRts ? (
+              <div className="wv-card-flush overflow-hidden">
+                <div className="p-5 border-b border-[#2C2C2E] flex flex-wrap items-center justify-between gap-3">
+                  <div className="relative flex-1 min-w-[220px]">
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#98989D]">
+                      <Icon name="search" size={14} />
+                    </span>
+                    <input
+                      type="text"
+                      placeholder="Məktəb adı ilə axtar..."
+                      value={centerSearch}
+                      onChange={(e) => setCenterSearch(e.target.value)}
+                      className="wv-input !pl-9 !py-2 !text-xs"
+                    />
+                  </div>
+                  <div className="flex gap-1.5">
+                    {[
+                      { id: "all", label: "Hamısı (36)" },
+                      { id: "tam_orta", label: "Tam orta (34)" },
+                      { id: "umumi_orta", label: "Ümumi orta (2)" }
+                    ].map((f) => (
+                      <button
+                        key={f.id}
+                        type="button"
+                        onClick={() => setSchoolTypeFilter(f.id)}
+                        className={`px-3 py-2 rounded-lg text-xs font-semibold transition ${
+                          schoolTypeFilter === f.id
+                            ? "bg-[#00E5FF] text-[#121212]"
+                            : "bg-[#121212] text-[#98989D] border border-[#2C2C2E] hover:text-white"
+                        }`}
+                      >
+                        {f.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs sm:text-sm wv-table">
+                    <thead className="bg-[#121212] border-b border-[#2C2C2E] text-[11px] uppercase tracking-wider text-[#98989D]">
+                      <tr>
+                        <th className="py-3 px-4">#</th>
+                        <th className="py-3 px-4">Məktəb</th>
+                        <th className="py-3 px-4">Növ</th>
+                        <th className="py-3 px-4 text-center">Direktor</th>
+                        <th className="py-3 px-4 text-center">Dərs Müdiri</th>
+                        <th className="py-3 px-4 text-center">Cəmi</th>
+                        <th className="py-3 px-4 text-center">Orta Bal</th>
+                        <th className="py-3 px-4 text-right">Əməliyyat</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {dashboardData.bySchool.map((s, idx) => (
+                        <tr key={s.id}>
+                          <td className="py-3 px-4 font-mono-kpi text-[#98989D]">{idx + 1}</td>
+                          <td className="py-3 px-4 font-medium text-white">{s.name}</td>
+                          <td className="py-3 px-4">
+                            <span className="px-2 py-0.5 rounded-md bg-[#121212] border border-[#2C2C2E] text-[#98989D] text-[11px] whitespace-nowrap">
+                              {s.type === "umumi_orta" ? "Ümumi orta (1-9)" : "Tam orta"}
+                            </span>
+                          </td>
+                          <td className="py-3 px-4 text-center font-mono-kpi text-[#98989D]">{s.dirCount}</td>
+                          <td className="py-3 px-4 text-center font-mono-kpi text-[#98989D]">{s.depCount}</td>
+                          <td className="py-3 px-4 text-center font-mono-kpi font-bold text-white">{s.total}</td>
+                          <td className="py-3 px-4 text-center">
+                            <span className={`font-mono-kpi px-2.5 py-0.5 rounded-md text-xs font-bold ${scoreBadgeClass(s.avg)}`}>
+                              {s.avg ? `${s.avg}/100` : "—"}
+                            </span>
+                          </td>
+                          <td className="py-3 px-4 text-right">
+                            <button
+                              type="button"
+                              onClick={() => { setSelectedSchoolFilter(s.id); setTab("list"); }}
+                              className="px-3 py-1.5 rounded-lg bg-[#00E5FF]/10 hover:bg-[#00E5FF]/20 border border-[#00E5FF]/30 text-[#00E5FF] text-xs font-semibold whitespace-nowrap transition"
+                            >
+                              Dərslərə bax →
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ) : (
+              <div className="wv-card-flush overflow-hidden">
+                <div className="p-5 border-b border-[#2C2C2E] flex items-center justify-between gap-3">
+                  <h3 className="text-base font-semibold text-white">Son Dərs Müşahidələri</h3>
+                  <button
+                    type="button"
+                    onClick={() => setTab("list")}
+                    className="text-xs font-semibold text-[#00E5FF] hover:underline"
+                  >
+                    Bütün arxivə bax ({visibleObservations.length}) →
+                  </button>
+                </div>
+                {dashboardData.scopedObs.length === 0 ? (
+                  <div className="p-10 text-center text-sm text-[#98989D]">
+                    Bu ay üzrə hələ müşahidə qeydə alınmayıb.{" "}
+                    <button
+                      type="button"
+                      onClick={() => { resetForm(); setTab("new"); }}
+                      className="text-[#00E5FF] font-semibold underline ml-1"
+                    >
+                      İlk müşahidəni əlavə et
+                    </button>
+                  </div>
+                ) : (
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-xs sm:text-sm wv-table">
+                      <thead className="bg-[#121212] border-b border-[#2C2C2E] text-[11px] uppercase tracking-wider text-[#98989D]">
+                        <tr>
+                          <th className="py-3 px-4">Tarix</th>
+                          <th className="py-3 px-4">Müəllim</th>
+                          <th className="py-3 px-4">Fənn / Sinif</th>
+                          <th className="py-3 px-4">Mövzu</th>
+                          <th className="py-3 px-4 text-center">ARTİ Balı</th>
+                          <th className="py-3 px-4 text-right">Əməliyyat</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {dashboardData.scopedObs.slice(0, 8).map((obs) => (
+                          <tr key={obs.id}>
+                            <td className="py-3 px-4 font-mono-kpi text-[#98989D] whitespace-nowrap">{obs.lesson_date}</td>
+                            <td className="py-3 px-4 font-medium text-white">{obs.teacher_name}</td>
+                            <td className="py-3 px-4 text-[#98989D] whitespace-nowrap">{obs.subject} • <span className="font-mono-kpi text-white">{obs.grade}</span></td>
+                            <td className="py-3 px-4 text-[#98989D] max-w-xs truncate">{obs.topic}</td>
+                            <td className="py-3 px-4 text-center">
+                              <span className={`font-mono-kpi px-2.5 py-0.5 rounded-md text-xs font-bold ${scoreBadgeClass(obs.total_score)}`}>
+                                {obs.total_score}/100
+                              </span>
+                            </td>
+                            <td className="py-3 px-4 text-right">
+                              <button
+                                type="button"
+                                onClick={() => setViewingObs(obs)}
+                                className="px-3 py-1.5 rounded-lg bg-[#00E5FF]/10 hover:bg-[#00E5FF]/20 border border-[#00E5FF]/30 text-[#00E5FF] text-xs font-semibold transition"
+                              >
+                                Bax
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        );
+      };
 
       return (
         <>
           <PrintReport obs={printObs} />
 
-          <div className={`no-print min-h-screen relative overflow-x-hidden pb-16 ${dark ? "theme-dark bg-[#070B14] text-slate-100" : "theme-light bg-gradient-to-br from-slate-50 via-indigo-50/35 to-blue-50/50 text-slate-900"}`}>
-            <div className="orb-1 fixed -top-32 -left-24 w-[420px] h-[420px] rounded-full bg-blue-600/25 blur-3xl pointer-events-none" />
-            <div className="orb-2 fixed top-1/3 -right-32 w-[380px] h-[380px] rounded-full bg-indigo-500/20 blur-3xl pointer-events-none" />
-
+          <div className="no-print min-h-screen bg-[#121212] text-white pb-16">
+            {/* Toast Notification */}
             {toast && (
-              <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-blue-600 text-white text-sm font-medium shadow-2xl">
-                {toast}
+              <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-[#00E5FF] text-[#121212] text-sm font-bold shadow-2xl flex items-center gap-2">
+                <Icon name="checkCircle" size={16} />
+                <span>{toast}</span>
               </div>
             )}
 
-            {/* Sticky Top Header */}
-            <header className={`sticky top-0 z-30 px-4 py-3 ${glassClass} border-t-0 border-x-0`}>
-              <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            {/* Sticky Power BI Command Header */}
+            <header className="sticky top-0 z-30 bg-[#1E1E1E] border-b border-[#2C2C2E]">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold shadow-lg">
-                    A
+                  <div className="w-10 h-10 rounded-xl bg-[#00E5FF]/10 border border-[#00E5FF]/35 flex items-center justify-center text-[#00E5FF] shrink-0">
+                    <Icon name="gauge" size={20} />
                   </div>
                   <div>
-                    <div className="text-sm sm:text-base font-bold leading-tight flex flex-wrap items-center gap-2">
-                      <span>{user.role === "rts_mudir" ? "Babək RTŞ • Mərkəzi Panel" : getSchoolName(user.school_id)}</span>
+                    <div className="text-sm sm:text-base font-semibold text-white leading-tight flex flex-wrap items-center gap-2">
+                      <span>{isRts ? "Babək RTŞ • Mərkəzi Monitorinq" : getSchoolName(user.school_id)}</span>
                       {currentSchoolObj?.type === "umumi_orta" && (
-                        <span className="px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-400 text-[10px] font-semibold">
+                        <span className="font-mono-kpi px-2 py-0.5 rounded-md bg-[#252525] border border-[#2C2C2E] text-[#00E5FF] text-[10px] font-semibold">
                           Ümumi orta (1–9)
                         </span>
                       )}
                     </div>
-                    <div className="text-[11px] opacity-70 flex items-center gap-2 mt-0.5">
+                    <div className="text-xs text-[#98989D] flex flex-wrap items-center gap-2 mt-0.5">
                       <span>{user.full_name} • {getRoleLabel(user.role)}</span>
-                      <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px]">
-                        {user.mode === "cloud" ? "Bulud" : "Lokal"}
-                      </span>
-                      <span className={`px-1.5 py-0.5 rounded text-[10px] ${isOnline ? "bg-blue-500/20 text-blue-400" : "bg-red-500/20 text-red-400"}`}>
-                        {isOnline ? "● Onlayn" : "○ Oflayn"}
-                      </span>
                     </div>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => setDark(!dark)}
-                    className="btn-neutral-soft px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 border border-white/15 hover:bg-white/20 transition"
-                  >
-                    {dark ? "☀️" : "🌙"}
-                  </button>
+                  <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#121212] border border-[#2C2C2E] text-[11px] font-mono-kpi">
+                    <span className={`w-2 h-2 rounded-full ${isOnline ? "bg-[#32D74B] live-dot" : "bg-[#FF453A]"}`} />
+                    <span className={isOnline ? "text-[#32D74B]" : "text-[#FF453A]"}>
+                      {isOnline ? "CANLI" : "OFLAYN"}
+                    </span>
+                    <span className="text-[#2C2C2E]">|</span>
+                    <span className="text-[#98989D]">{user.mode === "cloud" ? "BULUD" : "LOKAL"}</span>
+                  </div>
                   <button
                     onClick={() => {
                       if (user.mode === "cloud") getSupabaseClient()?.auth.signOut();
                       setUser(null);
                     }}
-                    className="btn-red-soft px-3 py-2 rounded-xl text-xs font-semibold bg-red-500/15 text-red-400 border border-red-500/30 hover:bg-red-500/25 transition"
+                    className="px-3 py-2 rounded-xl bg-[#3A1C1C] hover:bg-[#4A2222] text-[#FF453A] border border-[#FF453A]/30 text-xs font-semibold flex items-center gap-1.5 transition"
                   >
-                    Çıxış
+                    <Icon name="logout" size={14} />
+                    <span>Çıxış</span>
                   </button>
                 </div>
               </div>
 
-              {/* Navigation Pills */}
-              <div className="max-w-6xl mx-auto mt-3 flex gap-2 overflow-x-auto no-scrollbar">
-                {user.role === "rts_mudir" && (
+              {/* Navigation Bar */}
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-3 flex gap-2 overflow-x-auto no-scrollbar">
+                {isRts ? (
                   <button
                     onClick={() => setTab("center")}
-                    className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${tab === "center" ? "bg-blue-600 text-white shadow-md" : "btn-neutral-soft bg-white/10 hover:bg-white/20 border border-white/10"}`}
+                    className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 transition ${
+                      tab === "center"
+                        ? "bg-[#00E5FF] text-[#121212] font-bold"
+                        : "bg-[#121212] text-[#98989D] border border-[#2C2C2E] hover:text-white"
+                    }`}
                   >
-                    🏛️ Rayon İcmalı (36 Məktəb)
+                    <Icon name="building" size={14} />
+                    <span>Rayon İcmalı (36 Məktəb)</span>
                   </button>
-                )}
-                {user.role !== "rts_mudir" && (
-                  <button
-                    onClick={() => { resetForm(); setTab("new"); }}
-                    className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${tab === "new" ? "bg-blue-600 text-white shadow-md" : "btn-neutral-soft bg-white/10 hover:bg-white/20 border border-white/10"}`}
-                  >
-                    ➕ Yeni ARTİ Müşahidə
-                  </button>
+                ) : (
+                  <>
+                    <button
+                      onClick={() => setTab("overview")}
+                      className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 transition ${
+                        tab === "overview"
+                          ? "bg-[#00E5FF] text-[#121212] font-bold"
+                          : "bg-[#121212] text-[#98989D] border border-[#2C2C2E] hover:text-white"
+                      }`}
+                    >
+                      <Icon name="activity" size={14} />
+                      <span>Analitika Paneli</span>
+                    </button>
+                    <button
+                      onClick={() => { resetForm(); setTab("new"); }}
+                      className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 transition ${
+                        tab === "new"
+                          ? "bg-[#00E5FF] text-[#121212] font-bold"
+                          : "bg-[#121212] text-[#98989D] border border-[#2C2C2E] hover:text-white"
+                      }`}
+                    >
+                      <Icon name="plus" size={14} />
+                      <span>Yeni ARTİ Müşahidə</span>
+                    </button>
+                  </>
                 )}
                 <button
                   onClick={() => setTab("list")}
-                  className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${tab === "list" ? "bg-blue-600 text-white shadow-md" : "btn-neutral-soft bg-white/10 hover:bg-white/20 border border-white/10"}`}
+                  className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 transition ${
+                    tab === "list"
+                      ? "bg-[#00E5FF] text-[#121212] font-bold"
+                      : "bg-[#121212] text-[#98989D] border border-[#2C2C2E] hover:text-white"
+                  }`}
                 >
-                  📂 Bütün Dinləmələr ({visibleObservations.length})
+                  <Icon name="folder" size={14} />
+                  <span>Dinləmə Arxivi</span>
+                  <span className={`font-mono-kpi px-1.5 py-0.5 rounded text-[10px] ${tab === "list" ? "bg-[#121212]/20 text-[#121212]" : "bg-[#252525] text-white"}`}>
+                    {visibleObservations.length}
+                  </span>
                 </button>
               </div>
             </header>
 
-            <main className="max-w-6xl mx-auto p-4 relative z-10">
-              {/* =========================================================
-                  TAB 1: BABƏK RTŞ MƏRKƏZİ PANEL (36 MƏKTƏB)
-                 ========================================================= */}
-              {tab === "center" && user.role === "rts_mudir" && (
-                <div className="space-y-5">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                      <h2 className="text-lg font-bold">Babək Rayonu — 36 Ümumtəhsil Məktəbi</h2>
-                      <div className="text-xs opacity-65">34 tam orta məktəb • 2 ümumi orta məktəb (Gülşənabad, Araz)</div>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <select
-                        value={monthFilter}
-                        onChange={(e) => setMonthFilter(e.target.value)}
-                        className={`px-4 py-2 rounded-xl text-xs font-semibold outline-none border ${dark ? "bg-slate-900 border-white/15" : "bg-white border-slate-300"}`}
-                      >
-                        {availableMonths.map((m) => (
-                          <option key={m} value={m}>{formatMonthLabel(m)}</option>
-                        ))}
-                        <option value="all">Bütün aylar</option>
-                      </select>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const rows = centerStats.bySchool.map((s, idx) => ({
-                            "№": idx + 1,
-                            "Məktəb": s.name,
-                            "Növ": s.type === "umumi_orta" ? "Ümumi orta (1-9)" : "Tam orta (1-11)",
-                            "Direktor (dərs sayı)": s.dirCount,
-                            "Dərs Müdiri (dərs sayı)": s.depCount,
-                            "Cəmi Dinləmə": s.total,
-                            "Orta ARTİ Balı (100-dən)": s.avg || 0
-                          }));
-                          exportToExcel(rows, "Babek_RTS_Icmal", `Babek_RTS_Icmal_${monthFilter}`);
-                          showToast("Excel hesabatı yükləndi!");
-                        }}
-                        className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition"
-                      >
-                        📊 Excel-ə çıxar
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* KPI Cards */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div className={`p-4 rounded-2xl ${glassClass}`}>
-                      <div className="text-xs opacity-65">Cəmi məktəb</div>
-                      <div className="text-2xl font-bold mt-1">36</div>
-                      <div className="text-[10px] opacity-60">34 tam • 2 ümumi orta</div>
-                    </div>
-                    <div className={`p-4 rounded-2xl ${glassClass}`}>
-                      <div className="text-xs opacity-65">Dinlənilən dərs</div>
-                      <div className="text-2xl font-bold mt-1 text-blue-500">{centerStats.totalLessons}</div>
-                    </div>
-                    <div className={`p-4 rounded-2xl ${glassClass}`}>
-                      <div className="text-xs opacity-65">Orta ARTİ balı</div>
-                      <div className="text-2xl font-bold mt-1 text-emerald-500">{centerStats.avgAll} / 100</div>
-                    </div>
-                    <div className={`p-4 rounded-2xl ${glassClass}`}>
-                      <div className="text-xs opacity-65">Aktiv məktəb</div>
-                      <div className="text-2xl font-bold mt-1 text-indigo-400">{centerStats.activeSchools} / 36</div>
-                    </div>
-                  </div>
-
-                  {/* 11 Meyar Analitikası */}
-                  <div className={`p-5 rounded-3xl space-y-3 ${glassClass}`}>
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-sm font-bold">📈 11 ARTİ Meyarı üzrə Rayon Analitikası (Orta Bal / 4.0)</h3>
-                      <span className="text-[11px] opacity-60">{formatMonthLabel(monthFilter)}</span>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                      {centerStats.criteriaStats.map((cs) => {
-                        const pct = Math.round((cs.avg / 4) * 100);
-                        const barColor = cs.avg >= 3.2 ? "bg-emerald-500" : cs.avg >= 2.5 ? "bg-blue-500" : cs.avg > 0 ? "bg-amber-500" : "bg-white/20";
-                        return (
-                          <div key={cs.id} className="card-inner p-3 rounded-xl bg-white/[0.04] border border-white/10">
-                            <div className="flex items-center justify-between text-[11px] mb-1.5 gap-2">
-                              <span className="truncate font-medium">{cs.title}</span>
-                              <span className="font-bold shrink-0">{cs.avg ? cs.avg.toFixed(1) : "—"}</span>
-                            </div>
-                            <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                              <div className={`h-full rounded-full ${barColor}`} style={{ width: `${pct}%` }} />
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Filters */}
-                  <div className="flex flex-wrap gap-2 items-center">
-                    <input
-                      type="text"
-                      placeholder="🔍 Məktəb adı ilə axtar..."
-                      value={centerSearch}
-                      onChange={(e) => setCenterSearch(e.target.value)}
-                      className={`flex-1 min-w-[200px] px-4 py-2 rounded-xl text-xs outline-none border ${dark ? "bg-white/10 border-white/15 text-white" : "bg-white border-slate-300"}`}
-                    />
-                    <div className="flex gap-1.5">
-                      <button
-                        onClick={() => setSchoolTypeFilter("all")}
-                        className={`px-3 py-2 rounded-xl text-xs font-semibold ${schoolTypeFilter === "all" ? "bg-blue-600 text-white" : "btn-neutral-soft bg-white/10 border border-white/10"}`}
-                      >
-                        Hamısı (36)
-                      </button>
-                      <button
-                        onClick={() => setSchoolTypeFilter("tam_orta")}
-                        className={`px-3 py-2 rounded-xl text-xs font-semibold ${schoolTypeFilter === "tam_orta" ? "bg-blue-600 text-white" : "btn-neutral-soft bg-white/10 border border-white/10"}`}
-                      >
-                        Tam orta (34)
-                      </button>
-                      <button
-                        onClick={() => setSchoolTypeFilter("umumi_orta")}
-                        className={`px-3 py-2 rounded-xl text-xs font-semibold ${schoolTypeFilter === "umumi_orta" ? "bg-amber-600 text-white" : "btn-neutral-soft bg-white/10 border border-white/10"}`}
-                      >
-                        Ümumi orta (2)
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Schools Table */}
-                  <div className={`rounded-3xl overflow-hidden ${glassClass}`}>
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-left text-xs sm:text-sm">
-                        <thead className="table-head bg-white/[0.06] text-[11px] font-bold uppercase tracking-wider opacity-80">
-                          <tr>
-                            <th className="p-3.5">#</th>
-                            <th className="p-3.5">Məktəb</th>
-                            <th className="p-3.5">Növ</th>
-                            <th className="p-3.5 text-center">Direktor</th>
-                            <th className="p-3.5 text-center">Dərs Müdiri</th>
-                            <th className="p-3.5 text-center">Cəmi</th>
-                            <th className="p-3.5 text-center">Orta Bal</th>
-                            <th className="p-3.5 text-right">Əməliyyat</th>
-                          </tr>
-                        </thead>
-                        <tbody className="table-divide divide-y divide-white/10">
-                          {centerStats.bySchool.map((s, idx) => (
-                            <tr key={s.id} className="hover:bg-white/5 transition">
-                              <td className="p-3.5 opacity-60">{idx + 1}</td>
-                              <td className="p-3.5 font-medium">{s.name}</td>
-                              <td className="p-3.5">
-                                {s.type === "umumi_orta" ? (
-                                  <span className="px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-400 text-[10px] font-semibold whitespace-nowrap">
-                                    Ümumi orta
-                                  </span>
-                                ) : (
-                                  <span className="px-2 py-0.5 rounded-lg bg-blue-500/15 text-blue-400 text-[10px] font-semibold whitespace-nowrap">
-                                    Tam orta
-                                  </span>
-                                )}
-                              </td>
-                              <td className="p-3.5 text-center">{s.dirCount}</td>
-                              <td className="p-3.5 text-center">{s.depCount}</td>
-                              <td className="p-3.5 text-center font-bold">{s.total}</td>
-                              <td className="p-3.5 text-center">
-                                <span className={`px-2 py-0.5 rounded-lg text-xs font-semibold ${s.avg >= 80 ? "bg-emerald-500/20 text-emerald-400" : s.avg > 0 ? "bg-amber-500/20 text-amber-400" : "bg-white/10 opacity-50"}`}>
-                                  {s.avg ? `${s.avg}/100` : "—"}
-                                </span>
-                              </td>
-                              <td className="p-3.5 text-right">
-                                <button
-                                  onClick={() => { setSelectedSchoolFilter(s.id); setTab("list"); }}
-                                  className="btn-blue-soft px-3 py-1.5 rounded-xl bg-blue-600/25 hover:bg-blue-600/40 border border-blue-400/30 text-blue-400 text-xs font-bold whitespace-nowrap transition"
-                                >
-                                  Dərslərə bax →
-                                </button>
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                </div>
-              )}
+            <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-6">
+              {/* TAB: DASHBOARD (RTŞ CENTER OR SCHOOL OVERVIEW) */}
+              {((tab === "center" && isRts) || (tab === "overview" && !isRts)) && renderDashboard()}
 
               {/* =========================================================
-                  TAB 2: YENİ ARTİ DƏRS MÜŞAHİDƏSİ FORMASI
+                  TAB: YENİ ARTİ DƏRS MÜŞAHİDƏSİ FORMASI
                  ========================================================= */}
               {tab === "new" && (
-                <form onSubmit={handleSave} className="space-y-5">
-                  <div className={`p-4 rounded-3xl flex flex-wrap items-center justify-between gap-4 ${glassClass}`}>
+                <form onSubmit={handleSave} className="space-y-6">
+                  {/* Live Telemetry Header */}
+                  <div className="wv-card flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
-                      <ScoreRing score={totalScore} max={100} dark={dark} />
+                      <ScoreRing score={totalScore} max={100} size={68} />
                       <div>
-                        <div className="text-sm font-bold">{editingId ? "Müşahidənin Redaktəsi" : "ARTİ Rubrik – Müşahidə Forması"}</div>
-                        <div className="text-xs opacity-70">11 meyar üzrə canlı qiymətləndirmə (maksimum 100 bal)</div>
+                        <h2 className="text-[20px] sm:text-[24px] font-semibold text-white leading-tight">
+                          {editingId ? "Müşahidənin Redaktəsi" : "ARTİ Rubrik – Müşahidə Forması"}
+                        </h2>
+                        <div className="text-xs text-[#98989D] mt-1 flex items-center gap-3">
+                          <span>11 meyar üzrə canlı qiymətləndirmə</span>
+                          <span className="font-mono-kpi text-[#00E5FF] font-semibold">
+                            {completedCriteriaCount} / 11 doldurulub
+                          </span>
+                        </div>
                       </div>
                     </div>
+
                     <div className="flex gap-1.5 flex-wrap">
                       {ARTI_CRITERIA.map((c) => {
                         const sc = rubricScores[c.id]?.score || 0;
@@ -2100,7 +2773,11 @@
                           <a
                             key={c.id}
                             href={`#crit-${c.id}`}
-                            className={`w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center transition ${sc > 0 ? "bg-blue-600 text-white" : "bg-white/10 opacity-60"}`}
+                            className={`w-8 h-8 rounded-lg font-mono-kpi text-xs font-bold flex items-center justify-center border transition ${
+                              sc > 0
+                                ? "bg-[#00E5FF] text-[#121212] border-[#00E5FF]"
+                                : "bg-[#121212] text-[#98989D] border-[#2C2C2E] hover:border-[#00E5FF]/50"
+                            }`}
                           >
                             {c.id}
                           </a>
@@ -2109,10 +2786,10 @@
                     </div>
                   </div>
 
-                  {/* General Metadata */}
-                  <div className={`p-5 rounded-3xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 ${glassClass}`}>
-                    <div>
-                      <label className="text-xs opacity-70 block mb-1">Müəllimin adı, soyadı *</label>
+                  {/* General Metadata (12-col grid) */}
+                  <div className="wv-card grid grid-cols-12 gap-4">
+                    <div className="col-span-12 sm:col-span-6 lg:col-span-4">
+                      <label className="text-xs font-medium text-[#98989D] block mb-1.5">Müəllimin adı, soyadı *</label>
                       <input
                         type="text"
                         required
@@ -2120,28 +2797,28 @@
                         placeholder="Məs: Əliyeva Sevinc"
                         value={teacherName}
                         onChange={(e) => setTeacherName(e.target.value)}
-                        className={inputClass}
+                        className="wv-input"
                       />
                       <datalist id="teachers-datalist">
                         {schoolTeachers.map((t, i) => <option key={i} value={t} />)}
                       </datalist>
                     </div>
-                    <div>
-                      <label className="text-xs opacity-70 block mb-1">
+                    <div className="col-span-6 sm:col-span-3 lg:col-span-2">
+                      <label className="text-xs font-medium text-[#98989D] block mb-1.5">
                         Sinif {currentSchoolObj?.type === "umumi_orta" ? "(1–9)" : "(1–11)"}
                       </label>
-                      <select value={grade} onChange={(e) => setGrade(e.target.value)} className={inputClass}>
-                        {availableGrades.map((g) => <option key={g} value={g} className="text-black">{g}</option>)}
+                      <select value={grade} onChange={(e) => setGrade(e.target.value)} className="wv-input font-mono-kpi">
+                        {availableGrades.map((g) => <option key={g} value={g}>{g}</option>)}
                       </select>
                     </div>
-                    <div>
-                      <label className="text-xs opacity-70 block mb-1">Fənn</label>
-                      <select value={subject} onChange={(e) => setSubject(e.target.value)} className={inputClass}>
-                        {SUBJECTS.map((s) => <option key={s} value={s} className="text-black">{s}</option>)}
+                    <div className="col-span-6 sm:col-span-3 lg:col-span-2">
+                      <label className="text-xs font-medium text-[#98989D] block mb-1.5">Fənn</label>
+                      <select value={subject} onChange={(e) => setSubject(e.target.value)} className="wv-input">
+                        {SUBJECTS.map((s) => <option key={s} value={s}>{s}</option>)}
                       </select>
                     </div>
-                    <div className="sm:col-span-2 lg:col-span-1">
-                      <label className="text-xs opacity-70 block mb-1">Mövzu (Siyahıdan seçin və ya yazın) *</label>
+                    <div className="col-span-12 lg:col-span-4">
+                      <label className="text-xs font-medium text-[#98989D] block mb-1.5">Mövzu (Siyahıdan seçin və ya yazın) *</label>
                       <input
                         type="text"
                         required
@@ -2149,32 +2826,33 @@
                         placeholder="Mövzunu seçin və ya daxil edin..."
                         value={topic}
                         onChange={(e) => setTopic(e.target.value)}
-                        className={inputClass}
+                        className="wv-input"
                       />
                       <datalist id="topics-datalist">
                         {suggestedTopics.map((t, i) => <option key={i} value={t} />)}
                       </datalist>
                     </div>
-                    <div>
-                      <label className="text-xs opacity-70 block mb-1">Tarix</label>
-                      <input type="date" value={lessonDate} onChange={(e) => setLessonDate(e.target.value)} className={inputClass} />
+                    <div className="col-span-6 sm:col-span-6 lg:col-span-3">
+                      <label className="text-xs font-medium text-[#98989D] block mb-1.5">Tarix</label>
+                      <input type="date" value={lessonDate} onChange={(e) => setLessonDate(e.target.value)} className="wv-input font-mono-kpi" />
                     </div>
-                    <div>
-                      <label className="text-xs opacity-70 block mb-1">Dərs saatı</label>
-                      <select value={lessonHour} onChange={(e) => setLessonHour(e.target.value)} className={inputClass}>
-                        {LESSON_HOURS.map((h) => <option key={h} value={h} className="text-black">{h}</option>)}
+                    <div className="col-span-6 sm:col-span-6 lg:col-span-3">
+                      <label className="text-xs font-medium text-[#98989D] block mb-1.5">Dərs saatı</label>
+                      <select value={lessonHour} onChange={(e) => setLessonHour(e.target.value)} className="wv-input">
+                        {LESSON_HOURS.map((h) => <option key={h} value={h}>{h}</option>)}
                       </select>
                     </div>
                   </div>
 
                   {/* Previous Observation Reminder Banner */}
                   {previousTeacherObs && (
-                    <div className="p-4 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-xs space-y-1">
-                      <div className="font-bold text-amber-400">
-                        📌 {previousTeacherObs.teacher_name} — Əvvəlki müşahidə xatırlatması ({previousTeacherObs.lesson_date} • Bal: {previousTeacherObs.total_score}/100)
+                    <div className="p-4 rounded-xl bg-[#1E1E1E] border border-[#2C2C2E] border-l-4 border-l-[#00E5FF] text-xs space-y-1">
+                      <div className="font-semibold text-[#00E5FF] flex items-center justify-between gap-2">
+                        <span>Əvvəlki müşahidə xatırlatması — {previousTeacherObs.teacher_name}</span>
+                        <span className="font-mono-kpi">{previousTeacherObs.lesson_date} • {previousTeacherObs.total_score}/100</span>
                       </div>
-                      <div className="opacity-90">
-                        <b>Növbəti müşahidə üçün diqqət nöqtəsi:</b> {previousTeacherObs.next_focus || "Qeyd edilməyib"}
+                      <div className="text-[#98989D]">
+                        <b className="text-white">Növbəti diqqət nöqtəsi:</b> {previousTeacherObs.next_focus || "Qeyd edilməyib"}
                       </div>
                     </div>
                   )}
@@ -2184,18 +2862,28 @@
                     {ARTI_CRITERIA.map((c) => {
                       const current = rubricScores[c.id] || { score: 0, note: "" };
                       return (
-                        <div id={`crit-${c.id}`} key={c.id} className={`p-5 rounded-3xl space-y-3.5 ${glassClass}`}>
-                          <div className="flex items-start justify-between gap-2">
+                        <div id={`crit-${c.id}`} key={c.id} className="wv-card space-y-4 scroll-mt-28">
+                          <div className="flex items-start justify-between gap-3">
                             <div>
-                              <h3 className="text-accent-blue text-sm sm:text-base font-bold text-blue-400">{c.title}</h3>
-                              <p className="text-xs opacity-75 mt-1"><span className="font-semibold">Nəyə baxılmalıdır?</span> {c.lookFor}</p>
+                              <h3 className="text-base font-semibold text-white">{c.title}</h3>
+                              <p className="text-xs text-[#98989D] mt-1 leading-relaxed">
+                                <span className="text-white/90 font-medium">Nəyə baxılmalıdır?</span> {c.lookFor}
+                              </p>
                             </div>
-                            <span className="px-2.5 py-1 rounded-xl btn-blue-soft border border-blue-400/25 bg-blue-500/20 text-blue-400 text-xs font-bold shrink-0">
+                            <span
+                              className={`font-mono-kpi px-3 py-1 rounded-lg text-xs font-bold shrink-0 ${
+                                current.score >= 3
+                                  ? "bg-[#32D74B]/15 text-[#32D74B] border border-[#32D74B]/30"
+                                  : current.score > 0
+                                  ? "bg-[#3A1C1C] text-[#FF453A] border border-[#FF453A]/40"
+                                  : "bg-[#121212] text-[#98989D] border border-[#2C2C2E]"
+                              }`}
+                            >
                               {current.score} / 4
                             </span>
                           </div>
 
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             {c.levels.map((desc, idx) => {
                               const val = idx + 1;
                               const active = current.score === val;
@@ -2204,21 +2892,23 @@
                                   type="button"
                                   key={val}
                                   onClick={() => setRubricScores((prev) => ({ ...prev, [c.id]: { ...prev[c.id], score: val } }))}
-                                  className={`p-3 rounded-2xl text-left text-xs leading-relaxed border transition ${
+                                  className={`p-3.5 rounded-xl text-left text-xs leading-relaxed border transition ${
                                     active
-                                      ? "bg-blue-600/25 border-blue-400 shadow-md"
-                                      : dark
-                                      ? "bg-white/5 border-white/10 hover:bg-white/10"
-                                      : "bg-white/60 border-slate-200 hover:bg-white"
+                                      ? "bg-[#00E5FF]/10 border-[#00E5FF] text-white"
+                                      : "bg-[#121212] border-[#2C2C2E] text-[#98989D] hover:bg-[#252525] hover:text-white"
                                   }`}
                                 >
-                                  <div className="flex items-center gap-2 mb-1">
-                                    <span className={`w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center ${active ? "bg-blue-500 text-white" : "bg-white/15"}`}>
+                                  <div className="flex items-center gap-2 mb-1.5">
+                                    <span
+                                      className={`w-6 h-6 rounded-md font-mono-kpi text-xs font-bold flex items-center justify-center ${
+                                        active ? "bg-[#00E5FF] text-[#121212]" : "bg-[#252525] text-white"
+                                      }`}
+                                    >
                                       {val}
                                     </span>
-                                    <span className="font-semibold opacity-80">Səviyyə {val}</span>
+                                    <span className={`font-semibold ${active ? "text-[#00E5FF]" : "text-white"}`}>Səviyyə {val}</span>
                                   </div>
-                                  <div className="opacity-85">{desc}</div>
+                                  <div>{desc}</div>
                                 </button>
                               );
                             })}
@@ -2229,30 +2919,33 @@
                               <button
                                 type="button"
                                 onClick={() => setActiveNoteCritId(activeNoteCritId === c.id ? null : c.id)}
-                                className={`px-3 py-2.5 rounded-xl border text-xs font-bold shrink-0 transition flex items-center gap-1.5 ${
+                                className={`px-3.5 py-2.5 rounded-xl border text-xs font-semibold shrink-0 transition flex items-center gap-1.5 ${
                                   activeNoteCritId === c.id
-                                    ? "bg-blue-600 text-white border-blue-400"
-                                    : "btn-blue-soft bg-blue-600/20 hover:bg-blue-600/35 border-blue-400/35 text-blue-300"
+                                    ? "bg-[#00E5FF] text-[#121212] border-[#00E5FF] font-bold"
+                                    : "bg-[#121212] hover:bg-[#252525] border-[#2C2C2E] text-[#00E5FF]"
                                 }`}
                               >
-                                <span>📋 Şablon</span>
-                                <span className="opacity-80">{activeNoteCritId === c.id ? "▴" : "▾"}</span>
+                                <Icon name="fileText" size={14} />
+                                <span>Şablon</span>
+                                <Icon name="chevronDown" size={13} className={activeNoteCritId === c.id ? "rotate-180 transition" : "transition"} />
                               </button>
                               <input
                                 type="text"
                                 placeholder="Müşahidə qeydi / Konkret nümunə..."
                                 value={current.note || ""}
                                 onChange={(e) => setRubricScores((prev) => ({ ...prev, [c.id]: { ...prev[c.id], note: e.target.value } }))}
-                                className={`${inputClass} flex-1 min-w-[180px]`}
+                                className="wv-input flex-1 min-w-[180px]"
                               />
                             </div>
                             {activeNoteCritId === c.id && (
-                              <div className={`p-3 rounded-2xl border space-y-1.5 ${dark ? "bg-slate-900/80 border-blue-400/35" : "bg-slate-50 border-blue-200"}`}>
-                                <div className="flex items-center justify-between text-[11px] opacity-75 pb-1 border-b border-white/10">
+                              <div className="p-3.5 rounded-xl bg-[#121212] border border-[#00E5FF]/40 space-y-2">
+                                <div className="flex items-center justify-between text-[11px] text-[#98989D] pb-2 border-b border-[#2C2C2E]">
                                   <span>Kurikulum əsaslı hazır müşahidə qeydləri:</span>
-                                  <button type="button" onClick={() => setActiveNoteCritId(null)} className="font-bold px-1.5">Bağla ✕</button>
+                                  <button type="button" onClick={() => setActiveNoteCritId(null)} className="text-white hover:text-[#00E5FF] font-semibold">
+                                    Bağla ✕
+                                  </button>
                                 </div>
-                                <div className="max-h-40 overflow-y-auto space-y-1.5 pr-1">
+                                <div className="max-h-44 overflow-y-auto space-y-1.5 pr-1">
                                   {(OBSERVATION_NOTE_TEMPLATES[c.id] || []).map((tpl, i) => {
                                     const picked = (current.note || "").includes(tpl);
                                     return (
@@ -2268,13 +2961,13 @@
                                             return { ...prev, [c.id]: { ...prev[c.id], note: nextText } };
                                           });
                                         }}
-                                        className={`w-full p-2 rounded-xl text-left text-xs border flex items-start gap-2 transition ${
+                                        className={`w-full p-2.5 rounded-lg text-left text-xs border flex items-start gap-2 transition ${
                                           picked
-                                            ? "bg-blue-600/25 border-blue-400 font-medium"
-                                            : dark ? "bg-white/5 border-white/10 hover:bg-white/10" : "bg-white border-slate-200 hover:bg-slate-100"
+                                            ? "bg-[#00E5FF]/10 border-[#00E5FF] text-white font-medium"
+                                            : "bg-[#1E1E1E] border-[#2C2C2E] text-[#98989D] hover:bg-[#252525] hover:text-white"
                                         }`}
                                       >
-                                        <span className={`w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5 ${picked ? "bg-blue-500 text-white" : "bg-white/15"}`}>
+                                        <span className={`w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5 ${picked ? "bg-[#00E5FF] text-[#121212]" : "bg-[#252525]"}`}>
                                           {picked ? "✓" : ""}
                                         </span>
                                         <span>{tpl}</span>
@@ -2283,8 +2976,8 @@
                                   })}
                                 </div>
                                 <div className="flex justify-end pt-1">
-                                  <button type="button" onClick={() => setActiveNoteCritId(null)} className="px-3.5 py-1 rounded-xl bg-emerald-600 text-white text-xs font-bold">
-                                    ✓ Təsdiqlə (OK)
+                                  <button type="button" onClick={() => setActiveNoteCritId(null)} className="px-4 py-1.5 rounded-lg bg-[#32D74B] text-[#121212] text-xs font-bold">
+                                    Təsdiqlə (OK)
                                   </button>
                                 </div>
                               </div>
@@ -2296,16 +2989,15 @@
                   </div>
 
                   {/* =======================================================
-                      MÜŞAHİDƏNİN YEKUN QEYDLƏRİ CƏDVƏLİ + KURİKULUM RƏYLƏRİ
+                      MÜŞAHİDƏNİN YEKUN QEYDLƏRİ + KURİKULUM RƏYLƏRİ
                      ======================================================= */}
-                  <div className={`p-5 rounded-3xl space-y-5 ${glassClass}`}>
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+                  <div className="wv-card space-y-5">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2C2C2E] pb-4">
                       <div>
-                        <h3 className="text-base sm:text-lg font-bold">Müşahidənin yekun qeydləri (11 Meyar)</h3>
-                        <p className="text-xs opacity-70 mt-0.5">
-                          Müəllim: <span className="font-semibold text-blue-400">{teacherName || "Qeyd edilməyib"}</span> •
-                          Ümumi bal: <span className="font-bold text-emerald-400">{totalScore} / 100</span>.
-                          Hər meyarın qarşısında balına uyğun kurikulum rəylərini seçib <b>OK</b> ilə təsdiqləyin.
+                        <h3 className="text-lg font-semibold text-white">Müşahidənin yekun qeydləri (11 Meyar)</h3>
+                        <p className="text-xs text-[#98989D] mt-1">
+                          Müəllim: <span className="font-semibold text-[#00E5FF]">{teacherName || "Qeyd edilməyib"}</span> •
+                          Ümumi bal: <span className="font-mono-kpi font-bold text-[#32D74B]">{totalScore} / 100</span>
                         </p>
                       </div>
                       <button
@@ -2329,13 +3021,14 @@
                           if (!improvements.trim() && autoImprovements.length) setImprovements(autoImprovements.slice(0, 3).join(" "));
                           showToast("Bütün qiymətləndirilmiş meyarlar üzrə kurikulum rəyləri seçildi və OK edildi!");
                         }}
-                        className="btn-emerald-soft px-3.5 py-2 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/40 text-emerald-300 text-xs font-bold shadow-sm transition"
+                        className="px-4 py-2 rounded-xl bg-[#32D74B]/15 hover:bg-[#32D74B]/25 border border-[#32D74B]/35 text-[#32D74B] text-xs font-bold flex items-center gap-1.5 transition"
                       >
-                        ✨ Hamısını avtomatik seç və OK et
+                        <Icon name="bolt" size={14} />
+                        <span>Hamısını avtomatik seç və OK et</span>
                       </button>
                     </div>
 
-                    {/* 11 Criteria Summary Table */}
+                    {/* 11 Criteria Summary */}
                     <div className="space-y-3">
                       {ARTI_CRITERIA.map((c) => {
                         const item = rubricScores[c.id] || { score: 0, note: "", summaryRemark: "", approved: false };
@@ -2347,28 +3040,26 @@
                         return (
                           <div
                             key={c.id}
-                            className={`p-3.5 rounded-2xl border transition ${
+                            className={`p-4 rounded-xl border transition ${
                               item.approved
-                                ? "bg-emerald-500/10 border-emerald-400/40"
-                                : dark
-                                ? "bg-white/5 border-white/10"
-                                : "bg-white/70 border-slate-200"
+                                ? "bg-[#32D74B]/[0.06] border-[#32D74B]/40"
+                                : "bg-[#121212] border-[#2C2C2E]"
                             }`}
                           >
-                            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                              <div className="text-xs sm:text-sm font-bold">{c.title}</div>
+                            <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                              <div className="text-xs sm:text-sm font-semibold text-white">{c.title}</div>
                               <div className="flex items-center gap-1.5">
                                 {sc > 0 ? (
                                   <>
-                                    <span className={`px-2 py-0.5 rounded-lg text-[11px] font-bold ${isHigh ? "bg-emerald-600 text-white" : "bg-amber-600 text-white"}`}>
-                                      Bal: {sc}/4
+                                    <span className={`font-mono-kpi px-2 py-0.5 rounded-md text-[11px] font-bold ${isHigh ? "bg-[#32D74B] text-[#121212]" : "bg-[#FF453A] text-white"}`}>
+                                      {sc}/4
                                     </span>
-                                    <span className={`px-2 py-0.5 rounded-lg text-[10px] font-bold ${isHigh ? "bg-emerald-500/20 text-emerald-400" : "bg-amber-500/20 text-amber-400"}`}>
+                                    <span className={`px-2 py-0.5 rounded-md text-[11px] font-semibold ${isHigh ? "bg-[#32D74B]/15 text-[#32D74B]" : "bg-[#3A1C1C] text-[#FF453A]"}`}>
                                       {isHigh ? "Güclü tərəf" : "İnkişaf istiqaməti"}
                                     </span>
                                   </>
                                 ) : (
-                                  <span className="px-2 py-0.5 rounded-lg text-[10px] opacity-55 bg-white/10">
+                                  <span className="px-2 py-0.5 rounded-md text-[11px] text-[#98989D] bg-[#252525]">
                                     Bal seçilməyib
                                   </span>
                                 )}
@@ -2376,7 +3067,7 @@
                             </div>
 
                             {sc === 0 ? (
-                              <div className="text-[11px] opacity-55 italic">
+                              <div className="text-xs text-[#636366]">
                                 Yuxarıdakı meyardan bal seçdikdə uyğun kurikulum rəyləri burada aktiv olacaq.
                               </div>
                             ) : (
@@ -2385,14 +3076,14 @@
                                   <button
                                     type="button"
                                     onClick={() => setActiveRemarkCritId(isOpen ? null : c.id)}
-                                    className={`px-3 py-2 rounded-xl border text-xs font-bold shrink-0 transition flex items-center gap-1.5 ${
+                                    className={`px-3 py-2 rounded-lg border text-xs font-semibold shrink-0 transition flex items-center gap-1.5 ${
                                       isOpen
-                                        ? "bg-indigo-600 text-white border-indigo-400"
-                                        : "btn-indigo-soft bg-indigo-600/25 hover:bg-indigo-600/45 border-indigo-400/40 text-indigo-300"
+                                        ? "bg-[#00E5FF] text-[#121212] border-[#00E5FF] font-bold"
+                                        : "bg-[#1E1E1E] hover:bg-[#252525] border-[#2C2C2E] text-[#00E5FF]"
                                     }`}
                                   >
-                                    <span>📋 Rəy seç</span>
-                                    <span className="opacity-80">{isOpen ? "▴" : "▾"}</span>
+                                    <span>Rəy seç</span>
+                                    <Icon name="chevronDown" size={13} />
                                   </button>
                                   <input
                                     type="text"
@@ -2406,7 +3097,7 @@
                                         [c.id]: { ...prev[c.id], summaryRemark: e.target.value, approved: false }
                                       }))
                                     }
-                                    className={`${inputClass} !py-2 !text-xs flex-1 min-w-[160px]`}
+                                    className="wv-input !py-2 !text-xs flex-1 min-w-[160px]"
                                   />
                                   <button
                                     type="button"
@@ -2421,26 +3112,21 @@
                                       });
                                       if (isOpen) setActiveRemarkCritId(null);
                                     }}
-                                    className={`px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition ${
+                                    className={`px-4 py-2 rounded-lg text-xs font-bold shrink-0 transition ${
                                       item.approved
-                                        ? "bg-emerald-600 text-white shadow-md"
-                                        : "btn-blue-soft bg-blue-600/25 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-400/40"
+                                        ? "bg-[#32D74B] text-[#121212]"
+                                        : "bg-[#252525] hover:bg-[#00E5FF] text-white hover:text-[#121212] border border-[#2C2C2E]"
                                     }`}
                                   >
                                     {item.approved ? "✓ OK" : "OK"}
                                   </button>
                                 </div>
 
-                                {/* Inline Scrollable Remarks List inside the same box */}
                                 {isOpen && (
-                                  <div className={`p-3 rounded-2xl border space-y-2 ${dark ? "bg-slate-900/80 border-indigo-400/35" : "bg-slate-50 border-indigo-200"}`}>
-                                    <div className="flex items-center justify-between text-[11px] opacity-75 pb-1 border-b border-white/10">
+                                  <div className="p-3 rounded-xl bg-[#1E1E1E] border border-[#00E5FF]/35 space-y-2">
+                                    <div className="flex items-center justify-between text-[11px] text-[#98989D] pb-1.5 border-b border-[#2C2C2E]">
                                       <span>Uyğun kurikulum rəyləri (istədiyinizi seçin):</span>
-                                      <button
-                                        type="button"
-                                        onClick={() => setActiveRemarkCritId(null)}
-                                        className="text-xs font-bold opacity-70 hover:opacity-100 px-1.5"
-                                      >
+                                      <button type="button" onClick={() => setActiveRemarkCritId(null)} className="text-white font-semibold">
                                         Bağla ✕
                                       </button>
                                     </div>
@@ -2466,15 +3152,13 @@
                                                 };
                                               });
                                             }}
-                                            className={`w-full p-2.5 rounded-xl text-left text-xs leading-relaxed border flex items-start gap-2 transition ${
+                                            className={`w-full p-2.5 rounded-lg text-left text-xs leading-relaxed border flex items-start gap-2 transition ${
                                               selected
-                                                ? "bg-blue-600/25 border-blue-400 font-medium"
-                                                : dark
-                                                ? "bg-white/5 border-white/10 hover:bg-white/10"
-                                                : "bg-white border-slate-200 hover:bg-slate-100"
+                                                ? "bg-[#00E5FF]/10 border-[#00E5FF] text-white font-medium"
+                                                : "bg-[#121212] border-[#2C2C2E] text-[#98989D] hover:bg-[#252525] hover:text-white"
                                             }`}
                                           >
-                                            <span className={`w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5 ${selected ? "bg-blue-500 text-white" : "bg-white/15"}`}>
+                                            <span className={`w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5 ${selected ? "bg-[#00E5FF] text-[#121212]" : "bg-[#252525]"}`}>
                                               {selected ? "✓" : ""}
                                             </span>
                                             <span>{text}</span>
@@ -2496,9 +3180,9 @@
                                           });
                                           setActiveRemarkCritId(null);
                                         }}
-                                        className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow"
+                                        className="px-4 py-1.5 rounded-lg bg-[#32D74B] text-[#121212] text-xs font-bold"
                                       >
-                                        ✓ Təsdiqlə (OK)
+                                        Təsdiqlə (OK)
                                       </button>
                                     </div>
                                   </div>
@@ -2511,31 +3195,28 @@
                     </div>
 
                     {/* Overall 3 textareas with 5 curriculum template answers each */}
-                    <div className="pt-3 border-t border-white/10 space-y-4">
+                    <div className="pt-4 border-t border-[#2C2C2E] space-y-4">
                       {[
                         {
                           key: "strengths",
                           label: "Ümumi güclü tərəflər",
                           placeholder: "Dərsin əsas müsbət tərəfləri...",
                           value: strengths,
-                          setter: setStrengths,
-                          accent: "emerald"
+                          setter: setStrengths
                         },
                         {
                           key: "improvements",
                           label: "İnkişaf etdirilməsi tövsiyə olunan istiqamətlər",
                           placeholder: "Metodiki tövsiyələr...",
                           value: improvements,
-                          setter: setImprovements,
-                          accent: "amber"
+                          setter: setImprovements
                         },
                         {
                           key: "nextFocus",
                           label: "Növbəti müşahidə üçün əsas diqqət nöqtəsi",
                           placeholder: "Növbəti dəfə nəyə fokuslanılacaq...",
                           value: nextFocus,
-                          setter: setNextFocus,
-                          accent: "blue"
+                          setter: setNextFocus
                         }
                       ].map((sec) => {
                         const isOpen = activeFinalPicker === sec.key;
@@ -2543,18 +3224,18 @@
                         return (
                           <div key={sec.key} className="space-y-2">
                             <div className="flex items-center justify-between gap-2">
-                              <label className="text-xs font-semibold opacity-85">{sec.label}</label>
+                              <label className="text-xs font-semibold text-white">{sec.label}</label>
                               <button
                                 type="button"
                                 onClick={() => setActiveFinalPicker(isOpen ? null : sec.key)}
-                                className={`px-3 py-1.5 rounded-xl border text-[11px] font-bold transition flex items-center gap-1.5 ${
+                                className={`px-3 py-1.5 rounded-lg border text-xs font-semibold transition flex items-center gap-1.5 ${
                                   isOpen
-                                    ? "bg-indigo-600 text-white border-indigo-400"
-                                    : "btn-indigo-soft bg-indigo-600/20 hover:bg-indigo-600/35 border-indigo-400/35 text-indigo-300 shadow-sm"
+                                    ? "bg-[#00E5FF] text-[#121212] border-[#00E5FF] font-bold"
+                                    : "bg-[#121212] hover:bg-[#252525] border-[#2C2C2E] text-[#00E5FF]"
                                 }`}
                               >
-                                <span>📋 Hazır cavab seç (5)</span>
-                                <span>{isOpen ? "▴" : "▾"}</span>
+                                <span>Hazır cavab seç (5)</span>
+                                <Icon name="chevronDown" size={13} />
                               </button>
                             </div>
                             <textarea
@@ -2562,14 +3243,16 @@
                               value={sec.value}
                               onFocus={() => setActiveFinalPicker(sec.key)}
                               onChange={(e) => sec.setter(e.target.value)}
-                              className={inputClass}
+                              className="wv-input"
                               placeholder={sec.placeholder}
                             />
                             {isOpen && (
-                              <div className={`p-3 rounded-2xl border space-y-2 ${dark ? "bg-slate-900/85 border-indigo-400/35" : "bg-slate-50 border-indigo-200"}`}>
-                                <div className="flex items-center justify-between text-[11px] opacity-75 pb-1 border-b border-white/10">
-                                  <span>Kurikulum əsaslı 5 hazır cavab (bir və ya bir neçəsini seçin):</span>
-                                  <button type="button" onClick={() => setActiveFinalPicker(null)} className="font-bold px-1.5">Bağla ✕</button>
+                              <div className="p-3.5 rounded-xl bg-[#121212] border border-[#00E5FF]/35 space-y-2">
+                                <div className="flex items-center justify-between text-[11px] text-[#98989D] pb-1.5 border-b border-[#2C2C2E]">
+                                  <span>Kurikulum əsaslı 5 hazır cavab:</span>
+                                  <button type="button" onClick={() => setActiveFinalPicker(null)} className="text-white font-semibold">
+                                    Bağla ✕
+                                  </button>
                                 </div>
                                 <div className="max-h-48 overflow-y-auto space-y-1.5 pr-1">
                                   {list.map((tpl, idx) => {
@@ -2585,13 +3268,13 @@
                                             : cur ? `${cur} ${tpl}` : tpl;
                                           sec.setter(nextText);
                                         }}
-                                        className={`w-full p-2.5 rounded-xl text-left text-xs leading-relaxed border flex items-start gap-2 transition ${
+                                        className={`w-full p-2.5 rounded-lg text-left text-xs leading-relaxed border flex items-start gap-2 transition ${
                                           picked
-                                            ? "bg-blue-600/25 border-blue-400 font-medium"
-                                            : dark ? "bg-white/5 border-white/10 hover:bg-white/10" : "bg-white border-slate-200 hover:bg-slate-100"
+                                            ? "bg-[#00E5FF]/10 border-[#00E5FF] text-white font-medium"
+                                            : "bg-[#1E1E1E] border-[#2C2C2E] text-[#98989D] hover:bg-[#252525] hover:text-white"
                                         }`}
                                       >
-                                        <span className={`w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5 ${picked ? "bg-blue-500 text-white" : "bg-white/15"}`}>
+                                        <span className={`w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5 ${picked ? "bg-[#00E5FF] text-[#121212]" : "bg-[#252525]"}`}>
                                           {picked ? "✓" : ""}
                                         </span>
                                         <span>{tpl}</span>
@@ -2603,9 +3286,9 @@
                                   <button
                                     type="button"
                                     onClick={() => setActiveFinalPicker(null)}
-                                    className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow"
+                                    className="px-4 py-1.5 rounded-lg bg-[#32D74B] text-[#121212] text-xs font-bold"
                                   >
-                                    ✓ Təsdiqlə (OK)
+                                    Təsdiqlə (OK)
                                   </button>
                                 </div>
                               </div>
@@ -2618,49 +3301,81 @@
                     <button
                       type="submit"
                       disabled={saving}
-                      className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-sm shadow-xl shadow-blue-600/30 active:scale-[0.99] transition"
+                      className="wv-btn-primary w-full py-3.5 text-sm flex items-center justify-center gap-2"
                     >
-                      {saving ? "Yadda saxlanılır..." : editingId ? "Dəyişiklikləri Yadda Saxla" : "Müşahidəni Yadda Saxla"}
+                      <Icon name="checkCircle" size={17} />
+                      <span>{saving ? "Yadda saxlanılır..." : editingId ? "Dəyişiklikləri Yadda Saxla" : "Müşahidəni Yadda Saxla"}</span>
                     </button>
                   </div>
                 </form>
               )}
 
               {/* =========================================================
-                  TAB 3: BÜTÜN DİNLƏMƏLƏR (ARXİV)
+                  TAB: DİNLƏMƏ ARXİVİ (TABLE + CARD VIEW)
                  ========================================================= */}
               {tab === "list" && (
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <h2 className="text-lg font-bold">Dərs Dinləmə Arxivi</h2>
+                    <div>
+                      <h2 className="text-[24px] font-semibold tracking-tight text-white">Dərs Dinləmə Arxivi</h2>
+                      <div className="text-xs text-[#98989D] mt-0.5">
+                        Cəmi <span className="font-mono-kpi text-[#00E5FF] font-semibold">{visibleObservations.length}</span> qeyd tapıldı
+                      </div>
+                    </div>
+
                     <div className="flex flex-wrap gap-2 items-center">
-                      <input
-                        type="text"
-                        placeholder="🔍 Müəllim, fənn, sinif axtar..."
-                        value={archiveSearch}
-                        onChange={(e) => setArchiveSearch(e.target.value)}
-                        className={`px-3 py-2 rounded-xl text-xs outline-none border min-w-[180px] ${dark ? "bg-white/10 border-white/15 text-white" : "bg-white border-slate-300"}`}
-                      />
-                      {user.role === "rts_mudir" && (
+                      <div className="relative">
+                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#98989D]">
+                          <Icon name="search" size={14} />
+                        </span>
+                        <input
+                          type="text"
+                          placeholder="Müəllim, fənn, sinif..."
+                          value={archiveSearch}
+                          onChange={(e) => setArchiveSearch(e.target.value)}
+                          className="wv-input !pl-8 !py-2 !text-xs !w-48 sm:!w-56"
+                        />
+                      </div>
+
+                      {isRts && (
                         <select
                           value={selectedSchoolFilter}
                           onChange={(e) => setSelectedSchoolFilter(e.target.value)}
-                          className={`px-3 py-2 rounded-xl text-xs outline-none border ${dark ? "bg-slate-900 border-white/15" : "bg-white border-slate-300"}`}
+                          className="wv-input !w-auto !py-2 !px-3 !text-xs max-w-[200px]"
                         >
                           <option value="all">Bütün məktəblər (36)</option>
                           {SCHOOLS.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
                         </select>
                       )}
+
                       <select
                         value={monthFilter}
                         onChange={(e) => setMonthFilter(e.target.value)}
-                        className={`px-3 py-2 rounded-xl text-xs outline-none border ${dark ? "bg-slate-900 border-white/15" : "bg-white border-slate-300"}`}
+                        className="wv-input !w-auto !py-2 !px-3 !text-xs"
                       >
                         <option value="all">Bütün tarixlər</option>
                         {availableMonths.map((m) => (
                           <option key={m} value={m}>{formatMonthLabel(m)}</option>
                         ))}
                       </select>
+
+                      <div className="flex p-0.5 rounded-lg bg-[#1E1E1E] border border-[#2C2C2E]">
+                        <button
+                          type="button"
+                          onClick={() => setArchiveView("table")}
+                          className={`px-2.5 py-1.5 rounded-md text-xs font-semibold transition ${archiveView === "table" ? "bg-[#00E5FF] text-[#121212]" : "text-[#98989D] hover:text-white"}`}
+                        >
+                          Cədvəl
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setArchiveView("cards")}
+                          className={`px-2.5 py-1.5 rounded-md text-xs font-semibold transition ${archiveView === "cards" ? "bg-[#00E5FF] text-[#121212]" : "text-[#98989D] hover:text-white"}`}
+                        >
+                          Kartlar
+                        </button>
+                      </div>
+
                       <button
                         type="button"
                         onClick={() => {
@@ -2687,70 +3402,157 @@
                             return base;
                           });
                           exportToExcel(rows, "Ders_Dinlemeleri", `ARTI_Ders_Dinlemeleri_${monthFilter}`);
-                          showToast("Arxiv Excel-ə çıxarıldı!");
+                          showToast("Arxiv Excel-ə çıxarıldı.");
                         }}
-                        className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition"
+                        className="wv-btn-primary px-3.5 py-2 text-xs flex items-center gap-1.5"
                       >
-                        📊 Excel
+                        <Icon name="download" size={14} />
+                        <span>Excel</span>
                       </button>
                     </div>
                   </div>
 
                   {visibleObservations.length === 0 ? (
-                    <div className={`p-10 rounded-3xl text-center opacity-70 ${glassClass}`}>
+                    <div className="wv-card py-14 text-center text-[#98989D] text-sm">
                       Seçilmiş filtr üzrə dərs dinləmə qeydi tapılmadı.
                     </div>
+                  ) : archiveView === "table" ? (
+                    <div className="wv-card-flush overflow-hidden">
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left text-xs sm:text-sm wv-table">
+                          <thead className="bg-[#121212] border-b border-[#2C2C2E] text-[11px] uppercase tracking-wider text-[#98989D]">
+                            <tr>
+                              <th className="py-3 px-4">Tarix</th>
+                              <th className="py-3 px-4">Müəllim</th>
+                              {isRts && <th className="py-3 px-4">Məktəb</th>}
+                              <th className="py-3 px-4">Fənn / Sinif</th>
+                              <th className="py-3 px-4">Mövzu</th>
+                              <th className="py-3 px-4 text-center">Bal</th>
+                              <th className="py-3 px-4 text-right">Əməliyyatlar</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {visibleObservations.map((obs) => (
+                              <tr key={obs.id}>
+                                <td className="py-3 px-4 font-mono-kpi text-[#98989D] whitespace-nowrap">{obs.lesson_date}</td>
+                                <td className="py-3 px-4">
+                                  <div className="font-medium text-white">{obs.teacher_name}</div>
+                                  <div className="text-[11px] text-[#98989D]">{obs.observer_name}</div>
+                                </td>
+                                {isRts && (
+                                  <td className="py-3 px-4 text-xs text-[#98989D] max-w-[180px] truncate">{getSchoolName(obs.school_id)}</td>
+                                )}
+                                <td className="py-3 px-4 whitespace-nowrap text-[#98989D]">
+                                  {obs.subject} • <span className="font-mono-kpi text-white">{obs.grade}</span>
+                                </td>
+                                <td className="py-3 px-4 text-[#98989D] max-w-[200px] truncate">{obs.topic}</td>
+                                <td className="py-3 px-4 text-center">
+                                  <span className={`font-mono-kpi px-2.5 py-0.5 rounded-md text-xs font-bold ${scoreBadgeClass(obs.total_score)}`}>
+                                    {obs.total_score}/100
+                                  </span>
+                                </td>
+                                <td className="py-3 px-4 text-right whitespace-nowrap">
+                                  <div className="inline-flex items-center gap-1">
+                                    <button
+                                      onClick={() => setViewingObs(obs)}
+                                      className="p-1.5 rounded-lg bg-[#00E5FF]/10 hover:bg-[#00E5FF]/20 text-[#00E5FF] transition"
+                                      title="Bax"
+                                    >
+                                      <Icon name="eye" size={14} />
+                                    </button>
+                                    {!isRts && (
+                                      <button
+                                        onClick={() => startEdit(obs)}
+                                        className="p-1.5 rounded-lg bg-[#252525] hover:bg-[#2C2C2E] text-white transition"
+                                        title="Redaktə"
+                                      >
+                                        <Icon name="edit" size={14} />
+                                      </button>
+                                    )}
+                                    <button
+                                      onClick={() => exportObsToWord(obs)}
+                                      className="p-1.5 rounded-lg bg-[#252525] hover:bg-[#2C2C2E] text-[#00E5FF] transition"
+                                      title="Word (.doc)"
+                                    >
+                                      <Icon name="fileText" size={14} />
+                                    </button>
+                                    <button
+                                      onClick={() => triggerPrint(obs)}
+                                      className="p-1.5 rounded-lg bg-[#32D74B]/15 hover:bg-[#32D74B]/25 text-[#32D74B] transition"
+                                      title="Çap / PDF"
+                                    >
+                                      <Icon name="printer" size={14} />
+                                    </button>
+                                    {!isRts && (
+                                      <button
+                                        onClick={() => handleDelete(obs)}
+                                        className="p-1.5 rounded-lg bg-[#3A1C1C] hover:bg-[#4A2222] text-[#FF453A] transition"
+                                        title="Sil"
+                                      >
+                                        <Icon name="trash" size={14} />
+                                      </button>
+                                    )}
+                                  </div>
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
                   ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-12 gap-4">
                       {visibleObservations.map((obs) => (
-                        <div key={obs.id} className={`p-5 rounded-3xl flex flex-col justify-between gap-4 ${glassClass}`}>
+                        <div key={obs.id} className="col-span-12 md:col-span-6 wv-card flex flex-col justify-between gap-4">
                           <div className="flex items-start justify-between gap-3">
-                            <div>
-                              <div className="text-[11px] font-semibold text-blue-400">{getSchoolName(obs.school_id)}</div>
-                              <div className="text-base font-bold mt-0.5">{obs.teacher_name}</div>
-                              <div className="text-xs opacity-75 mt-0.5">{obs.grade} • {obs.subject} • {obs.lesson_hour}</div>
-                              <div className="text-xs opacity-90 mt-1.5 font-medium">Mövzu: {obs.topic}</div>
-                              <div className="text-[11px] opacity-60 mt-1">
-                                Dinləyici: {obs.observer_name} ({getRoleLabel(obs.observer_role)}) • {obs.lesson_date}
+                            <div className="min-w-0">
+                              <div className="text-[11px] font-semibold text-[#00E5FF] truncate">{getSchoolName(obs.school_id)}</div>
+                              <div className="text-base font-semibold text-white mt-0.5">{obs.teacher_name}</div>
+                              <div className="text-xs text-[#98989D] mt-0.5">
+                                <span className="font-mono-kpi text-white">{obs.grade}</span> • {obs.subject} • {obs.lesson_hour}
+                              </div>
+                              <div className="text-xs text-white/90 mt-1.5">Mövzu: {obs.topic}</div>
+                              <div className="text-[11px] text-[#98989D] mt-1 font-mono-kpi">
+                                {obs.observer_name} • {obs.lesson_date}
                               </div>
                             </div>
-                            <ScoreRing score={obs.total_score} max={100} size={56} dark={dark} />
+                            <ScoreRing score={obs.total_score} max={100} size={58} />
                           </div>
 
-                          <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
+                          <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#2C2C2E]">
                             <button
                               onClick={() => setViewingObs(obs)}
-                              className="btn-blue-soft flex-1 py-2 px-2 rounded-xl bg-blue-600/20 hover:bg-blue-600/35 border border-blue-400/25 text-blue-400 text-xs font-bold transition"
+                              className="flex-1 py-2 px-2.5 rounded-lg bg-[#00E5FF]/10 hover:bg-[#00E5FF]/20 border border-[#00E5FF]/30 text-[#00E5FF] text-xs font-semibold transition"
                             >
                               Bax
                             </button>
-                            {user.role !== "rts_mudir" && (
+                            {!isRts && (
                               <button
                                 onClick={() => startEdit(obs)}
-                                className="btn-amber-soft flex-1 py-2 px-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/25 text-amber-400 text-xs font-bold transition"
+                                className="flex-1 py-2 px-2.5 rounded-lg bg-[#252525] hover:bg-[#2C2C2E] border border-[#2C2C2E] text-white text-xs font-semibold transition"
                               >
                                 Redaktə
                               </button>
                             )}
                             <button
                               onClick={() => exportObsToWord(obs)}
-                              className="btn-indigo-soft flex-1 py-2 px-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/35 border border-indigo-400/25 text-indigo-300 text-xs font-bold transition"
+                              className="flex-1 py-2 px-2.5 rounded-lg bg-[#252525] hover:bg-[#2C2C2E] border border-[#2C2C2E] text-[#00E5FF] text-xs font-semibold transition"
                             >
-                              📄 Word
+                              Word
                             </button>
                             <button
                               onClick={() => triggerPrint(obs)}
-                              className="btn-emerald-soft flex-1 py-2 px-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/25 text-emerald-400 text-xs font-bold transition"
+                              className="flex-1 py-2 px-2.5 rounded-lg bg-[#32D74B]/15 hover:bg-[#32D74B]/25 border border-[#32D74B]/30 text-[#32D74B] text-xs font-semibold transition"
                             >
-                              🖨️ PDF
+                              PDF
                             </button>
-                            {user.role !== "rts_mudir" && (
+                            {!isRts && (
                               <button
                                 onClick={() => handleDelete(obs)}
-                                className="btn-red-soft py-2 px-2.5 rounded-xl bg-red-500/20 hover:bg-red-500/35 border border-red-400/25 text-red-400 text-xs font-bold transition"
+                                className="py-2 px-2.5 rounded-lg bg-[#3A1C1C] hover:bg-[#4A2222] border border-[#FF453A]/35 text-[#FF453A] text-xs font-semibold transition"
                                 title="Sil"
                               >
-                                🗑️
+                                <Icon name="trash" size={14} />
                               </button>
                             )}
                           </div>
@@ -2764,49 +3566,75 @@
 
             {/* Detail Modal */}
             {viewingObs && (
-              <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-                <div className={`w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl p-6 space-y-4 ${glassClass}`}>
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <div className="text-xs text-blue-400 font-semibold">{getSchoolName(viewingObs.school_id)}</div>
-                      <h3 className="text-lg font-bold">{viewingObs.teacher_name} — {viewingObs.subject} ({viewingObs.grade})</h3>
-                      <div className="text-xs opacity-70">{viewingObs.topic} • {viewingObs.lesson_date} ({viewingObs.lesson_hour})</div>
+              <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+                <div className="w-full max-w-2xl max-h-[88vh] overflow-y-auto wv-card space-y-5 shadow-2xl">
+                  <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#2C2C2E]">
+                    <div className="flex items-center gap-3.5">
+                      <ScoreRing score={viewingObs.total_score} max={100} size={58} />
+                      <div>
+                        <div className="text-xs text-[#00E5FF] font-semibold">{getSchoolName(viewingObs.school_id)}</div>
+                        <h3 className="text-lg font-semibold text-white">{viewingObs.teacher_name} — {viewingObs.subject} ({viewingObs.grade})</h3>
+                        <div className="text-xs text-[#98989D] mt-0.5">
+                          {viewingObs.topic} • <span className="font-mono-kpi">{viewingObs.lesson_date}</span> ({viewingObs.lesson_hour})
+                        </div>
+                      </div>
                     </div>
-                    <button onClick={() => setViewingObs(null)} className="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-bold">✕</button>
+                    <button
+                      onClick={() => setViewingObs(null)}
+                      className="p-2 rounded-lg bg-[#121212] border border-[#2C2C2E] text-[#98989D] hover:text-white transition"
+                    >
+                      <Icon name="x" size={16} />
+                    </button>
                   </div>
 
                   <div className="space-y-2">
                     {ARTI_CRITERIA.map((c) => {
                       const item = viewingObs.rubric_scores?.[c.id] || {};
+                      const sc = item.score || 0;
                       return (
-                        <div key={c.id} className="card-inner p-3 rounded-2xl bg-white/[0.04] border border-white/10 flex items-start justify-between gap-3 text-xs">
-                          <div>
-                            <div className="font-semibold">{c.title}</div>
-                            {item.summaryRemark && <div className="text-emerald-300 mt-0.5">Rəy: {item.summaryRemark}</div>}
-                            {item.note && <div className="opacity-75 mt-0.5">Nümunə qeydi: {item.note}</div>}
+                        <div key={c.id} className="p-3 rounded-xl bg-[#121212] border border-[#2C2C2E] flex items-start justify-between gap-3 text-xs">
+                          <div className="space-y-1">
+                            <div className="font-semibold text-white">{c.title}</div>
+                            {item.summaryRemark && <div className="text-[#32D74B]">Rəy: {item.summaryRemark}</div>}
+                            {item.note && <div className="text-[#98989D]">Nümunə qeydi: {item.note}</div>}
                           </div>
-                          <span className="px-2 py-0.5 rounded-lg bg-blue-500/20 text-blue-400 font-bold shrink-0">
-                            {item.score || 0}/4
+                          <span
+                            className={`font-mono-kpi px-2.5 py-1 rounded-md text-xs font-bold shrink-0 ${
+                              sc >= 3 ? "bg-[#32D74B]/15 text-[#32D74B]" : sc > 0 ? "bg-[#3A1C1C] text-[#FF453A]" : "bg-[#252525] text-[#98989D]"
+                            }`}
+                          >
+                            {sc}/4
                           </span>
                         </div>
                       );
                     })}
                   </div>
 
-                  <div className="card-inner p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2 text-xs">
-                    <div><span className="font-bold text-emerald-400">Güclü tərəflər:</span> {viewingObs.strengths || "—"}</div>
-                    <div><span className="font-bold text-amber-400">Tövsiyələr:</span> {viewingObs.improvements || "—"}</div>
-                    <div><span className="font-bold text-blue-400">Növbəti diqqət nöqtəsi:</span> {viewingObs.next_focus || "—"}</div>
+                  <div className="p-4 rounded-xl bg-[#121212] border border-[#2C2C2E] space-y-2 text-xs leading-relaxed">
+                    <div><span className="font-semibold text-[#32D74B]">Güclü tərəflər:</span> <span className="text-white/90">{viewingObs.strengths || "—"}</span></div>
+                    <div><span className="font-semibold text-[#FF453A]">Tövsiyələr:</span> <span className="text-white/90">{viewingObs.improvements || "—"}</span></div>
+                    <div><span className="font-semibold text-[#00E5FF]">Növbəti diqqət nöqtəsi:</span> <span className="text-white/90">{viewingObs.next_focus || "—"}</span></div>
                   </div>
 
-                  <div className="flex flex-wrap justify-end gap-2">
-                    <button onClick={() => exportObsToWord(viewingObs)} className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">
-                      📄 Word (.doc) yüklə
+                  <div className="flex flex-wrap justify-end gap-2 pt-2 border-t border-[#2C2C2E]">
+                    <button
+                      onClick={() => exportObsToWord(viewingObs)}
+                      className="wv-btn-secondary px-4 py-2 text-xs font-semibold flex items-center gap-1.5 text-[#00E5FF]"
+                    >
+                      <Icon name="fileText" size={14} />
+                      <span>Word (.doc)</span>
                     </button>
-                    <button onClick={() => triggerPrint(viewingObs)} className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">
-                      🖨️ Rəsmi ARTİ Çap / PDF
+                    <button
+                      onClick={() => triggerPrint(viewingObs)}
+                      className="wv-btn-primary px-4 py-2 text-xs flex items-center gap-1.5"
+                    >
+                      <Icon name="printer" size={14} />
+                      <span>Rəsmi ARTİ Çap / PDF</span>
                     </button>
-                    <button onClick={() => setViewingObs(null)} className="btn-neutral-soft px-4 py-2 rounded-xl bg-white/15 border border-white/15 text-xs font-bold">
+                    <button
+                      onClick={() => setViewingObs(null)}
+                      className="wv-btn-secondary px-4 py-2 text-xs font-semibold"
+                    >
                       Bağla
                     </button>
                   </div>
