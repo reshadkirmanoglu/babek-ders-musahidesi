@@ -1184,7 +1184,7 @@
       const configured = isSupabaseConfigured();
       const [authTab, setAuthTab] = useState("login"); // login | register
       const [selectedRole, setSelectedRole] = useState(isAdminRoute ? "rts_mudir" : "direktor");
-      const [selectedSchool, setSelectedSchool] = useState(() => localStorage.getItem("babek_last_school") || "cehri_2");
+      const [selectedSchool, setSelectedSchool] = useState(() => localStorage.getItem("babek_last_school") || "babek_seher");
       const [schoolSearch, setSchoolSearch] = useState("");
 
       // Telefon + Ad/Soyad + Şifrə sahələri
@@ -1600,7 +1600,7 @@
                       <input
                         type="text"
                         required
-                        placeholder="Məs: Rəşad"
+                        placeholder="Adınızı daxil edin"
                         value={firstName}
                         onChange={(e) => setFirstName(e.target.value)}
                         className="wv-input"
@@ -1611,7 +1611,7 @@
                       <input
                         type="text"
                         required
-                        placeholder="Məs: Rüstəmli"
+                        placeholder="Soyadınızı daxil edin"
                         value={lastName}
                         onChange={(e) => setLastName(e.target.value)}
                         className="wv-input"
@@ -2034,7 +2034,7 @@
         }
         setSaving(true);
         const payload = {
-          school_id: user.school_id || "cehri_2",
+          school_id: user.school_id || "babek_seher",
           observer_name: user.full_name,
           observer_role: user.role,
           teacher_name: teacherName.trim(),
