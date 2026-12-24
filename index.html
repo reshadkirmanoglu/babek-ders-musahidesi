@@ -919,9 +919,10 @@
       const [selectedSchool, setSelectedSchool] = useState(() => localStorage.getItem("babek_last_school") || "cehri_2");
       const [schoolSearch, setSchoolSearch] = useState("");
 
-      // UTIS + Password fields
-      const [utisCode, setUtisCode] = useState("");
-      const [fullName, setFullName] = useState("");
+      // Telefon + Şifrə sahələri
+      const [phone, setPhone] = useState("");
+      const [firstName, setFirstName] = useState("");
+      const [lastName, setLastName] = useState("");
       const [password, setPassword] = useState("");
       const [confirmPassword, setConfirmPassword] = useState("");
 
@@ -956,19 +957,19 @@
         localStorage.setItem("babek_utis_users_v1", JSON.stringify(list));
       };
 
-      // 1. UTİS KODU VƏ ŞİFRƏ İLƏ İLK QEYDİYYAT
+      // 1. TELEFON NÖMRƏSİ VƏ ŞİFRƏ İLƏ İLK QEYDİYYAT
       const handleRegister = async (e) => {
         e.preventDefault();
         setError("");
         setSuccessMsg("");
 
-        const cleanUtis = utisCode.trim().toUpperCase();
-        if (cleanUtis.length < 4) {
-          setError("UTİS kodu ən azı 4 simvoldan ibarət olmalıdır.");
+        const cleanPhone = phone.replace(/\D/g, "");
+        if (cleanPhone.length < 7) {
+          setError("Zəhmət olmasa düzgün telefon nömrəsi daxil edin (məs: 0501234567).");
           return;
         }
-        if (!fullName.trim()) {
-          setError("Zəhmət olmasa ad və soyadınızı daxil edin.");
+        if (!firstName.trim() || !lastName.trim()) {
+          setError("Zəhmət olmasa ad və soyadınızı ayrı-ayrılıqda daxil edin.");
           return;
         }
         if (password.length < 6) {
@@ -980,42 +981,45 @@
           return;
         }
 
+        const combinedFullName = `${firstName.trim()} ${lastName.trim()}`;
+
         setLoading(true);
         try {
           if (configured) {
             const sb = getSupabaseClient();
-            const virtualEmail = `utis_${cleanUtis.toLowerCase()}@babek.edu`;
+            const virtualEmail = `tel_${cleanPhone}@babek.edu`;
             const { data, error: signUpErr } = await sb.auth.signUp({
               email: virtualEmail,
               password
             });
             if (signUpErr) throw new Error("Qeydiyyat xətası: " + signUpErr.message);
             if (data?.user) {
-              await sb.from("profiles").upsert([{
+              const { error: profErr } = await sb.from("profiles").upsert([{
                 id: data.user.id,
-                full_name: fullName.trim(),
+                full_name: combinedFullName,
                 role: selectedRole,
                 school_id: selectedRole === "rts_mudir" ? null : selectedSchool
               }]);
+              if (profErr) throw new Error("Profil yaradılarkən xəta: " + profErr.message);
               onLogin({
                 id: data.user.id,
-                full_name: fullName.trim(),
+                full_name: combinedFullName,
                 role: selectedRole,
                 school_id: selectedRole === "rts_mudir" ? null : selectedSchool,
-                utis_code: cleanUtis,
+                phone: cleanPhone,
                 mode: "cloud"
               });
             }
           } else {
             const users = getLocalUsers();
-            if (users.some((u) => u.utis_code === cleanUtis)) {
-              throw new Error("Bu UTİS kodu artıq qeydiyyatdan keçib. 'Giriş' bölməsindən daxil olun.");
+            if (users.some((u) => u.phone === cleanPhone || u.utis_code === cleanPhone)) {
+              throw new Error("Bu telefon nömrəsi artıq qeydiyyatdan keçib. 'Giriş' bölməsindən daxil olun.");
             }
             const newUser = {
-              id: "utis-" + cleanUtis + "-" + Date.now(),
-              utis_code: cleanUtis,
+              id: "tel-" + cleanPhone + "-" + Date.now(),
+              phone: cleanPhone,
               password,
-              full_name: fullName.trim(),
+              full_name: combinedFullName,
               role: selectedRole,
               school_id: selectedRole === "rts_mudir" ? null : selectedSchool,
               mode: "local"
@@ -1031,14 +1035,15 @@
         }
       };
 
-      // 2. UTİS KODU (VƏ YA E-POÇT) + ŞİFRƏ İLƏ GİRİŞ
+      // 2. TELEFON NÖMRƏSİ (VƏ YA E-POÇT) + ŞİFRƏ İLƏ GİRİŞ
       const handleLogin = async (e) => {
         e.preventDefault();
         setError("");
         setSuccessMsg("");
-        const cleanInput = utisCode.trim();
+        const cleanInput = phone.trim();
+        const cleanDigits = cleanInput.replace(/\D/g, "");
         if (!cleanInput || !password) {
-          setError("UTİS kodu və şifrəni daxil edin.");
+          setError("Telefon nömrəsi və şifrəni daxil edin.");
           return;
         }
 
@@ -1048,26 +1053,26 @@
             const sb = getSupabaseClient();
             const loginEmail = cleanInput.includes("@")
               ? cleanInput
-              : `utis_${cleanInput.toLowerCase()}@babek.edu`;
+              : `tel_${cleanDigits}@babek.edu`;
             const { data, error: authErr } = await sb.auth.signInWithPassword({
               email: loginEmail,
               password
             });
-            if (authErr) throw new Error("UTİS kodu və ya şifrə yanlışdır.");
+            if (authErr) throw new Error("Telefon nömrəsi və ya şifrə yanlışdır.");
             const { data: profile, error: profErr } = await sb
               .from("profiles")
               .select("*")
               .eq("id", data.user.id)
               .single();
             if (profErr || !profile) throw new Error("İstifadəçi profili bazada tapılmadı.");
-            onLogin({ ...profile, utis_code: cleanInput.toUpperCase(), mode: "cloud" });
+            onLogin({ ...profile, phone: cleanDigits, mode: "cloud" });
           } else {
             const users = getLocalUsers();
             const found = users.find(
-              (u) => u.utis_code.toLowerCase() === cleanInput.toLowerCase() && u.password === password
+              (u) => ((u.phone || u.utis_code || "").toLowerCase() === cleanDigits.toLowerCase()) && u.password === password
             );
             if (!found) {
-              throw new Error("UTİS kodu və ya şifrə yanlışdır. İlk dəfə daxil olursunuzsa, 'İlk Qeydiyyat' bölməsindən qeydiyyatdan keçin.");
+              throw new Error("Telefon nömrəsi və ya şifrə yanlışdır. İlk dəfə daxil olursunuzsa, 'Qeydiyyat' bölməsindən qeydiyyatdan keçin.");
             }
             onLogin({ ...found, mode: "local" });
           }
@@ -1090,12 +1095,13 @@
       };
 
       const handleSimaTestConfirm = () => {
+        const combined = `${firstName.trim()} ${lastName.trim()}`.trim();
         onLogin({
           id: "sima-" + finCode.trim().toUpperCase(),
-          full_name: fullName.trim() || `SİMA İstifadəçisi (${finCode.trim().toUpperCase()})`,
+          full_name: combined || `SİMA İstifadəçisi (${finCode.trim().toUpperCase()})`,
           role: selectedRole,
           school_id: selectedRole === "rts_mudir" ? null : selectedSchool,
-          utis_code: "SİMA-" + finCode.trim().toUpperCase(),
+          phone: "SİMA-" + finCode.trim().toUpperCase(),
           mode: configured ? "cloud" : "local"
         });
       };
@@ -1124,7 +1130,7 @@
               <div>
                 <div className="text-[11px] font-bold uppercase tracking-widest text-blue-500">Babək Rayon Təhsil Şöbəsi</div>
                 <h1 className="text-xl sm:text-2xl font-extrabold mt-0.5 tracking-tight">ARTİ Dərs Müşahidəsi</h1>
-                <div className="text-[11px] opacity-65 mt-0.5">36 ümumtəhsil məktəbi • UTİS & SİMA Giriş</div>
+                <div className="text-[11px] opacity-65 mt-0.5">36 ümumtəhsil məktəbi • Telefon & SİMA Giriş</div>
               </div>
               <div className="flex items-center gap-1.5">
                 <button
@@ -1173,17 +1179,17 @@
               </div>
             )}
 
-            {/* TAB 1: UTİS KODU VƏ ŞİFRƏ İLƏ GİRİŞ */}
+            {/* TAB 1: TELEFON NÖMRƏSİ VƏ ŞİFRƏ İLƏ GİRİŞ */}
             {authTab === "login" && (
               <form onSubmit={handleLogin} className="space-y-4">
                 <div>
-                  <label className="text-xs font-semibold opacity-80 block mb-1.5">UTİS Kodu</label>
+                  <label className="text-xs font-semibold opacity-80 block mb-1.5">Telefon nömrəsi</label>
                   <input
-                    type="text"
+                    type="tel"
                     required
-                    placeholder="Məs: 1024589"
-                    value={utisCode}
-                    onChange={(e) => setUtisCode(e.target.value)}
+                    placeholder="Məs: 0501234567"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
                     className={inputStyle}
                   />
                 </div>
@@ -1203,7 +1209,7 @@
                   disabled={loading}
                   className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-blue-600/25 active:scale-[0.99] transition"
                 >
-                  {loading ? "Yoxlanılır..." : "UTİS Kodu ilə Daxil ol"}
+                  {loading ? "Yoxlanılır..." : "Telefon nömrəsi ilə Daxil ol"}
                 </button>
                 <div className="text-center text-xs opacity-75 pt-1">
                   Hələ qeydiyyatdan keçməmisiniz?{" "}
@@ -1270,26 +1276,38 @@
                   </div>
                 )}
 
+                <div>
+                  <label className="text-xs font-semibold opacity-80 block mb-1">Telefon nömrəsi *</label>
+                  <input
+                    type="tel"
+                    required
+                    placeholder="Məs: 0501234567"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    className={inputStyle}
+                  />
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="text-xs font-semibold opacity-80 block mb-1">UTİS Kodu *</label>
+                    <label className="text-xs font-semibold opacity-80 block mb-1">Ad *</label>
                     <input
                       type="text"
                       required
-                      placeholder="Məs: 1024589"
-                      value={utisCode}
-                      onChange={(e) => setUtisCode(e.target.value)}
+                      placeholder="Məs: Rəşad"
+                      value={firstName}
+                      onChange={(e) => setFirstName(e.target.value)}
                       className={inputStyle}
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold opacity-80 block mb-1">Ad, Soyad *</label>
+                    <label className="text-xs font-semibold opacity-80 block mb-1">Soyad *</label>
                     <input
                       type="text"
                       required
-                      placeholder="Məs: Rüstəmli Rəşad"
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
+                      placeholder="Məs: Rüstəmli"
+                      value={lastName}
+                      onChange={(e) => setLastName(e.target.value)}
                       className={inputStyle}
                     />
                   </div>
