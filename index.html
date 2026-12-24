@@ -1180,10 +1180,10 @@
     // =========================================================================
     // GİRİŞ VƏ QEYDİYYAT EKRANI (WattVision Power BI Aesthetic)
     // =========================================================================
-    function LoginScreen({ onLogin }) {
+    function LoginScreen({ onLogin, isAdminRoute = false }) {
       const configured = isSupabaseConfigured();
-      const [authTab, setAuthTab] = useState("login"); // login | register | sima
-      const [selectedRole, setSelectedRole] = useState("direktor");
+      const [authTab, setAuthTab] = useState("login"); // login | register
+      const [selectedRole, setSelectedRole] = useState(isAdminRoute ? "rts_mudir" : "direktor");
       const [selectedSchool, setSelectedSchool] = useState(() => localStorage.getItem("babek_last_school") || "cehri_2");
       const [schoolSearch, setSchoolSearch] = useState("");
 
@@ -1328,6 +1328,14 @@
               .eq("id", data.user.id)
               .single();
             if (profErr || !profile) throw new Error("İstifadəçi profili bazada tapılmadı.");
+            if (isAdminRoute && profile.role !== "rts_mudir") {
+              await sb.auth.signOut();
+              throw new Error("Bu bölmə yalnız Babək RTŞ (Mərkəz) səlahiyyətli istifadəçiləri üçündür.");
+            }
+            if (!isAdminRoute && profile.role === "rts_mudir") {
+              await sb.auth.signOut();
+              throw new Error("Babək RTŞ hesabları üçün /admin ünvanından daxil olun.");
+            }
             onLogin({ ...profile, phone: cleanDigits, mode: "cloud" });
           } else {
             const users = getLocalUsers();
@@ -1386,10 +1394,10 @@
                   </div>
                   <div>
                     <div className="text-[11px] font-semibold uppercase tracking-widest text-[#98989D]">
-                      Rəsmi Monitorinq Platforması
+                      {isAdminRoute ? "Mərkəzi İdarəetmə Paneli (Admin)" : "Rəsmi Monitorinq Platforması"}
                     </div>
                     <h1 className="text-[22px] sm:text-[24px] font-semibold tracking-tight text-white leading-tight mt-0.5">
-                      ARTİ Dərs Müşahidəsi
+                      {isAdminRoute ? "Babək RTŞ • Admin Giriş" : "ARTİ Dərs Müşahidəsi"}
                     </h1>
                   </div>
                 </div>
@@ -1516,35 +1524,36 @@
               {/* TAB 2: İLK QEYDİYYAT */}
               {authTab === "register" && (
                 <form onSubmit={handleRegister} className="space-y-4">
-                  <div>
-                    <label className="text-xs font-medium text-[#98989D] block mb-2">Vəzifəniz</label>
-                    <div className="grid grid-cols-3 gap-2">
-                      {[
-                        { id: "direktor", icon: "user", label: "Direktor" },
-                        { id: "ders_mudiri", icon: "sliders", label: "Dərs Müdiri" },
-                        { id: "rts_mudir", icon: "building", label: "Babək RTŞ" }
-                      ].map((r) => {
-                        const active = selectedRole === r.id;
-                        return (
-                          <button
-                            key={r.id}
-                            type="button"
-                            onClick={() => setSelectedRole(r.id)}
-                            className={`p-3 rounded-xl border text-center flex flex-col items-center gap-1.5 transition ${
-                              active
-                                ? "bg-[#00E5FF]/10 border-[#00E5FF] text-white"
-                                : "bg-[#121212] border-[#2C2C2E] text-[#98989D] hover:border-[#3A3A3C] hover:text-white"
-                            }`}
-                          >
-                            <Icon name={r.icon} size={18} className={active ? "text-[#00E5FF]" : ""} />
-                            <span className="text-xs font-semibold">{r.label}</span>
-                          </button>
-                        );
-                      })}
+                  {!isAdminRoute && (
+                    <div>
+                      <label className="text-xs font-medium text-[#98989D] block mb-2">Vəzifəniz</label>
+                      <div className="grid grid-cols-2 gap-2.5">
+                        {[
+                          { id: "direktor", icon: "user", label: "Məktəb Direktoru" },
+                          { id: "ders_mudiri", icon: "sliders", label: "Dərs Müdiri" }
+                        ].map((r) => {
+                          const active = selectedRole === r.id;
+                          return (
+                            <button
+                              key={r.id}
+                              type="button"
+                              onClick={() => setSelectedRole(r.id)}
+                              className={`p-3 rounded-xl border text-center flex flex-col items-center gap-1.5 transition ${
+                                active
+                                  ? "bg-[#00E5FF]/10 border-[#00E5FF] text-white"
+                                  : "bg-[#121212] border-[#2C2C2E] text-[#98989D] hover:border-[#3A3A3C] hover:text-white"
+                              }`}
+                            >
+                              <Icon name={r.icon} size={18} className={active ? "text-[#00E5FF]" : ""} />
+                              <span className="text-xs font-semibold">{r.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
-                  </div>
+                  )}
 
-                  {selectedRole !== "rts_mudir" && (
+                  {!isAdminRoute && selectedRole !== "rts_mudir" && (
                     <div className="space-y-2">
                       <label className="text-xs font-medium text-[#98989D] block">Məktəbiniz (36 məktəb)</label>
                       <div className="relative">
@@ -1833,6 +1842,7 @@
     // MAIN APPLICATION — 12-COLUMN POWER BI COMMAND CENTER
     // =========================================================================
     function App() {
+      const isAdminRoute = window.location.pathname.toLowerCase().startsWith("/admin");
       const [user, setUser] = useState(null);
       const [sessionLoading, setSessionLoading] = useState(() => isSupabaseConfigured());
       const [observations, setObservations] = useState([]);
@@ -2185,7 +2195,7 @@
       }
 
       if (!user) {
-        return <LoginScreen onLogin={setUser} />;
+        return <LoginScreen onLogin={setUser} isAdminRoute={isAdminRoute} />;
       }
 
       const currentSchoolObj = getSchoolObj(user.school_id);
