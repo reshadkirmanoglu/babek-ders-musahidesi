@@ -1129,14 +1129,6 @@
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
-                  onClick={() => setShowSettings(!showSettings)}
-                  title="Bulud (Supabase) Ayarları"
-                  className={`btn-neutral-soft px-2.5 py-2 rounded-xl text-xs font-semibold border transition ${configured ? "border-emerald-400/40 text-emerald-400" : "bg-white/10 border-white/20"}`}
-                >
-                  ⚙️
-                </button>
-                <button
-                  type="button"
                   onClick={() => setDark(!dark)}
                   className="btn-neutral-soft px-2.5 py-2 rounded-xl text-xs font-semibold bg-white/10 border border-white/20 hover:bg-white/20 transition"
                 >
@@ -1144,39 +1136,6 @@
                 </button>
               </div>
             </div>
-
-            {/* Supabase Settings Drawer */}
-            {showSettings && (
-              <div className="mb-4 p-4 rounded-2xl card-inner bg-black/25 border border-white/15 space-y-2.5">
-                <div className="flex items-center justify-between text-xs font-bold">
-                  <span>☁️ Bulud Bazası (Supabase)</span>
-                  <span className={configured ? "text-emerald-400" : "text-amber-400"}>
-                    {configured ? "● Qoşulub" : "○ Lokal rejim"}
-                  </span>
-                </div>
-                <input
-                  type="text"
-                  placeholder="https://xxxx.supabase.co"
-                  value={sbUrl}
-                  onChange={(e) => setSbUrl(e.target.value)}
-                  className={`${inputStyle} !py-2 !text-xs`}
-                />
-                <input
-                  type="text"
-                  placeholder="Supabase Anon Key"
-                  value={sbKey}
-                  onChange={(e) => setSbKey(e.target.value)}
-                  className={`${inputStyle} !py-2 !text-xs`}
-                />
-                <button
-                  type="button"
-                  onClick={saveSbSettings}
-                  className="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition"
-                >
-                  Yadda saxla və qoşul
-                </button>
-              </div>
-            )}
 
             {/* 3 Auth Tabs: Giriş | İlk Qeydiyyat | SİMA İmza */}
             <div className={`grid grid-cols-3 gap-1 p-1 rounded-2xl border mb-5 ${dark ? "bg-black/25 border-white/10" : "bg-slate-100 border-slate-200"}`}>
