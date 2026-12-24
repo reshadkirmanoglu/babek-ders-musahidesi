@@ -1135,14 +1135,21 @@
 
       return (
         <div className="relative w-full">
-          {activePoint && (
-            <div className="mb-3 px-3 py-2 rounded-[4px] bg-[#282828] flex items-center justify-between gap-3 text-xs" style={{ boxShadow: "0 4px 12px rgba(0,0,0,0.4)" }}>
-              <span className="text-white font-medium truncate">{activePoint.fullLabel || activePoint.label}</span>
-              <span className="gd-mono font-bold text-[#1DB954] shrink-0">
-                {maxVal === 4 ? activePoint.value.toFixed(2) : activePoint.value} {unit}
-              </span>
-            </div>
-          )}
+          <div
+            className="h-9 mb-3 px-3 rounded-[4px] bg-[#282828] flex items-center justify-between gap-3 text-xs"
+            style={{ boxShadow: activePoint ? "0 4px 12px rgba(0,0,0,0.4)" : "none" }}
+          >
+            {activePoint ? (
+              <>
+                <span className="text-white font-medium truncate">{activePoint.fullLabel || activePoint.label}</span>
+                <span className="gd-mono font-bold text-[#1DB954] shrink-0">
+                  {maxVal === 4 ? activePoint.value.toFixed(2) : activePoint.value} {unit}
+                </span>
+              </>
+            ) : (
+              <span className="text-[#A7A7A7]">Ətraflı baxmaq üçün qrafikdəki nöqtənin üzərinə gəlin</span>
+            )}
+          </div>
           <div className="w-full overflow-x-auto no-scrollbar">
             <svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[420px] h-auto select-none">
               <defs>
