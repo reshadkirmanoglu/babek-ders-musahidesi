@@ -1397,20 +1397,20 @@
       };
 
       return (
-        <div className="min-h-screen bg-[#121212] text-white flex flex-col items-center justify-center p-4 sm:p-8">
-          <div className="w-full max-w-[460px] space-y-6">
+        <div className="min-h-screen bg-[#121212] text-white flex flex-col items-center justify-center p-4 sm:p-6">
+          <div className={`w-full transition-all duration-200 space-y-5 ${authTab === "register" ? "max-w-[780px]" : "max-w-[460px]"}`}>
             {/* Brand Header */}
-            <div className="text-center space-y-3">
-              <div className="w-12 h-12 rounded-full bg-[#1DB954] text-white mx-auto flex items-center justify-center">
-                <Icon name="gauge" size={24} />
+            <div className="text-center space-y-2">
+              <div className="w-11 h-11 rounded-full bg-[#1DB954] text-white mx-auto flex items-center justify-center">
+                <Icon name="gauge" size={22} />
               </div>
               <div className="gd-overline text-[#B3B3B3]">
                 Elm və Təhsil Nazirliyi • Babək RTŞ
               </div>
-              <h1 className="text-[32px] leading-[40px] font-bold tracking-[-0.02em] text-white">
+              <h1 className="text-[28px] sm:text-[32px] leading-[36px] font-bold tracking-[-0.02em] text-white">
                 {isAdminRoute ? "Babək RTŞ • Admin" : "ARTİ Dərs Müşahidəsi"}
               </h1>
-              <p className="text-sm text-[#A7A7A7]">
+              <p className="text-xs sm:text-sm text-[#A7A7A7]">
                 {isAdminRoute
                   ? "Mərkəzi rayon monitorinq və hesabatlılıq paneli"
                   : "36 ümumtəhsil məktəbi üzrə elektron dərs dinləmə sistemi"}
@@ -1418,9 +1418,9 @@
             </div>
 
             {/* Level 1 Surface Auth Card (#181818, 8px radius, no border) */}
-            <div className="gd-card p-6 sm:p-8 space-y-6">
+            <div className="gd-card p-5 sm:p-7 space-y-5">
               {/* Pill Filter Chips for Auth Mode (#FFFFFF active with #000000 text per Green Deck spec) */}
-              <div className="flex items-center justify-center gap-2">
+              <div className="flex items-center justify-center gap-2 max-w-[360px] mx-auto w-full">
                 <button
                   type="button"
                   onClick={() => { setAuthTab("login"); setError(""); }}
@@ -1488,74 +1488,84 @@
 
               {authTab === "register" && (
                 <form onSubmit={handleRegister} className="space-y-4">
-                  {!isAdminRoute && (
-                    <div>
-                      <label className="text-xs font-bold text-white block mb-2">Vəzifəniz</label>
-                      <div className="flex gap-2">
-                        {[
-                          { id: "direktor", label: "Məktəb Direktoru" },
-                          { id: "ders_mudiri", label: "Dərs Müdiri" }
-                        ].map((r) => {
-                          const active = selectedRole === r.id;
-                          return (
-                            <button
-                              key={r.id}
-                              type="button"
-                              onClick={() => setSelectedRole(r.id)}
-                              className={`gd-chip flex-1 py-2 text-center font-bold ${active ? "gd-chip-active" : ""}`}
-                            >
-                              {r.label}
-                            </button>
-                          );
-                        })}
+                  {/* Row 1: Vəzifə + Telefon nömrəsi yan-yana */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+                    {!isAdminRoute && (
+                      <div>
+                        <label className="text-xs font-bold text-white block mb-1.5">Vəzifəniz</label>
+                        <div className="flex gap-2">
+                          {[
+                            { id: "direktor", label: "Məktəb Direktoru" },
+                            { id: "ders_mudiri", label: "Dərs Müdiri" }
+                          ].map((r) => {
+                            const active = selectedRole === r.id;
+                            return (
+                              <button
+                                key={r.id}
+                                type="button"
+                                onClick={() => setSelectedRole(r.id)}
+                                className={`gd-chip flex-1 h-[40px] text-center font-bold ${active ? "gd-chip-active" : ""}`}
+                              >
+                                {r.label}
+                              </button>
+                            );
+                          })}
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    )}
 
-                  {!isAdminRoute && selectedRole !== "rts_mudir" && (
-                    <div className="space-y-2">
-                      <label className="text-xs font-bold text-white block">Məktəbiniz (36 məktəb)</label>
-                      <div className="relative">
-                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#B3B3B3]">
-                          <Icon name="search" size={16} />
-                        </span>
-                        <input
-                          type="text"
-                          placeholder="Məktəb axtar..."
-                          value={schoolSearch}
-                          onChange={(e) => setSchoolSearch(e.target.value)}
-                          className="gd-input !pl-10"
-                        />
-                      </div>
-                      <select
-                        value={selectedSchool}
-                        onChange={(e) => setSelectedSchool(e.target.value)}
-                        className="gd-input"
-                      >
-                        {filteredSchools.map((s) => (
-                          <option key={s.id} value={s.id}>
-                            {s.name} {s.type === "umumi_orta" ? "(Ümumi orta • 1-9)" : ""}
-                          </option>
-                        ))}
-                      </select>
+                    <div className={isAdminRoute ? "md:col-span-2" : ""}>
+                      <label className="text-xs font-bold text-white block mb-1.5">Telefon nömrəsi</label>
+                      <input
+                        type="tel"
+                        required
+                        placeholder="0501234567"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        className="gd-input gd-mono"
+                      />
                     </div>
-                  )}
-
-                  <div>
-                    <label className="text-xs font-bold text-white block mb-2">Telefon nömrəsi</label>
-                    <input
-                      type="tel"
-                      required
-                      placeholder="0501234567"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      className="gd-input gd-mono"
-                    />
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {/* Row 2: Məktəb axtar + Məktəb seçimi yan-yana */}
+                  {!isAdminRoute && selectedRole !== "rts_mudir" && (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="text-xs font-bold text-white block mb-1.5">Məktəb axtar</label>
+                        <div className="relative">
+                          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#B3B3B3]">
+                            <Icon name="search" size={16} />
+                          </span>
+                          <input
+                            type="text"
+                            placeholder="Məktəb adı yazın..."
+                            value={schoolSearch}
+                            onChange={(e) => setSchoolSearch(e.target.value)}
+                            className="gd-input !pl-10"
+                          />
+                        </div>
+                      </div>
+                      <div>
+                        <label className="text-xs font-bold text-white block mb-1.5">Məktəbiniz (36 məktəb)</label>
+                        <select
+                          value={selectedSchool}
+                          onChange={(e) => setSelectedSchool(e.target.value)}
+                          className="gd-input"
+                        >
+                          {filteredSchools.map((s) => (
+                            <option key={s.id} value={s.id}>
+                              {s.name} {s.type === "umumi_orta" ? "(Ümumi orta • 1-9)" : ""}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Row 3: Ad + Soyad yan-yana */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-xs font-bold text-white block mb-2">Ad</label>
+                      <label className="text-xs font-bold text-white block mb-1.5">Ad</label>
                       <input
                         type="text"
                         required
