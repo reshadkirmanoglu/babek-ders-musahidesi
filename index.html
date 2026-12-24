@@ -1,0 +1,2847 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Babək RTŞ • ARTİ Dərs Müşahidəsi Sistemi (36 Məktəb)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(28px, -22px) scale(1.07); }
+    }
+    @keyframes floatSlow2 {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(-26px, 24px) scale(1.09); }
+    }
+    .orb-1 { animation: floatSlow 16s ease-in-out infinite; }
+    .orb-2 { animation: floatSlow2 20s ease-in-out infinite; }
+
+    /* Ultra-Premium Dark Surface (Linear / Vercel / Apple Pro) */
+    .glass-dark {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.78) 0%, rgba(11, 15, 28, 0.86) 100%);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Ultra-Premium Light Surface (Stripe / Apple Crisp White) */
+    .glass-light {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    /* High-contrast adaptive utility classes for light mode visibility */
+    .theme-light .btn-indigo-soft {
+      background: #eef2ff !important;
+      color: #4338ca !important;
+      border-color: #c7d2fe !important;
+    }
+    .theme-light .btn-indigo-soft:hover {
+      background: #e0e7ff !important;
+      color: #3730a3 !important;
+    }
+    .theme-light .btn-blue-soft {
+      background: #eff6ff !important;
+      color: #1d4ed8 !important;
+      border-color: #bfdbfe !important;
+    }
+    .theme-light .btn-blue-soft:hover {
+      background: #dbeafe !important;
+      color: #1e40af !important;
+    }
+    .theme-light .btn-emerald-soft {
+      background: #ecfdf5 !important;
+      color: #047857 !important;
+      border-color: #a7f3d0 !important;
+    }
+    .theme-light .btn-emerald-soft:hover {
+      background: #d1fae5 !important;
+      color: #065f46 !important;
+    }
+    .theme-light .btn-amber-soft {
+      background: #fffbeb !important;
+      color: #b45309 !important;
+      border-color: #fde68a !important;
+    }
+    .theme-light .btn-amber-soft:hover {
+      background: #fef3c7 !important;
+    }
+    .theme-light .btn-red-soft {
+      background: #fef2f2 !important;
+      color: #b91c1c !important;
+      border-color: #fecaca !important;
+    }
+    .theme-light .btn-red-soft:hover {
+      background: #fee2e2 !important;
+    }
+    .theme-light .btn-neutral-soft {
+      background: #f1f5f9 !important;
+      color: #334155 !important;
+      border-color: #cbd5e1 !important;
+    }
+    .theme-light .btn-neutral-soft:hover {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+    .theme-light .card-inner {
+      background: #f8fafc !important;
+      border-color: #e2e8f0 !important;
+    }
+    .theme-light .table-head {
+      background: #f1f5f9 !important;
+      color: #475569 !important;
+    }
+    .theme-light .table-divide > :not([hidden]) ~ :not([hidden]) {
+      border-color: #e2e8f0 !important;
+    }
+    .theme-light .text-accent-blue { color: #2563eb !important; }
+    .theme-light .text-accent-emerald { color: #059669 !important; }
+    .theme-light .text-accent-amber { color: #d97706 !important; }
+    .theme-light .text-accent-indigo { color: #4f46e5 !important; }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .print-break-inside { break-inside: avoid; }
+      @page { margin: 12mm; size: A4; }
+    }
+    .print-only { display: none; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useMemo } = React;
+
+    // =========================================================================
+    // SUPABASE KONFİQURASİYASI
+    // =========================================================================
+    const SUPABASE_URL = "https://dnpzjnomkvcjgoczzlbn.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_HoFxBDPmoEe8extS2OHGEw_ApQ4zl1G";
+
+    const isSupabaseConfigured = () => {
+      const savedUrl = localStorage.getItem("babek_sb_url") || SUPABASE_URL;
+      const savedKey = localStorage.getItem("babek_sb_key") || SUPABASE_ANON_KEY;
+      return (
+        savedUrl &&
+        savedKey &&
+        !savedUrl.includes("SIZIN-LAYIHE") &&
+        !savedKey.includes("SIZIN-ANON-ACARINIZ")
+      );
+    };
+
+    const getSupabaseClient = () => {
+      if (!isSupabaseConfigured()) return null;
+      const url = localStorage.getItem("babek_sb_url") || SUPABASE_URL;
+      const key = localStorage.getItem("babek_sb_key") || SUPABASE_ANON_KEY;
+      return window.supabase.createClient(url, key);
+    };
+
+    // =========================================================================
+    // BABƏK RAYONU — 36 ÜMUMTƏHSİL MƏKTƏBİ (34 Tam Orta + 2 Ümumi Orta)
+    // =========================================================================
+    const SCHOOLS = [
+      // 34 Tam Orta Məktəb (1–11-ci siniflər)
+      { id: "babek_seher", name: "Babək şəhər tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "cehri_1", name: "Cəhri qəsəbə 1 nömrəli tam orta məktəb", type: "tam_orta", maxGrade: 11 },
+      { id: "cehri_2", name: "Cəhri qəsəbə 2 nömrəli tam orta məktəb", type: "tam_orta", maxGrade: 11 },
+      { id: "nehrem_1", name: "Nehrəm qəsəbə 1 nömrəli tam orta məktəb", type: "tam_orta", maxGrade: 11 },
+      { id: "nehrem_2", name: "Nehrəm qəsəbə 2 nömrəli tam orta məktəb", type: "tam_orta", maxGrade: 11 },
+      { id: "nehrem_3", name: "Nehrəm qəsəbə 3 nömrəli tam orta məktəb", type: "tam_orta", maxGrade: 11 },
+      { id: "asagi_buzqov", name: "Aşağı Buzqov kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "asagi_uzunoba", name: "Aşağı Uzunoba kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "cesmebasar", name: "Çeşməbasar kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "didivar", name: "Didivar kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "germecataq", name: "Gərməçataq kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "goynuk", name: "Göynük kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "guznut", name: "Güznüt kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "hacivar", name: "Hacıvar kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "kalbaoruc_dize", name: "Kalbaoruc Dizə kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "kerimbeyli", name: "Kərimbəyli kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "kultepec", name: "Kültəpə kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "qahab", name: "Qahab kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "qaraqala", name: "Qaraqala kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "qosadize", name: "Qoşadizə kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "memmedrza_dize", name: "Məmmədrza Dizə kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "mezre", name: "Məzrə kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "naxisnergiz", name: "Naxışnərgiz kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "necefelidize", name: "Nəcəfəlidizə kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "nehecir", name: "Nəhəcir kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "nezerabad", name: "Nəzərabad kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "payiz", name: "Payız kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "sirab", name: "Sirab kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "sekerabad", name: "Şəkərabad kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "sixmahmud", name: "Şıxmahmud kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "vayxir", name: "Vayxır kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "yarimca", name: "Yarımca kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "yuxari_buzqov", name: "Yuxarı Buzqov kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      { id: "zeyneddin", name: "Zeynəddin kənd tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+
+      // 2 Ümumi Orta Məktəb (1–9-cu siniflər)
+      { id: "gulsenabad", name: "Gülşənabad kənd ümumi orta məktəbi", type: "umumi_orta", maxGrade: 9 },
+      { id: "araz", name: "Araz kənd ümumi orta məktəbi", type: "umumi_orta", maxGrade: 9 }
+    ];
+
+    const getGradesForSchool = (schoolId) => {
+      const sc = SCHOOLS.find((s) => s.id === schoolId);
+      const maxG = sc ? sc.maxGrade : 11;
+      const list = [];
+      for (let g = 1; g <= maxG; g++) {
+        ["A", "B", "C", "D"].forEach((s) => list.push(`${g}${s}`));
+      }
+      return list;
+    };
+
+    const SUBJECTS = [
+      "Azərbaycan dili",
+      "Riyaziyyat",
+      "İngilis dili",
+      "Ədəbiyyat",
+      "Tarix",
+      "Coğrafiya",
+      "Fizika",
+      "Kimya",
+      "Biologiya",
+      "İnformatika",
+      "Həyat bilgisi",
+      "Texnologiya",
+      "Təsviri incəsənət",
+      "Musiqi",
+      "Fiziki tərbiyə"
+    ];
+
+    const LESSON_HOURS = [
+      "1-ci saat",
+      "2-ci saat",
+      "3-cü saat",
+      "4-cü saat",
+      "5-ci saat",
+      "6-cı saat",
+      "7-ci saat"
+    ];
+
+    const TOPICS_DB = {
+      "1_Riyaziyyat": ["10 dairəsində ədədlər", "Toplama və çıxma", "20 dairəsində ədədlər", "Həndəsi fiqurlar", "Ölçü vahidləri"],
+      "1_Azərbaycan dili": ["Sait və samit səslər", "Heca və söz", "Cümlə haqqında ilkin anlayış", "Böyük hərfin yazılışı"],
+      "2_Riyaziyyat": ["100 dairəsində ədədlər", "İkirəqəmli ədədlərin toplanması və çıxılması", "Vurma və bölmə cədvəli", "Perimetr anlayışı"],
+      "2_Azərbaycan dili": ["Sözün tərkibi", "Əksmənalı və yaxınmənalı sözlər", "Əsas nitq hissələri haqqında ilkin anlayış", "Cümlənin məqsədə görə növləri"],
+      "3_Riyaziyyat": ["1000 dairəsində ədədlər", "Çoxrəqəmli ədədlərin toplanması və çıxılması", "Qalıqlı bölmə", "Sahə və perimetr"],
+      "3_Azərbaycan dili": ["İsim, sifət, fel", "Mürəkkəb sözlər", "Mətn üzərində iş", "Durğu işarələri"],
+      "4_Riyaziyyat": ["Çoxrəqəmli ədədlər", "Kəsrlər haqqında ilkin anlayış", "Sürət, zaman, məsafə məsələləri", "Həndəsi fiqurlar və bucaqlar"],
+      "4_Azərbaycan dili": ["Söz birləşmələri", "Cümlənin baş üzvləri", "Mətnin planının qurulması", "Orfoqrafiya qaydaları"],
+      "5_Riyaziyyat": ["Natural ədədlər və onlar üzərində əməllər", "Adi kəsrlər", "Onluq kəsrlər", "Faiz anlayışı", "Bucaqlar və üçbucaqlar", "Tənliklər və məsələ həlli"],
+      "5_Azərbaycan dili": ["Fonetika. Səs və hərf", "Ahəng qanunu", "Leksika. Sözün leksik mənası", "Söz yaradıcılığı. Kök və şəkilçi", "İsim və onun halları"],
+      "5_İngilis dili": ["To be feli (Present Simple)", "My Family and Daily Routine", "Present Continuous Tense", "Countable and Uncountable Nouns"],
+      "6_Riyaziyyat": ["Bölünmə əlamətləri. ƏBOB və ƏKOB", "Tam ədədlər üzərində əməllər", "Nisbət və tənasüb", "Koordinat müstəvisi"],
+      "6_Coğrafiya": ["Yer kürəsi və qlobus", "Miqyas və xəritə", "Atmosfer və hava", "Hidrosfer və okeanlar"],
+      "7_Fizika": ["Mexaniki hərəkət və sürət", "Ətalət və kütlə", "Qüvvə. Ağırlıq qüvvəsi", "Təzyiq. Paskal qanunu"],
+      "7_İnformatika": ["Alqoritm və onun növləri", "Python proqramlaşdırmaya giriş", "İnformasiyanın kodlaşdırılması"],
+      "8_Kimya": ["Maddələr və onların xassələri", "Atomun quruluşu", "Dövri sistem qanunu", "Kimyəvi rabitə növləri"],
+      "9_Riyaziyyat": ["Kvadrat tənliklər", "Kvadratik funksiya", "Çevrə və dairə", "Ədədi və həndəsi silsilə"],
+      "10_Tarix": ["Azərbaycan Xalq Cümhuriyyəti", "Qədim dövlətlər", "İkinci Dünya müharibəsi"],
+      "11_Azərbaycan dili": ["Mürəkkəb cümlə növləri", "Durğu işarələrinin işlənməsi", "Üslubiyyat və nitq mədəniyyəti"],
+      "11_Biologiya": ["Mikroorqanizmlər və onların əhəmiyyəti", "Genetika və irsiyyət qanunları", "Təkamül nəzəriyyəsi", "Ekoloji sistemlər"]
+    };
+
+    // =========================================================================
+    // RƏSMİ ARTİ RUBRİK - MÜŞAHİDƏ FORMASI (11 MEYAR)
+    // =========================================================================
+    const ARTI_CRITERIA = [
+      {
+        id: 1,
+        title: "1. Dərsin planlaşdırılması",
+        lookFor: "Dərs sistemli və məqsədyönlü planlaşdırılıbmı? Təlim nəticəsi və qiymətləndirmə meyarları düzgün müəyyənləşdirilibmi? Fəaliyyətlər məntiqi ardıcıllıqla qurulubmu, müxtəlif ehtiyaclar üçün alternativ fəaliyyət və resurslar nəzərdə tutulubmu? Planla dərsin real gedişi uyğunluq təşkil edirmi?",
+        levels: [
+          "Plan yoxdur və ya formaldır; məqsəd qeyri-müəyyəndir; planla dərsin gedişi uyğun deyil; fəaliyyətlər uzlaşmır.",
+          "Plan və ya dərsin gedişi uyğundur; prosesdə bəzi məqsəddənkənar fəaliyyətlər icra olunur.",
+          "Dərs məqsədyönlü planlaşdırılıb; təlim nəticəsi, meyarlar və fəaliyyətlər uyğundur; plan və dərsin gedişi uyğunluq təşkil edir.",
+          "Dərs sistemli və məqsədyönlü planlaşdırılıb; təlim nəticəsi və qiymətləndirmə meyarları düzgün müəyyənləşdirilib; fəaliyyətlər məntiqi ardıcıllıqla qurulub; müxtəlif ehtiyaclar üçün alternativ fəaliyyət və resurslar hazırlanıb; plan və dərsin gedişi tam uyğundur."
+        ]
+      },
+      {
+        id: 2,
+        title: "2. Fəaliyyətlərin təlim nəticəsinə uyğunluğu",
+        lookFor: "Fəaliyyətlər təlim nəticəsinə birbaşa xidmət edirmi, bir-birini tamamlayırmı, şagirdi nəticəyə addım-addım yaxınlaşdırırmı?",
+        levels: [
+          "Fəaliyyətlər təlim nəticəsinə xidmət etmir və bir məqsəd ətrafında birləşmir.",
+          "Fəaliyyətlərin çoxu nəticəyə uyğundur, lakin bəzi fəaliyyətlər dolayı və ya ümumi xarakter daşıyır.",
+          "Fəaliyyətlərin əksəriyyəti təlim nəticəsinə xidmət edir; dərsin ümumi istiqaməti qorunur.",
+          "Bütün fəaliyyətlər birbaşa təlim nəticəsinə xidmət edir, bir-birini tamamlayır və şagirdi nəticəyə addım-addım yaxınlaşdırır."
+        ]
+      },
+      {
+        id: 3,
+        title: "3. Öyrənmə vəziyyətinin izlənilməsi",
+        lookFor: "Şagirdlərin öyrənmə vəziyyəti və çətinlikləri dərs boyu izlənilirmi? Müəllim müşahidə və yoxlama nəticələrinə əsasən təlimi uyğunlaşdırır, alternativ izah və fərdi dəstək verir, nəticəni yenidən yoxlayırmı?",
+        levels: [
+          "Formativ qiymətləndirmə aparılmır və şagirdlərin anlayıb-anlamadığı sistemli yoxlanılmır.",
+          "Bəzi şagirdlərin çətinlikləri müəyyən edilir; problem əsasən ümumi izah və ya əlavə nümunə ilə həll olunur.",
+          "Öyrənmə vəziyyəti izlənilir, çətinliklər aşkar edilir; müəllim müşahidəyə əsasən ehtiyac yaranarsa alternativ izah verir və ya fərdi dəstək göstərir, dərsin sonunda refleksiya aparılır.",
+          "Öyrənmə vəziyyəti və çətinliklər vaxtında müəyyən edilir; təlim uyğunlaşdırılır; alternativ izah və fərdi dəstək verilir; nəticə yenidən yoxlanılır. Refleksiya aparılır."
+        ]
+      },
+      {
+        id: 4,
+        title: "4. Əks-əlaqənin keyfiyyəti",
+        lookFor: "Əks-əlaqə vaxtında və konkret verilirmi? Güclü və inkişaf etdirilməli tərəflər, növbəti addım göstərilirmi? Şagird rəyə əsasən işini düzəldir və müəllim yenidən yoxlayırmı?",
+        levels: [
+          "Əks-əlaqə yoxdur və ya yalnız qiymət/bal formasındadır; şagirdin inkişafına istiqamət vermir.",
+          "Əks-əlaqə əsasən ümumidir; səhv göstərilə bilər, lakin növbəti addım aydın deyil.",
+          "Əks-əlaqə vaxtında, konkret və təlim nəticəsinə uyğundur; güclü və inkişaf etdirilməli tərəflər göstərilir.",
+          "Əks-əlaqə mütəmadi və fərdiləşdirilmişdir; konkret növbəti addım göstərilir; şagird rəyə əsasən işini düzəldir və müəllim düzəlişi yenidən yoxlayır."
+        ]
+      },
+      {
+        id: 5,
+        title: "5. Təlim nəticəsi və qiymətləndirmə meyarlarının təqdim edilməsi",
+        lookFor: "Təlim nəticəsi və qiymətləndirmə meyarları şagirdlərlə paylaşılırmı və aydın izah edilirmi?",
+        levels: [
+          "Təlim nəticəsi və qiymətləndirmə meyarları təqdim olunmur və ya şagirdlərə aydın deyil.",
+          "Təlim nəticəsi təqdim edilir, lakin elan səviyyəsində qalır.",
+          "Təlim nəticəsi və ya qiymətləndirmə meyarları paylaşılır və aydın izah edilir.",
+          "Təlim nəticəsi və qiymətləndirmə meyarları şagirdlərlə paylaşılır, aydın izah edilir və dərs boyu onlara istinad edilir."
+        ]
+      },
+      {
+        id: 6,
+        title: "6. Diferensial yanaşma",
+        lookFor: "Fərqli ehtiyac, səviyyə və öyrənmə tərzləri nəzərə alınırmı? Müxtəlif səviyyəli tapşırıqlar, fərqli fəaliyyətlər və alternativ resurslar tətbiq edilirmi?",
+        levels: [
+          "Şagirdlərin fərqli ehtiyacları nəzərə alınmır və əlavə dəstək göstərilmir.",
+          "Əsasən eyni tapşırıq verilir, ehtiyac yarananda bəzi şagirdlərə fərdi dəstək göstərilir.",
+          "Təlim nəticəsinə uyğun müxtəlif səviyyəli tapşırıqlar və fərqli öyrənmə tərzlərinə uyğun fəaliyyətlər təqdim edilir.",
+          "Fərqli ehtiyac, səviyyə və öyrənmə tərzləri nəzərə alınır; müxtəlif səviyyəli tapşırıqlar, fərqli fəaliyyətlər və alternativ resurslar tətbiq edilir."
+        ]
+      },
+      {
+        id: 7,
+        title: "7. Sual-cavab və müzakirənin təşkili",
+        lookFor: "Faktoloji və düşündürücü suallar, düşünmə vaxtı, şagirdlərin fikir və suallarını əsaslandırması, bir-birinin fikrinə münasibəti və yüksək idraki bacarıqların nümayişi müşahidə olunurmu?",
+        levels: [
+          "Yalnız yaddaşa əsaslanan suallar verilir; düşünmə vaxtı və müzakirə şəraiti yoxdur.",
+          "Əsasən faktoloji suallar verilir; düşündürücü suallar azdır; düşünmə vaxtı və müzakirə epizodikdir.",
+          "Faktoloji və düşündürücü suallar verilir; düşünmə vaxtı ayrılır; müzakirə və yüksək idraki bacarıqların inkişafına şərait yaradılır.",
+          "Müzakirə effektiv təşkil olunur; şagirdlər sual verir, fikirlərini əsaslandırır, bir-birinin fikrinə münasibət bildirir və yüksək idraki bacarıqlar nümayiş etdirirlər."
+        ]
+      },
+      {
+        id: 8,
+        title: "8. Qiymətləndirmə meyarları",
+        lookFor: "Meyarlar təlim nəticəsinə uyğundurmu və dərs boyu sistemli istifadə edilirmi? Müəllim fəaliyyətləri meyarlara əsasən müşahidə edir və istiqamətləndirirmi?",
+        levels: [
+          "Meyarlar yoxdur, formaldır və ya dərsin gedişində istifadə edilmir.",
+          "Meyarlardan müəyyən fəaliyyətlərdə istifadə olunur, lakin tətbiq epizodikdir.",
+          "Meyarlar təlim nəticəsinə uyğundur və dərs boyu istifadə edilir; müəllim fəaliyyətləri meyarlara əsasən müşahidə edir və istiqamətləndirir.",
+          "Meyarlar təlim nəticəsinə uyğundur və dərs boyu sistemli istifadə edilir; müəllim fəaliyyətləri meyarlara əsasən müşahidə edir və istiqamətləndirir."
+        ]
+      },
+      {
+        id: 9,
+        title: "9. Sinifdə nizam-intizamın idarə olunması",
+        lookFor: "Qayda və gözləntilər, proaktiv idarəetmə, şagirdlərin öz davranışlarını tənzimləməsi və fəaliyyətlərarası keçidlər müşahidə olunurmu?",
+        levels: [
+          "Qayda və prosedurlar müəyyən edilməyib və ya tətbiq olunmur; pozuntular tez-tez baş verir və dərsin gedişinə mane olur.",
+          "Qayda və prosedurlar var, lakin tez-tez xatırladılır; nizam müəllim müdaxiləsindən asılıdır; keçidlərdə vaxt itkisi ola bilər.",
+          "Qayda və prosedurlar uğurla tətbiq olunur; şagirdlərin əksəriyyəti riayət edir; pozuntular qısa xatırlatmalarla bərpa olunur.",
+          "Qaydalar və gözləntilər əvvəlcədən aydındır; proaktiv idarəetmə tətbiq olunur; şagirdlər davranışlarını özləri tənzimləyir; keçidlər sürətli və sakitdir."
+        ]
+      },
+      {
+        id: 10,
+        title: "10. Qarşılıqlı münasibətlər və ünsiyyət",
+        lookFor: "Qarşılıqlı hörmət və əməkdaşlıq, şagirdlərin sərbəst fikir bildirməsi və digər fikirləri nəzərə alması, müəllimin dinləməsi və səhvləri öyrənmə fürsətinə çevirməsi müşahidə olunurmu?",
+        levels: [
+          "Mənfi ünsiyyət müşahidə olunur; sərbəst ifadəyə şərait yoxdur; əsasən müəllim monoloqu üstünlük təşkil edir.",
+          "Nəzakətli ünsiyyət var, amma bütün şagirdlər cəlb olunmur; səhv cavablar üzərində iş məhduddur.",
+          "Hörmət və etimada əsaslanan münasibətlər qurulur; şagirdlər sərbəst fikir bildirir; müəllim dinləyir və səhvlərə müsbət münasibət göstərir.",
+          "Qarşılıqlı hörmət və əməkdaşlıq təmin olunur; şagirdlər sərbəst fikir bildirir, digər fikirləri nəzərə alır; müəllim dinləyir və səhvləri öyrənmə fürsətinə çevirir."
+        ]
+      },
+      {
+        id: 11,
+        title: "11. Resurslardan səmərəli istifadə",
+        lookFor: "Resurslardan məqsədyönlü və səmərəli istifadə olunurmu? Dərslik və əlavə resurslar mənimsəməyə kömək edirmi? Şagirdlər resurslardan aktiv istifadə edirmi?",
+        levels: [
+          "Resurslardan məqsədyönlü istifadə edilmir və ya istifadə formal xarakter daşıyır.",
+          "Resurslardan istifadə olunur, lakin əsasən müəllim fəaliyyəti ilə məhdudlaşır.",
+          "Dərslik və əlavə resurslardan səmərəli istifadə edilir; onlar mövzunun mənimsənilməsinə kömək edir.",
+          "Müxtəlif resurslardan məqsədyönlü və səmərəli istifadə edilir; şagirdlər də resurslardan aktiv istifadə edir; resurslar öyrənməni gücləndirir."
+        ]
+      }
+    ];
+
+
+    // =========================================================================
+    // HƏR MEYAR ÜZRƏ KURİKULUM ƏSASLI HAZIR RƏYLƏR (1-2: İnkişaf | 3-4: Güclü tərəf)
+    // =========================================================================
+    const CURRICULUM_REMARKS = {
+      1: {
+        low: [
+          "Gündəlik dərs planı SMART təlim nəticələrinə uyğun tərtib edilməlidir.",
+          "Planlaşdırmada vaxt bölgüsü və fəaliyyətlərin məntiqi ardıcıllığı qorunmalıdır.",
+          "Fərqli səviyyəli şagirdlər üçün alternativ fəaliyyət və resurslar planlaşdırılmalıdır."
+        ],
+        high: [
+          "Dərs kurikulum standartlarına və təlim nəticəsinə uyğun sistemli planlaşdırılıb.",
+          "Planla dərsin real gedişi tam uzlaşır, fəaliyyətlər məntiqi ardıcıllıqla qurulub.",
+          "Müxtəlif ehtiyaclar üçün alternativ resurs və tapşırıqlar əvvəlcədən hazırlanıb."
+        ]
+      },
+      2: {
+        low: [
+          "Seçilən fəaliyyətlər birbaşa dərsin təlim nəticəsinə yönəldilməlidir.",
+          "Məqsəddənkənar və vaxt aparan ümumi tapşırıqlar azaldılmalıdır.",
+          "Tapşırıqlar şagirdi addım-addım təlim nəticəsinə çatdıracaq şəkildə qurulmalıdır."
+        ],
+        high: [
+          "Bütün təlim fəaliyyətləri birbaşa təlim nəticəsinə xidmət edir və bir-birini tamamlayır.",
+          "Tapşırıqlar sadədən mürəkkəbə doğru məntiqi ardıcıllıqla tətbiq olunub.",
+          "Dərsin ümumi istiqaməti və məqsədyönlülüyü bütün mərhələlərdə qorunub."
+        ]
+      },
+      3: {
+        low: [
+          "Dərs boyu sistemli formativ qiymətləndirmə alətlərindən (çıxış bileti, işıqfor və s.) istifadə edilməlidir.",
+          "Çətinlik çəkən şagirdlər vaxtında müəyyən edilib alternativ izah verilməlidir.",
+          "Dərsin sonunda öyrənməni yoxlayan qısa refleksiya mərhələsi təşkil olunmalıdır."
+        ],
+        high: [
+          "Şagirdlərin öyrənmə vəziyyəti dərs boyu fasiləsiz izlənilir və çətinliklərə dərhal reaksiya verilir.",
+          "Müşahidə nəticələrinə əsasən təlim çevik uyğunlaşdırılır və fərdi dəstək göstərilir.",
+          "Dərsin sonunda effektiv refleksiya aparılaraq mənimsəmə səviyyəsi yoxlanılıb."
+        ]
+      },
+      4: {
+        low: [
+          "Əks-əlaqə yalnız ümumi tərif və ya bal deyil, konkret inkişaf istiqaməti verməlidir.",
+          "Şagirdə səhvini düzəltmək üçün aydın növbəti addım göstərilməlidir.",
+          "Verilən rəydən sonra şagirdin düzəlişi yenidən yoxlanılmalıdır."
+        ],
+        high: [
+          "Əks-əlaqə vaxtında, konstruktiv və təlim nəticəsinə uyğun şəkildə verilir.",
+          "Şagirdlərin güclü tərəfləri və inkişaf etdirilməli məqamları konkret göstərilir.",
+          "Fərdiləşdirilmiş rəy əsasında şagirdlər işlərini təkmilləşdirir və müəllim bunu izləyir."
+        ]
+      },
+      5: {
+        low: [
+          "Təlim nəticəsi və qiymətləndirmə meyarları dərsin əvvəlində şagirdlərə aydın izah edilməlidir.",
+          "Təlim nəticəsi sadəcə elan edilməməli, dərs boyu ona istinad olunmalıdır.",
+          "Meyarlar şagirdlərin başa düşəcəyi sadə və konkret dildə təqdim edilməlidir."
+        ],
+        high: [
+          "Təlim nəticəsi və qiymətləndirmə meyarları dərsin əvvəlində paylaşılıb və aydın izah edilib.",
+          "Dərsin gedişində fəaliyyətlər zamanı təlim nəticəsinə mütəmadi istinad olunur.",
+          "Şagirdlər dərsin sonunda hansı bacarığa yiyələnəcəklərini aydın dərk edirlər."
+        ]
+      },
+      6: {
+        low: [
+          "Şagirdlərin fərqli öyrənmə səviyyələrinə uyğun (asan, orta, çətin) diferensial tapşırıqlar hazırlanmalıdır.",
+          "Öyrənmə çətinliyi olan şagirdlər üçün əlavə dəstək və yönləndirici kartlar tətbiq edilməlidir.",
+          "Yüksək nəticəli şagirdlər üçün əlavə yaradıcı və tədqiqat xarakterli tapşırıqlar verilməlidir."
+        ],
+        high: [
+          "Şagirdlərin fərqli ehtiyac, səviyyə və öyrənmə tərzləri dərsdə uğurla nəzərə alınıb.",
+          "Təlim nəticəsinə uyğun müxtəlif səviyyəli tapşırıqlar və alternativ resurslar tətbiq edilib.",
+          "Həm dəstəyə ehtiyacı olan, həm də sürətli öyrənən şagirdlər prosesə aktiv cəlb olunub."
+        ]
+      },
+      7: {
+        low: [
+          "Yalnız faktoloji deyil, Blum taksonomiyasının yuxarı mərhələlərinə (təhlil, dəyərləndirmə) aid suallar verilməlidir.",
+          "Suallardan sonra şagirdlərə kifayət qədər düşünmə vaxtı (3–5 saniyə) ayrılmalıdır.",
+          "Şagirdlərin bir-birinin fikrinə münasibət bildirməsi və əsaslandırması təşviq edilməlidir."
+        ],
+        high: [
+          "Faktoloji və düşündürücü (açıq) suallar balanslı şəkildə tətbiq olunur.",
+          "Şagirdlərə düşünmə vaxtı verilir, fikirlərini əsaslandırmaq üçün müzakirə mühiti yaradılır.",
+          "Müzakirə zamanı yüksək idraki bacarıqlar və qarşılıqlı fikir mübadiləsi müşahidə olunur."
+        ]
+      },
+      8: {
+        low: [
+          "Qiymətləndirmə meyarları təlim nəticəsinə tam uyğunlaşdırılmalı və dərs boyu tətbiq edilməlidir.",
+          "Şagird fəaliyyətləri subyektiv deyil, əvvəlcədən müəyyən edilmiş meyarlarla ölçülməlidir.",
+          "Özünüqiymətləndirmə və qarşılıqlı qiymətləndirmə üsullarından istifadə genişləndirilməlidir."
+        ],
+        high: [
+          "Qiymətləndirmə meyarları təlim nəticəsinə tam uyğundur və dərs boyu sistemli istifadə edilir.",
+          "Müəllim şagird fəaliyyətlərini meyarlara əsasən müşahidə edir və düzgün istiqamətləndirir.",
+          "Qiymətləndirmə prosesi şəffaf, obyektiv və inkişafyönümlü şəkildə qurulub."
+        ]
+      },
+      9: {
+        low: [
+          "Sinif qaydaları və gözləntilər aydın müəyyənləşdirilməli və ardıcıl tətbiq olunmalıdır.",
+          "Fəaliyyətlərarası keçidlərdə vaxt itkisini azaltmaq üçün proaktiv idarəetmə tətbiq edilməlidir.",
+          "Şagirdlərin öz davranışlarını tənzimləməsi üçün müsbət motivasiya üsulları artırılmalıdır."
+        ],
+        high: [
+          "Sinifdə qaydalar və gözləntilər aydındır, proaktiv idarəetmə uğurla tətbiq olunur.",
+          "Fəaliyyətlərarası keçidlər sürətli, sakit və vaxt itkisi olmadan həyata keçirilir.",
+          "Şagirdlər öz davranışlarını məsuliyyətlə tənzimləyir, işgüzar öyrənmə mühiti qorunur."
+        ]
+      },
+      10: {
+        low: [
+          "Müəllim monoloqu azaldılmalı, bütün şagirdlərin sərbəst fikir bildirməsinə şərait yaradılmalıdır.",
+          "Səhv cavablara tənqidi deyil, öyrənmə fürsəti kimi yanaşılmalıdır.",
+          "Sinifdə əməkdaşlıq və qarşılıqlı hörmətə əsaslanan ünsiyyət mühiti gücləndirilməlidir."
+        ],
+        high: [
+          "Sinifdə qarşılıqlı hörmət, etimad və əməkdaşlıq atmosferi yüksək səviyyədə təmin olunub.",
+          "Şagirdlər sərbəst fikir bildirir, müəllim onları diqqətlə dinləyir və dəstəkləyir.",
+          "Səhv cavablar peşəkarlıqla öyrənmə fürsətinə çevrilir."
+        ]
+      },
+      11: {
+        low: [
+          "Dərsliklə yanaşı mövzunun mənimsənilməsini asanlaşdıran əyani və rəqəmsal resurslardan istifadə edilməlidir.",
+          "Resurslar yalnız müəllim tərəfindən deyil, şagirdlərin aktiv istifadəsi üçün təqdim olunmalıdır.",
+          "İKT və əlavə vəsaitlər formal deyil, təlim nəticəsinə xidmət edəcək şəkildə seçilməlidir."
+        ],
+        high: [
+          "Dərslik, əyani və rəqəmsal resurslardan məqsədyönlü və səmərəli istifadə edilir.",
+          "Şagirdlər təlim resurslarından aktiv şəkildə yararlanır, bu da mənimsəməni gücləndirir.",
+          "Seçilmiş resurslar dərsin mövzusuna və yaş səviyyəsinə tam uyğundur."
+        ]
+      }
+    };
+
+
+    // =========================================================================
+    // HƏR MEYARIN "MÜŞAHİDƏ QEYDİ / KONKRET NÜMUNƏ" SAHƏSİ ÜÇÜN HAZIR ŞABLONLAR
+    // =========================================================================
+    const OBSERVATION_NOTE_TEMPLATES = {
+      1: [
+        "Gündəlik icmalda SMART təlim nəticəsi və qiymətləndirmə meyarları aydın yazılıb.",
+        "Dərsin mərhələləri (motivasiya, tədqiqat, tətbiq, refleksiya) vaxt bölgüsünə uyğun icra edildi.",
+        "Fərqli səviyyəli şagirdlər üçün əlavə iş vərəqləri əvvəlcədən hazırlanmışdı.",
+        "Planla dərsin real gedişi arasında vaxt uyğunsuzluğu müşahidə olundu."
+      ],
+      2: [
+        "Seçilmiş tapşırıqlar birbaşa dərsin təlim nəticəsinə xidmət etdi.",
+        "Fəaliyyətlər sadədən mürəkkəbə doğru məntiqi ardıcıllıqla quruldu.",
+        "Qrup və cütlərlə iş mərhələsi mövzunun mənimsənilməsini gücləndirdi.",
+        "Bəzi tapşırıqlar təlim nəticəsindən kənar və ümumi xarakter daşıyırdı."
+      ],
+      3: [
+        "Müəllim dərs boyu sinfi gəzərək şagirdlərin yazı işlərini yerində yoxladı.",
+        "Çətinlik çəkən şagirdlərə əlavə nümunə və fərdi yönləndirici izah verildi.",
+        "Dərsin sonunda 'Çıxış bileti' / qısa sual-cavab ilə refleksiya aparıldı.",
+        "Formativ yoxlama epizodik aparıldı, bütün şagirdlərin anlaması yoxlanılmadı."
+      ],
+      4: [
+        "Şagirdlərə yalnız 'afərin' deyil, konkret nəyi düzgün etdikləri bildirildi.",
+        "Səhv cavab zamanı şagirdə növbəti addım göstərildi və düzəliş yenidən yoxlanıldı.",
+        "Əks-əlaqə konstruktiv, həvəsləndirici və təlim nəticəsinə uyğun idi.",
+        "Əks-əlaqə əsasən ümumi xarakter daşıdı, növbəti inkişaf addımı göstərilmədi."
+      ],
+      5: [
+        "Təlim nəticəsi və meyarlar lövhədə yazılaraq şagirdlərə aydın izah edildi.",
+        "Dərsin gedişində tapşırıqlar zamanı qiymətləndirmə meyarlarına istinad olundu.",
+        "Təlim nəticəsi yalnız dərsin əvvəlində elan edildi, sonradan xatırladılmadı.",
+        "Təlim nəticəsi və meyarlar şagirdlərlə paylaşılmadı."
+      ],
+      6: [
+        "Asan, orta və çətin səviyyəli diferensial tapşırıq vərəqləri tətbiq edildi.",
+        "Öyrənmə çətinliyi olan şagirdlərə fərdi dəstək və vizual sxemlər təqdim olundu.",
+        "Sürətli öyrənən şagirdlər üçün əlavə yaradıcı tapşırıq verildi.",
+        "Bütün sinfə eyni səviyyəli tapşırıq verildi, fərqli ehtiyaclar nəzərə alınmadı."
+      ],
+      7: [
+        "Faktoloji suallarla yanaşı açıq və düşündürücü (təhlil/dəyərləndirmə) suallar verildi.",
+        "Suallardan sonra şagirdlərə 3–5 saniyə düşünmə vaxtı ayrıldı.",
+        "Şagirdlər öz cavablarını əsaslandırdı və yoldaşlarının fikrinə münasibət bildirdi.",
+        "Əsasən yaddaşa əsaslanan qapalı suallar üstünlük təşkil etdi."
+      ],
+      8: [
+        "Qiymətləndirmə meyarları təlim nəticəsinə uyğun idi və dərs boyu tətbiq olundu.",
+        "Şagirdlərin özünüqiymətləndirmə və qarşılıqlı qiymətləndirmə bacarıqları təşviq edildi.",
+        "Meyarlar yalnız dərsin sonunda formal şəkildə istifadə olundu.",
+        "Qiymətləndirmə meyarları dərsin gedişində tətbiq edilmədi."
+      ],
+      9: [
+        "Sinif qaydaları aydındır, şagirdlər öz davranışlarını sərbəst tənzimləyir.",
+        "Fəaliyyətlərarası keçidlər sakit, nizamlı və vaxt itkisi olmadan baş tutdu.",
+        "Kiçik intizam pozuntuları müəllimin qısa və proaktiv xatırlatması ilə aradan qaldırıldı.",
+        "Keçidlərdə səs-küy və vaxt itkisi müşahidə olundu."
+      ],
+      10: [
+        "Sinifdə qarşılıqlı hörmət, etimad və əməkdaşlıq mühiti yüksək idi.",
+        "Şagirdlər səhv etməkdən çəkinmədən sərbəst fikir bildirdilər.",
+        "Müəllim şagirdləri səbrlə dinlədi və səhvləri öyrənmə fürsətinə çevirdi.",
+        "Dərsdə əsasən müəllim monoloqu üstünlük təşkil etdi, passiv şagirdlər cəlb olunmadı."
+      ],
+      11: [
+        "Dərslik, iş vərəqləri və əyani vəsaitlərdən məqsədyönlü istifadə edildi.",
+        "Ağıllı lövhə / İKT resursları mövzunun əyani mənimsənilməsinə kömək etdi.",
+        "Şagirdlər təlim resurslarından özləri aktiv şəkildə istifadə etdilər.",
+        "Yalnız dərslikdən istifadə olundu, əlavə əyani resurs tətbiq edilmədi."
+      ]
+    };
+
+    // =========================================================================
+    // YEKUN 3 BÖLMƏ ÜÇÜN KURİKULUM ƏSASLI 5 HAZIR ŞABLON CAVAB
+    // =========================================================================
+    const FINAL_SECTION_TEMPLATES = {
+      strengths: [
+        "Dərs kurikulum standartlarına və SMART təlim nəticələrinə uyğun sistemli şəkildə planlaşdırılıb və icra edilib.",
+        "Sinifdə yüksək öyrənmə mühiti, qarşılıqlı hörmət, əməkdaşlıq və şagird fəallığı təmin olunub.",
+        "Fəaliyyətlər məntiqi ardıcıllıqla qurulub, faktoloji və düşündürücü (açıq) suallar balanslı tətbiq edilib.",
+        "Dərs boyu formativ müşahidə aparılıb, şagirdlərə vaxtında və konstruktiv əks-əlaqə verilib.",
+        "Dərslik, əyani və rəqəmsal resurslardan məqsədyönlü istifadə olunaraq mövzunun mənimsənilməsi gücləndirilib."
+      ],
+      improvements: [
+        "Diferensial yanaşmanın gücləndirilməsi: fərqli səviyyəli (asan, orta, çətin) tapşırıq və dəstək kartlarının tətbiqi tövsiyə olunur.",
+        "Formativ əks-əlaqənin keyfiyyətinin artırılması: şagirdə konkret növbəti addımın göstərilməsi və düzəlişin yenidən yoxlanılması.",
+        "Blum taksonomiyasının yuxarı mərhələlərinə (təhlil, dəyərləndirmə, yaratma) aid düşündürücü sualların və düşünmə vaxtının artırılması.",
+        "Təlim nəticəsi və qiymətləndirmə meyarlarının dərsin əvvəlində aydın izah edilməsi və dərs boyu onlara istinad olunması.",
+        "Fəaliyyətlərarası keçidlərdə vaxtın səmərəli idarə olunması və dərsin sonunda sistemli refleksiya mərhələsinin təşkili."
+      ],
+      nextFocus: [
+        "Növbəti müşahidədə diferensial tapşırıqların tətbiqi və zəif şagirdlərə fərdi dəstəyin səmərəliliyi izləniləcək.",
+        "Növbəti dərsdə şagirdlərə verilən konstruktiv əks-əlaqə və həmin rəy əsasında şagirdin işini düzəltməsi yoxlanılacaq.",
+        "Növbəti müşahidədə açıq/düşündürücü sualların sayı, düşünmə vaxtı və şagirdlərarası müzakirənin təşkili diqqət mərkəzində olacaq.",
+        "Növbəti dərsdə formativ qiymətləndirmə alətlərindən (çıxış bileti, meyar cədvəli və s.) sistemli istifadə qiymətləndiriləcək.",
+        "Növbəti müşahidədə bütün şagirdlərin (xüsusilə passiv şagirdlərin) dərsə aktiv cəlb olunması və resurslardan istifadəsi yoxlanılacaq."
+      ]
+    };
+
+    const DEMO_OBSERVATIONS = [
+      {
+        id: "demo-1",
+        school_id: "cehri_2",
+        observer_name: "Məktəb Direktoru",
+        observer_role: "direktor",
+        teacher_name: "Əliyeva Sevinc",
+        grade: "5A",
+        subject: "Riyaziyyat",
+        topic: "Adi kəsrlər",
+        lesson_date: "2026-12-18",
+        lesson_hour: "2-ci saat",
+        rubric_scores: {
+          1: { score: 4, note: "Gündəlik plan və alternativ tapşırıqlar hazır idi." },
+          2: { score: 4, note: "Fəaliyyətlər ardıcıl şəkildə nəticəyə xidmət etdi." },
+          3: { score: 3, note: "Lövhədə və yerində yoxlama aparıldı." },
+          4: { score: 3, note: "Konkret şifahi rəy verildi." },
+          5: { score: 4, note: "Təlim nəticəsi lövhədə qeyd olunub izah edildi." },
+          6: { score: 3, note: "2 səviyyəli iş vərəqi paylandı." },
+          7: { score: 4, note: "Düşündürücü suallara 5 saniyə gözləmə vaxtı verildi." },
+          8: { score: 3, note: "Meyarlar dərsin gedişində istifadə olundu." },
+          9: { score: 4, note: "Sakit və işgüzar mühit qorundu." },
+          10: { score: 4, note: "Səhv cavablar öyrənmə fürsətinə çevrildi." },
+          11: { score: 3, note: "Dərslik və kəsr kartlarından istifadə edildi." }
+        },
+        total_score: 89,
+        strengths: "Şagird fəallığı, dərsin ardıcıl planlaşdırılması və müsbət sinif atmosferi.",
+        improvements: "Diferensial tapşırıqlarda zəif qruplar üçün əlavə vizual dəstək artırıla bilər.",
+        next_focus: "Şagirdlərin əks-əlaqə əsasında öz səhvlərini yenidən düzəltməsi."
+      },
+      {
+        id: "demo-2",
+        school_id: "cehri_2",
+        observer_name: "Dərs Müdiri",
+        observer_role: "ders_mudiri",
+        teacher_name: "Məmmədov Elçin",
+        grade: "9B",
+        subject: "Riyaziyyat",
+        topic: "Kvadrat tənliklər",
+        lesson_date: "2026-12-20",
+        lesson_hour: "3-cü saat",
+        rubric_scores: {
+          1: { score: 3, note: "Plan uyğundur." },
+          2: { score: 3, note: "Əsas tapşırıqlar mövzuya uyğundur." },
+          3: { score: 3, note: "Yoxlama aparılır." },
+          4: { score: 2, note: "Əks-əlaqə daha konkret ola bilər." },
+          5: { score: 3, note: "Nəticə elan edildi." },
+          6: { score: 2, note: "Eyni səviyyəli tapşırıqlar verildi." },
+          7: { score: 3, note: "Müzakirə təşkil olundu." },
+          8: { score: 3, note: "Meyarlar tətbiq edildi." },
+          9: { score: 4, note: "Nizam-intizam yüksəkdir." },
+          10: { score: 4, note: "Hörmətli ünsiyyət." },
+          11: { score: 3, note: "Dərslik və lövhə." }
+        },
+        total_score: 75,
+        strengths: "Fənn üzrə dərin bilik və sinfin düzgün idarə olunması.",
+        improvements: "Diferensial yanaşma və formativ əks-əlaqənin gücləndirilməsi.",
+        next_focus: "Müxtəlif səviyyəli tapşırıqların tətbiqi."
+      },
+      {
+        id: "demo-3",
+        school_id: "gulsenabad",
+        observer_name: "Məktəb Direktoru",
+        observer_role: "direktor",
+        teacher_name: "Hüseynova Leyla",
+        grade: "8A",
+        subject: "Azərbaycan dili",
+        topic: "Cümlə üzvləri",
+        lesson_date: "2026-12-19",
+        lesson_hour: "2-ci saat",
+        rubric_scores: {
+          1: { score: 4, note: "" }, 2: { score: 4, note: "" }, 3: { score: 3, note: "" },
+          4: { score: 3, note: "" }, 5: { score: 4, note: "" }, 6: { score: 3, note: "" },
+          7: { score: 4, note: "" }, 8: { score: 3, note: "" }, 9: { score: 4, note: "" },
+          10: { score: 4, note: "" }, 11: { score: 3, note: "" }
+        },
+        total_score: 89,
+        strengths: "Şagirdlərin fəal müzakirəsi və aydın təlim nəticəsi.",
+        improvements: "Əlavə iş vərəqlərinin sayı artırıla bilər.",
+        next_focus: "Fərdi əks-əlaqənin yazılı verilməsi."
+      },
+      {
+        id: "demo-4",
+        school_id: "araz",
+        observer_name: "Dərs Müdiri",
+        observer_role: "ders_mudiri",
+        teacher_name: "Quliyev Kamran",
+        grade: "7A",
+        subject: "Fizika",
+        topic: "Təzyiq. Paskal qanunu",
+        lesson_date: "2026-12-21",
+        lesson_hour: "4-cü saat",
+        rubric_scores: {
+          1: { score: 3, note: "" }, 2: { score: 3, note: "" }, 3: { score: 3, note: "" },
+          4: { score: 3, note: "" }, 5: { score: 3, note: "" }, 6: { score: 2, note: "" },
+          7: { score: 3, note: "" }, 8: { score: 3, note: "" }, 9: { score: 4, note: "" },
+          10: { score: 4, note: "" }, 11: { score: 4, note: "Əyani təcrübə nümayiş etdirildi." }
+        },
+        total_score: 80,
+        strengths: "Əyani təcrübənin nümayişi şagirdlərin marağını artırdı.",
+        improvements: "Diferensial tapşırıqların tətbiqi gücləndirilməlidir.",
+        next_focus: "Meyarlara əsaslanan formativ yoxlama."
+      }
+    ];
+
+    const getSchoolObj = (id) => SCHOOLS.find((s) => s.id === id);
+    const getSchoolName = (id) => getSchoolObj(id)?.name || id;
+    const getRoleLabel = (role) => {
+      if (role === "rts_mudir") return "Babək RTŞ (Mərkəz)";
+      if (role === "direktor") return "Məktəb Direktoru";
+      if (role === "ders_mudiri") return "Dərs Müdiri";
+      return role;
+    };
+
+    const AZ_MONTHS = {
+      "01": "Yanvar", "02": "Fevral", "03": "Mart", "04": "Aprel",
+      "05": "May", "06": "İyun", "07": "İyul", "08": "Avqust",
+      "09": "Sentyabr", "10": "Oktyabr", "11": "Noyabr", "12": "Dekabr"
+    };
+
+    const formatMonthLabel = (ym) => {
+      if (!ym || ym === "all") return "Bütün aylar";
+      const [y, m] = ym.split("-");
+      return `${AZ_MONTHS[m] || m} ${y}`;
+    };
+
+    const exportToExcel = (rows, sheetName, fileName) => {
+      if (!rows || !rows.length) return;
+      if (window.XLSX) {
+        const ws = window.XLSX.utils.json_to_sheet(rows);
+        const wb = window.XLSX.utils.book_new();
+        window.XLSX.utils.book_append_sheet(wb, ws, sheetName.slice(0, 31));
+        window.XLSX.writeFile(wb, `${fileName}.xlsx`);
+      } else {
+        // Offline CSV fallback with UTF-8 BOM for Excel
+        const headers = Object.keys(rows[0]);
+        const csvLines = [
+          headers.join(";"),
+          ...rows.map((r) => headers.map((h) => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(";"))
+        ];
+        const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${fileName}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    };
+
+    const exportObsToWord = (obs) => {
+      const rowsHtml = ARTI_CRITERIA.map((c) => {
+        const sc = obs.rubric_scores?.[c.id]?.score || 0;
+        const sumRem = obs.rubric_scores?.[c.id]?.summaryRemark || "";
+        const nt = [sumRem, obs.rubric_scores?.[c.id]?.note].filter(Boolean).join(" | ") || "—";
+        return `<tr>
+          <td style="border:1px solid #000;padding:6px;">${c.title}</td>
+          <td style="border:1px solid #000;padding:6px;text-align:center;font-weight:bold;">${sc ? sc + " / 4" : "—"}</td>
+          <td style="border:1px solid #000;padding:6px;">${nt}</td>
+        </tr>`;
+      }).join("");
+
+      const docHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+      <head><meta charset="utf-8"><title>ARTI Musahide</title></head>
+      <body style="font-family:Calibri,Arial,sans-serif;font-size:11pt;">
+        <div style="text-align:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
+          <div style="font-weight:bold;font-size:12pt;">AZƏRBAYCAN RESPUBLİKASININ TƏHSİL İNSTİTUTU (ARTİ)</div>
+          <div style="font-weight:bold;font-size:13pt;margin-top:4px;">Dərs müşahidəsi və inkişaf istiqamətləri üzrə RUBRİK – MÜŞAHİDƏ FORMASI</div>
+        </div>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:12px;font-size:10.5pt;">
+          <tr>
+            <td style="border:1px solid #000;padding:5px;font-weight:bold;width:22%;">Müəllimin adı:</td>
+            <td style="border:1px solid #000;padding:5px;width:28%;">${obs.teacher_name}</td>
+            <td style="border:1px solid #000;padding:5px;font-weight:bold;width:22%;">Sinif / Saat:</td>
+            <td style="border:1px solid #000;padding:5px;width:28%;">${obs.grade} (${obs.lesson_hour})</td>
+          </tr>
+          <tr>
+            <td style="border:1px solid #000;padding:5px;font-weight:bold;">Məktəb / Sektor:</td>
+            <td style="border:1px solid #000;padding:5px;">${getSchoolName(obs.school_id)} (Babək)</td>
+            <td style="border:1px solid #000;padding:5px;font-weight:bold;">Fənn:</td>
+            <td style="border:1px solid #000;padding:5px;">${obs.subject}</td>
+          </tr>
+          <tr>
+            <td style="border:1px solid #000;padding:5px;font-weight:bold;">Müşahidəçi:</td>
+            <td style="border:1px solid #000;padding:5px;">${obs.observer_name} (${getRoleLabel(obs.observer_role)})</td>
+            <td style="border:1px solid #000;padding:5px;font-weight:bold;">Tarix:</td>
+            <td style="border:1px solid #000;padding:5px;">${obs.lesson_date}</td>
+          </tr>
+          <tr>
+            <td style="border:1px solid #000;padding:5px;font-weight:bold;">Dərsin mövzusu:</td>
+            <td colspan="3" style="border:1px solid #000;padding:5px;">${obs.topic}</td>
+          </tr>
+        </table>
+        <div style="font-weight:bold;margin-bottom:6px;">Müşahidənin yekun qeydləri (Ümumi bal: ${obs.total_score} / 100)</div>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:12px;font-size:10pt;">
+          <tr style="background:#f3f4f6;">
+            <th style="border:1px solid #000;padding:6px;text-align:left;width:40%;">Meyar</th>
+            <th style="border:1px solid #000;padding:6px;text-align:center;width:15%;">Seçim (1-4)</th>
+            <th style="border:1px solid #000;padding:6px;text-align:left;width:45%;">Müşahidə qeydi / Kurikulum rəyi</th>
+          </tr>
+          ${rowsHtml}
+        </table>
+        <div style="border:1px solid #000;padding:10px;font-size:10.5pt;">
+          <p><b>Ümumi güclü tərəflər:</b> ${obs.strengths || "—"}</p>
+          <p><b>İnkişaf etdirilməsi tövsiyə olunan istiqamətlər:</b> ${obs.improvements || "—"}</p>
+          <p><b>Növbəti müşahidə üçün əsas diqqət nöqtəsi:</b> ${obs.next_focus || "—"}</p>
+        </div>
+        <table style="width:100%;margin-top:28px;font-size:10.5pt;">
+          <tr>
+            <td>Müşahidəçinin imzası: _____________________</td>
+            <td style="text-align:right;">Müəllimin imzası: _____________________</td>
+          </tr>
+        </table>
+      </body></html>`;
+
+      const blob = new Blob(["\uFEFF" + docHtml], { type: "application/msword;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ARTI_${obs.teacher_name.replace(/\s+/g, "_")}_${obs.lesson_date}.doc`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    // =========================================================================
+    // CIRCULAR SCORE RING (SVG)
+    // =========================================================================
+    function ScoreRing({ score, max = 100, size = 62, dark }) {
+      const pct = Math.round((score / max) * 100);
+      const r = (size - 10) / 2;
+      const circ = 2 * Math.PI * r;
+      const offset = circ - (pct / 100) * circ;
+      const color = pct >= 80 ? "#22c55e" : pct >= 60 ? "#3b82f6" : pct >= 40 ? "#f59e0b" : "#ef4444";
+
+      return (
+        <div className="relative flex items-center justify-center" style={{ width: size, height: size }}>
+          <svg width={size} height={size} className="-rotate-90">
+            <circle
+              cx={size / 2}
+              cy={size / 2}
+              r={r}
+              fill="none"
+              stroke={dark ? "rgba(255,255,255,0.12)" : "rgba(15,23,42,0.1)"}
+              strokeWidth="5"
+            />
+            <circle
+              cx={size / 2}
+              cy={size / 2}
+              r={r}
+              fill="none"
+              stroke={color}
+              strokeWidth="5"
+              strokeDasharray={circ}
+              strokeDashoffset={offset}
+              strokeLinecap="round"
+              style={{ transition: "stroke-dashoffset 0.4s ease" }}
+            />
+          </svg>
+          <div className="absolute text-center leading-tight">
+            <div className="text-xs font-bold">{score}</div>
+            <div className="text-[9px] opacity-60">/{max}</div>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // TƏKMİLLƏŞDİRİLMİŞ GİRİŞ VƏ QEYDİYYAT EKRANI (UTİS + ŞİFRƏ + SİMA İMZA)
+    // =========================================================================
+    function LoginScreen({ onLogin, dark, setDark }) {
+      const configured = isSupabaseConfigured();
+      const [authTab, setAuthTab] = useState("login"); // login | register | sima
+      const [selectedRole, setSelectedRole] = useState("direktor"); // direktor | ders_mudiri | rts_mudir
+      const [selectedSchool, setSelectedSchool] = useState(() => localStorage.getItem("babek_last_school") || "cehri_2");
+      const [schoolSearch, setSchoolSearch] = useState("");
+
+      // UTIS + Password fields
+      const [utisCode, setUtisCode] = useState("");
+      const [fullName, setFullName] = useState("");
+      const [password, setPassword] = useState("");
+      const [confirmPassword, setConfirmPassword] = useState("");
+
+      // SIMA fields
+      const [finCode, setFinCode] = useState("");
+      const [simaQrReady, setSimaQrReady] = useState(false);
+
+      const [loading, setLoading] = useState(false);
+      const [error, setError] = useState("");
+      const [successMsg, setSuccessMsg] = useState("");
+
+      // Supabase settings modal
+      const [showSettings, setShowSettings] = useState(false);
+      const [sbUrl, setSbUrl] = useState(localStorage.getItem("babek_sb_url") || (SUPABASE_URL.includes("SIZIN") ? "" : SUPABASE_URL));
+      const [sbKey, setSbKey] = useState(localStorage.getItem("babek_sb_key") || (SUPABASE_ANON_KEY.includes("SIZIN") ? "" : SUPABASE_ANON_KEY));
+
+      const filteredSchools = useMemo(() => {
+        if (!schoolSearch.trim()) return SCHOOLS;
+        const q = schoolSearch.toLowerCase();
+        return SCHOOLS.filter((s) => s.name.toLowerCase().includes(q));
+      }, [schoolSearch]);
+
+      const getLocalUsers = () => {
+        try {
+          return JSON.parse(localStorage.getItem("babek_utis_users_v1") || "[]");
+        } catch {
+          return [];
+        }
+      };
+
+      const saveLocalUsers = (list) => {
+        localStorage.setItem("babek_utis_users_v1", JSON.stringify(list));
+      };
+
+      // 1. UTİS KODU VƏ ŞİFRƏ İLƏ İLK QEYDİYYAT
+      const handleRegister = async (e) => {
+        e.preventDefault();
+        setError("");
+        setSuccessMsg("");
+
+        const cleanUtis = utisCode.trim().toUpperCase();
+        if (cleanUtis.length < 4) {
+          setError("UTİS kodu ən azı 4 simvoldan ibarət olmalıdır.");
+          return;
+        }
+        if (!fullName.trim()) {
+          setError("Zəhmət olmasa ad və soyadınızı daxil edin.");
+          return;
+        }
+        if (password.length < 6) {
+          setError("Şifrə ən azı 6 simvoldan ibarət olmalıdır.");
+          return;
+        }
+        if (password !== confirmPassword) {
+          setError("Şifrələr uyğun gəlmir.");
+          return;
+        }
+
+        setLoading(true);
+        try {
+          if (configured) {
+            const sb = getSupabaseClient();
+            const virtualEmail = `utis_${cleanUtis.toLowerCase()}@babek.edu`;
+            const { data, error: signUpErr } = await sb.auth.signUp({
+              email: virtualEmail,
+              password
+            });
+            if (signUpErr) throw new Error("Qeydiyyat xətası: " + signUpErr.message);
+            if (data?.user) {
+              await sb.from("profiles").upsert([{
+                id: data.user.id,
+                full_name: fullName.trim(),
+                role: selectedRole,
+                school_id: selectedRole === "rts_mudir" ? null : selectedSchool
+              }]);
+              onLogin({
+                id: data.user.id,
+                full_name: fullName.trim(),
+                role: selectedRole,
+                school_id: selectedRole === "rts_mudir" ? null : selectedSchool,
+                utis_code: cleanUtis,
+                mode: "cloud"
+              });
+            }
+          } else {
+            const users = getLocalUsers();
+            if (users.some((u) => u.utis_code === cleanUtis)) {
+              throw new Error("Bu UTİS kodu artıq qeydiyyatdan keçib. 'Giriş' bölməsindən daxil olun.");
+            }
+            const newUser = {
+              id: "utis-" + cleanUtis + "-" + Date.now(),
+              utis_code: cleanUtis,
+              password,
+              full_name: fullName.trim(),
+              role: selectedRole,
+              school_id: selectedRole === "rts_mudir" ? null : selectedSchool,
+              mode: "local"
+            };
+            saveLocalUsers([...users, newUser]);
+            if (selectedRole !== "rts_mudir") localStorage.setItem("babek_last_school", selectedSchool);
+            onLogin(newUser);
+          }
+        } catch (err) {
+          setError(err.message);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      // 2. UTİS KODU (VƏ YA E-POÇT) + ŞİFRƏ İLƏ GİRİŞ
+      const handleLogin = async (e) => {
+        e.preventDefault();
+        setError("");
+        setSuccessMsg("");
+        const cleanInput = utisCode.trim();
+        if (!cleanInput || !password) {
+          setError("UTİS kodu və şifrəni daxil edin.");
+          return;
+        }
+
+        setLoading(true);
+        try {
+          if (configured) {
+            const sb = getSupabaseClient();
+            const loginEmail = cleanInput.includes("@")
+              ? cleanInput
+              : `utis_${cleanInput.toLowerCase()}@babek.edu`;
+            const { data, error: authErr } = await sb.auth.signInWithPassword({
+              email: loginEmail,
+              password
+            });
+            if (authErr) throw new Error("UTİS kodu və ya şifrə yanlışdır.");
+            const { data: profile, error: profErr } = await sb
+              .from("profiles")
+              .select("*")
+              .eq("id", data.user.id)
+              .single();
+            if (profErr || !profile) throw new Error("İstifadəçi profili bazada tapılmadı.");
+            onLogin({ ...profile, utis_code: cleanInput.toUpperCase(), mode: "cloud" });
+          } else {
+            const users = getLocalUsers();
+            const found = users.find(
+              (u) => u.utis_code.toLowerCase() === cleanInput.toLowerCase() && u.password === password
+            );
+            if (!found) {
+              throw new Error("UTİS kodu və ya şifrə yanlışdır. İlk dəfə daxil olursunuzsa, 'İlk Qeydiyyat' bölməsindən qeydiyyatdan keçin.");
+            }
+            onLogin({ ...found, mode: "local" });
+          }
+        } catch (err) {
+          setError(err.message);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      // 3. SİMA RƏQƏMSAL İMZA İLƏ GİRİŞ (HAZIR İNTERFEYS + TEST REJİMİ)
+      const handleSimaGenerate = (e) => {
+        e.preventDefault();
+        setError("");
+        if (finCode.trim().length !== 7) {
+          setError("FİN kod dəqiq 7 simvoldan ibarət olmalıdır (məs: 5AB12CD).");
+          return;
+        }
+        setSimaQrReady(true);
+      };
+
+      const handleSimaTestConfirm = () => {
+        onLogin({
+          id: "sima-" + finCode.trim().toUpperCase(),
+          full_name: fullName.trim() || `SİMA İstifadəçisi (${finCode.trim().toUpperCase()})`,
+          role: selectedRole,
+          school_id: selectedRole === "rts_mudir" ? null : selectedSchool,
+          utis_code: "SİMA-" + finCode.trim().toUpperCase(),
+          mode: configured ? "cloud" : "local"
+        });
+      };
+
+      const saveSbSettings = () => {
+        if (sbUrl.trim()) localStorage.setItem("babek_sb_url", sbUrl.trim());
+        else localStorage.removeItem("babek_sb_url");
+        if (sbKey.trim()) localStorage.setItem("babek_sb_key", sbKey.trim());
+        else localStorage.removeItem("babek_sb_key");
+        setShowSettings(false);
+        window.location.reload();
+      };
+
+      const inputStyle = dark
+        ? "w-full px-4 py-3 rounded-2xl text-sm bg-white/[0.06] border border-white/15 text-white placeholder-slate-400 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 transition"
+        : "w-full px-4 py-3 rounded-2xl text-sm bg-white border border-slate-300 text-slate-900 placeholder-slate-400 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 shadow-sm transition";
+
+      return (
+        <div className={`min-h-screen flex items-center justify-center p-4 relative overflow-hidden ${dark ? "theme-dark bg-[#070B14] text-slate-100" : "theme-light bg-gradient-to-br from-slate-50 via-indigo-50/40 to-blue-50/60 text-slate-900"}`}>
+          <div className="orb-1 fixed -top-24 -left-24 w-96 h-96 rounded-full bg-blue-500/30 blur-3xl pointer-events-none" />
+          <div className="orb-2 fixed -bottom-24 -right-24 w-96 h-96 rounded-full bg-indigo-500/30 blur-3xl pointer-events-none" />
+
+          <div className={`w-full max-w-md rounded-3xl p-6 sm:p-7 relative z-10 ${dark ? "glass-dark" : "glass-light"}`}>
+            {/* Top Brand */}
+            <div className="flex items-start justify-between mb-5 gap-2">
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-widest text-blue-500">Babək Rayon Təhsil Şöbəsi</div>
+                <h1 className="text-xl sm:text-2xl font-extrabold mt-0.5 tracking-tight">ARTİ Dərs Müşahidəsi</h1>
+                <div className="text-[11px] opacity-65 mt-0.5">36 ümumtəhsil məktəbi • UTİS & SİMA Giriş</div>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setShowSettings(!showSettings)}
+                  title="Bulud (Supabase) Ayarları"
+                  className={`btn-neutral-soft px-2.5 py-2 rounded-xl text-xs font-semibold border transition ${configured ? "border-emerald-400/40 text-emerald-400" : "bg-white/10 border-white/20"}`}
+                >
+                  ⚙️
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDark(!dark)}
+                  className="btn-neutral-soft px-2.5 py-2 rounded-xl text-xs font-semibold bg-white/10 border border-white/20 hover:bg-white/20 transition"
+                >
+                  {dark ? "☀️" : "🌙"}
+                </button>
+              </div>
+            </div>
+
+            {/* Supabase Settings Drawer */}
+            {showSettings && (
+              <div className="mb-4 p-4 rounded-2xl card-inner bg-black/25 border border-white/15 space-y-2.5">
+                <div className="flex items-center justify-between text-xs font-bold">
+                  <span>☁️ Bulud Bazası (Supabase)</span>
+                  <span className={configured ? "text-emerald-400" : "text-amber-400"}>
+                    {configured ? "● Qoşulub" : "○ Lokal rejim"}
+                  </span>
+                </div>
+                <input
+                  type="text"
+                  placeholder="https://xxxx.supabase.co"
+                  value={sbUrl}
+                  onChange={(e) => setSbUrl(e.target.value)}
+                  className={`${inputStyle} !py-2 !text-xs`}
+                />
+                <input
+                  type="text"
+                  placeholder="Supabase Anon Key"
+                  value={sbKey}
+                  onChange={(e) => setSbKey(e.target.value)}
+                  className={`${inputStyle} !py-2 !text-xs`}
+                />
+                <button
+                  type="button"
+                  onClick={saveSbSettings}
+                  className="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition"
+                >
+                  Yadda saxla və qoşul
+                </button>
+              </div>
+            )}
+
+            {/* 3 Auth Tabs: Giriş | İlk Qeydiyyat | SİMA İmza */}
+            <div className={`grid grid-cols-3 gap-1 p-1 rounded-2xl border mb-5 ${dark ? "bg-black/25 border-white/10" : "bg-slate-100 border-slate-200"}`}>
+              <button
+                type="button"
+                onClick={() => { setAuthTab("login"); setError(""); setSimaQrReady(false); }}
+                className={`py-2 rounded-xl text-xs font-bold transition ${authTab === "login" ? "bg-blue-600 text-white shadow" : "opacity-70 hover:opacity-100"}`}
+              >
+                🔑 Giriş
+              </button>
+              <button
+                type="button"
+                onClick={() => { setAuthTab("register"); setError(""); setSimaQrReady(false); }}
+                className={`py-2 rounded-xl text-xs font-bold transition ${authTab === "register" ? "bg-indigo-600 text-white shadow" : "opacity-70 hover:opacity-100"}`}
+              >
+                📝 Qeydiyyat
+              </button>
+              <button
+                type="button"
+                onClick={() => { setAuthTab("sima"); setError(""); }}
+                className={`py-2 rounded-xl text-xs font-bold transition ${authTab === "sima" ? "bg-emerald-600 text-white shadow" : "opacity-70 hover:opacity-100"}`}
+              >
+                📱 SİMA
+              </button>
+            </div>
+
+            {error && (
+              <div className="mb-4 p-3 rounded-2xl bg-red-500/15 border border-red-500/35 text-xs text-red-400 font-medium">
+                {error}
+              </div>
+            )}
+            {successMsg && (
+              <div className="mb-4 p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 text-xs text-emerald-400 font-medium">
+                {successMsg}
+              </div>
+            )}
+
+            {/* TAB 1: UTİS KODU VƏ ŞİFRƏ İLƏ GİRİŞ */}
+            {authTab === "login" && (
+              <form onSubmit={handleLogin} className="space-y-4">
+                <div>
+                  <label className="text-xs font-semibold opacity-80 block mb-1.5">UTİS Kodu</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Məs: 1024589"
+                    value={utisCode}
+                    onChange={(e) => setUtisCode(e.target.value)}
+                    className={inputStyle}
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-semibold opacity-80 block mb-1.5">Şifrə</label>
+                  <input
+                    type="password"
+                    required
+                    placeholder="••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className={inputStyle}
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-blue-600/25 active:scale-[0.99] transition"
+                >
+                  {loading ? "Yoxlanılır..." : "UTİS Kodu ilə Daxil ol"}
+                </button>
+                <div className="text-center text-xs opacity-75 pt-1">
+                  Hələ qeydiyyatdan keçməmisiniz?{" "}
+                  <button
+                    type="button"
+                    onClick={() => { setAuthTab("register"); setError(""); }}
+                    className="text-accent-blue text-blue-400 font-bold underline"
+                  >
+                    İlk qeydiyyatdan keçin
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {/* TAB 2: İLK QEYDİYYAT (MƏKTƏB + UTİS KODU + ŞİFRƏ TƏYİNİ) */}
+            {authTab === "register" && (
+              <form onSubmit={handleRegister} className="space-y-3.5">
+                <div>
+                  <label className="text-xs font-semibold opacity-80 block mb-1.5">Vəzifəniz:</label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {[
+                      { id: "direktor", icon: "👨‍💼", label: "Direktor" },
+                      { id: "ders_mudiri", icon: "📋", label: "Dərs Müdiri" },
+                      { id: "rts_mudir", icon: "🏛️", label: "Babək RTŞ" }
+                    ].map((r) => (
+                      <button
+                        key={r.id}
+                        type="button"
+                        onClick={() => setSelectedRole(r.id)}
+                        className={`p-2.5 rounded-2xl border text-center transition ${
+                          selectedRole === r.id
+                            ? "bg-blue-600/20 border-blue-400 shadow-sm"
+                            : "card-inner bg-white/5 border-white/15 opacity-75 hover:opacity-100"
+                        }`}
+                      >
+                        <div className="text-lg">{r.icon}</div>
+                        <div className="text-[11px] font-bold mt-0.5">{r.label}</div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {selectedRole !== "rts_mudir" && (
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold opacity-80 block">Məktəbiniz (36 məktəb):</label>
+                    <input
+                      type="text"
+                      placeholder="🔍 Məktəb axtar (Cəhri, Gülşənabad, Araz...)"
+                      value={schoolSearch}
+                      onChange={(e) => setSchoolSearch(e.target.value)}
+                      className={`${inputStyle} !py-2 !text-xs`}
+                    />
+                    <select
+                      value={selectedSchool}
+                      onChange={(e) => setSelectedSchool(e.target.value)}
+                      className={`${inputStyle} !py-2.5 font-medium`}
+                    >
+                      {filteredSchools.map((s) => (
+                        <option key={s.id} value={s.id} className="text-black">
+                          {s.name} {s.type === "umumi_orta" ? "(Ümumi orta • 1-9)" : ""}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-xs font-semibold opacity-80 block mb-1">UTİS Kodu *</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Məs: 1024589"
+                      value={utisCode}
+                      onChange={(e) => setUtisCode(e.target.value)}
+                      className={inputStyle}
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-semibold opacity-80 block mb-1">Ad, Soyad *</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Məs: Rüstəmli Rəşad"
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      className={inputStyle}
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-xs font-semibold opacity-80 block mb-1">Şifrə təyin edin *</label>
+                    <input
+                      type="password"
+                      required
+                      placeholder="Ən azı 6 simvol"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      className={inputStyle}
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-semibold opacity-80 block mb-1">Şifrəni təkrarlayın *</label>
+                    <input
+                      type="password"
+                      required
+                      placeholder="Təkrar şifrə"
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      className={inputStyle}
+                    />
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/25 active:scale-[0.99] transition"
+                >
+                  {loading ? "Qeydiyyat aparılır..." : "Qeydiyyatı Tamamla və Daxil ol"}
+                </button>
+              </form>
+            )}
+
+            {/* TAB 3: SİMA RƏQƏMSAL İMZA İLƏ GİRİŞ */}
+            {authTab === "sima" && (
+              <div className="space-y-4">
+                <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs leading-relaxed">
+                  <div className="font-bold text-accent-emerald text-emerald-400 mb-1">📱 SİMA Rəqəmsal İmza (AzInTelecom)</div>
+                  <div className="opacity-80">
+                    FİN kodunuzu daxil edib SİMA mobil tətbiqi ilə QR kodu oxutmaqla təhlükəsiz daxil ola bilərsiniz.
+                  </div>
+                </div>
+
+                {!simaQrReady ? (
+                  <form onSubmit={handleSimaGenerate} className="space-y-3.5">
+                    <div>
+                      <label className="text-xs font-semibold opacity-80 block mb-1">Vəzifə</label>
+                      <select
+                        value={selectedRole}
+                        onChange={(e) => setSelectedRole(e.target.value)}
+                        className={inputStyle}
+                      >
+                        <option value="direktor" className="text-black">👨‍💼 Məktəb Direktoru</option>
+                        <option value="ders_mudiri" className="text-black">📋 Dərs Müdiri</option>
+                        <option value="rts_mudir" className="text-black">🏛️ Babək RTŞ (Mərkəz)</option>
+                      </select>
+                    </div>
+                    {selectedRole !== "rts_mudir" && (
+                      <div>
+                        <label className="text-xs font-semibold opacity-80 block mb-1">Məktəb</label>
+                        <select
+                          value={selectedSchool}
+                          onChange={(e) => setSelectedSchool(e.target.value)}
+                          className={inputStyle}
+                        >
+                          {SCHOOLS.map((s) => (
+                            <option key={s.id} value={s.id} className="text-black">{s.name}</option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+                    <div>
+                      <label className="text-xs font-semibold opacity-80 block mb-1">Şəxsiyyət vəsiqəsinin FİN kodu *</label>
+                      <input
+                        type="text"
+                        maxLength={7}
+                        required
+                        placeholder="Məs: 5AB12CD"
+                        value={finCode}
+                        onChange={(e) => setFinCode(e.target.value.toUpperCase())}
+                        className={`${inputStyle} uppercase tracking-widest font-bold`}
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 transition"
+                    >
+                      SİMA QR Kod Yarat →
+                    </button>
+                  </form>
+                ) : (
+                  <div className="text-center space-y-3.5 p-4 rounded-2xl card-inner bg-white/5 border border-white/15">
+                    <div className="w-36 h-36 mx-auto rounded-2xl bg-white p-3 flex items-center justify-center shadow-lg">
+                      <svg viewBox="0 0 100 100" className="w-full h-full text-slate-900">
+                        <rect x="6" y="6" width="28" height="28" rx="4" fill="none" stroke="currentColor" strokeWidth="6"/>
+                        <rect x="14" y="14" width="12" height="12" fill="currentColor"/>
+                        <rect x="66" y="6" width="28" height="28" rx="4" fill="none" stroke="currentColor" strokeWidth="6"/>
+                        <rect x="74" y="14" width="12" height="12" fill="currentColor"/>
+                        <rect x="6" y="66" width="28" height="28" rx="4" fill="none" stroke="currentColor" strokeWidth="6"/>
+                        <rect x="14" y="74" width="12" height="12" fill="currentColor"/>
+                        <rect x="44" y="12" width="10" height="10" fill="currentColor"/>
+                        <rect x="44" y="34" width="12" height="12" fill="currentColor"/>
+                        <rect x="44" y="56" width="10" height="10" fill="currentColor"/>
+                        <rect x="64" y="46" width="12" height="12" fill="currentColor"/>
+                        <rect x="80" y="62" width="12" height="12" fill="currentColor"/>
+                        <rect x="64" y="76" width="14" height="14" fill="currentColor"/>
+                      </svg>
+                    </div>
+                    <div className="text-xs font-bold">FİN: {finCode}</div>
+                    <div className="text-[11px] opacity-70">
+                      Real SİMA təsdiqi üçün AzInTelecom rəsmi API açarı (backend) qoşulmalıdır. Hazırda test rejimində daxil ola bilərsiniz:
+                    </div>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setSimaQrReady(false)}
+                        className="btn-neutral-soft flex-1 py-2.5 rounded-xl bg-white/10 border border-white/15 text-xs font-bold"
+                      >
+                        ← Geri
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleSimaTestConfirm}
+                        className="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow"
+                      >
+                        ✓ SİMA Təsdiq (Test)
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // OFFICIAL PRINT VIEW (ARTİ FORM)
+    // =========================================================================
+    function PrintReport({ obs }) {
+      if (!obs) return null;
+      return (
+        <div className="print-only p-4 text-black text-xs leading-relaxed">
+          <div className="text-center border-b-2 border-black pb-3 mb-4">
+            <div className="font-bold text-sm">AZƏRBAYCAN RESPUBLİKASININ TƏHSİL İNSTİTUTU (ARTİ)</div>
+            <div className="font-bold text-base mt-1">Dərs müşahidəsi və inkişaf istiqamətləri üzrə RUBRİK – MÜŞAHİDƏ FORMASI</div>
+          </div>
+          <table className="w-full border-collapse border border-black mb-4 text-xs">
+            <tbody>
+              <tr>
+                <td className="border border-black p-1.5 font-semibold w-1/4">Müəllimin adı:</td>
+                <td className="border border-black p-1.5 w-1/4">{obs.teacher_name}</td>
+                <td className="border border-black p-1.5 font-semibold w-1/4">Sinif / Dərs saatı:</td>
+                <td className="border border-black p-1.5 w-1/4">{obs.grade} ({obs.lesson_hour})</td>
+              </tr>
+              <tr>
+                <td className="border border-black p-1.5 font-semibold">Məktəb / Sektor:</td>
+                <td className="border border-black p-1.5">{getSchoolName(obs.school_id)} (Babək)</td>
+                <td className="border border-black p-1.5 font-semibold">Fənn:</td>
+                <td className="border border-black p-1.5">{obs.subject}</td>
+              </tr>
+              <tr>
+                <td className="border border-black p-1.5 font-semibold">Müşahidəçi:</td>
+                <td className="border border-black p-1.5">{obs.observer_name} ({getRoleLabel(obs.observer_role)})</td>
+                <td className="border border-black p-1.5 font-semibold">Tarix:</td>
+                <td className="border border-black p-1.5">{obs.lesson_date}</td>
+              </tr>
+              <tr>
+                <td className="border border-black p-1.5 font-semibold">Dərsin mövzusu:</td>
+                <td className="border border-black p-1.5" colSpan="3">{obs.topic}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div className="font-bold text-sm mb-2">Müşahidənin yekun qeydləri (Ümumi bal: {obs.total_score} / 100)</div>
+          <table className="w-full border-collapse border border-black mb-4 text-[11px]">
+            <thead>
+              <tr className="bg-gray-100">
+                <th className="border border-black p-1.5 text-left w-5/12">Meyar</th>
+                <th className="border border-black p-1.5 text-center w-2/12">Seçim (1-4)</th>
+                <th className="border border-black p-1.5 text-left w-5/12">Müşahidə qeydi / Konkret nümunə</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ARTI_CRITERIA.map((c) => {
+                const sc = obs.rubric_scores?.[c.id]?.score || 0;
+                const sumRem = obs.rubric_scores?.[c.id]?.summaryRemark || "";
+                const nt = [sumRem, obs.rubric_scores?.[c.id]?.note].filter(Boolean).join(" | ") || "—";
+                return (
+                  <tr key={c.id} className="print-break-inside">
+                    <td className="border border-black p-1.5 font-medium">{c.title}</td>
+                    <td className="border border-black p-1.5 text-center font-bold">{sc ? `${sc} / 4` : "—"}</td>
+                    <td className="border border-black p-1.5">{nt}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+
+          <div className="space-y-3 border border-black p-3">
+            <div><span className="font-bold">Ümumi güclü tərəflər:</span> {obs.strengths || "—"}</div>
+            <div><span className="font-bold">İnkişaf etdirilməsi tövsiyə olunan istiqamətlər:</span> {obs.improvements || "—"}</div>
+            <div><span className="font-bold">Növbəti müşahidə üçün əsas diqqət nöqtəsi:</span> {obs.next_focus || "—"}</div>
+          </div>
+
+          <div className="mt-8 flex justify-between text-xs">
+            <div>Müşahidəçinin imzası: _____________________</div>
+            <div>Müəllimin imzası: _____________________</div>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // MAIN APPLICATION
+    // =========================================================================
+    function App() {
+      const [dark, setDark] = useState(true);
+      const [user, setUser] = useState(null);
+      const [observations, setObservations] = useState([]);
+      const [tab, setTab] = useState("center"); // center | new | list
+      const [selectedSchoolFilter, setSelectedSchoolFilter] = useState("all");
+      const [schoolTypeFilter, setSchoolTypeFilter] = useState("all"); // all | tam_orta | umumi_orta
+      const [centerSearch, setCenterSearch] = useState("");
+      const [archiveSearch, setArchiveSearch] = useState("");
+      const [monthFilter, setMonthFilter] = useState(() => new Date().toISOString().slice(0, 7));
+      const [isOnline, setIsOnline] = useState(navigator.onLine);
+      const [viewingObs, setViewingObs] = useState(null);
+      const [activeRemarkCritId, setActiveRemarkCritId] = useState(null);
+      const [activeNoteCritId, setActiveNoteCritId] = useState(null);
+      const [activeFinalPicker, setActiveFinalPicker] = useState(null);
+      const [printObs, setPrintObs] = useState(null);
+      const [toast, setToast] = useState("");
+
+      // Form State
+      const [editingId, setEditingId] = useState(null);
+      const [teacherName, setTeacherName] = useState("");
+      const [grade, setGrade] = useState("5A");
+      const [subject, setSubject] = useState("Riyaziyyat");
+      const [topic, setTopic] = useState("");
+      const [lessonDate, setLessonDate] = useState(new Date().toISOString().slice(0, 10));
+      const [lessonHour, setLessonHour] = useState("1-ci saat");
+      const [rubricScores, setRubricScores] = useState(() => {
+        const obj = {};
+        ARTI_CRITERIA.forEach((c) => { obj[c.id] = { score: 0, note: "", summaryRemark: "", approved: false }; });
+        return obj;
+      });
+      const [strengths, setStrengths] = useState("");
+      const [improvements, setImprovements] = useState("");
+      const [nextFocus, setNextFocus] = useState("");
+      const [saving, setSaving] = useState(false);
+
+      const showToast = (msg) => {
+        setToast(msg);
+        setTimeout(() => setToast(""), 3200);
+      };
+
+      const availableGrades = useMemo(() => getGradesForSchool(user?.school_id), [user]);
+
+      useEffect(() => {
+        const on = () => setIsOnline(true);
+        const off = () => setIsOnline(false);
+        window.addEventListener("online", on);
+        window.addEventListener("offline", off);
+        return () => {
+          window.removeEventListener("online", on);
+          window.removeEventListener("offline", off);
+        };
+      }, []);
+
+      const availableMonths = useMemo(() => {
+        const set = new Set();
+        set.add(new Date().toISOString().slice(0, 7));
+        observations.forEach((o) => {
+          if (o.lesson_date && o.lesson_date.length >= 7) {
+            set.add(o.lesson_date.slice(0, 7));
+          }
+        });
+        return Array.from(set).sort().reverse();
+      }, [observations]);
+
+      const schoolTeachers = useMemo(() => {
+        const set = new Set();
+        observations.forEach((o) => {
+          if (user?.role === "rts_mudir" || o.school_id === user?.school_id) {
+            if (o.teacher_name) set.add(o.teacher_name);
+          }
+        });
+        return Array.from(set).sort();
+      }, [observations, user]);
+
+      const previousTeacherObs = useMemo(() => {
+        if (!teacherName.trim() || editingId) return null;
+        const target = teacherName.trim().toLowerCase();
+        const matches = observations
+          .filter((o) => (user?.role === "rts_mudir" || o.school_id === user?.school_id) && o.teacher_name?.toLowerCase() === target)
+          .sort((a, b) => (b.lesson_date || "").localeCompare(a.lesson_date || ""));
+        return matches[0] || null;
+      }, [teacherName, observations, user, editingId]);
+
+      const handleDelete = async (obs) => {
+        if (!window.confirm(`"${obs.teacher_name}" (${obs.lesson_date}) dərs dinləməsini silmək istədiyinizə əminsiniz?`)) return;
+        try {
+          if (user.mode === "cloud") {
+            const sb = getSupabaseClient();
+            const { error } = await sb.from("observations").delete().eq("id", obs.id);
+            if (error) throw error;
+            await loadObservations();
+          } else {
+            const updated = observations.filter((o) => o.id !== obs.id);
+            setObservations(updated);
+            localStorage.setItem("babek_arti_obs_v3", JSON.stringify(updated));
+          }
+          if (viewingObs?.id === obs.id) setViewingObs(null);
+          showToast("Müşahidə silindi.");
+        } catch (err) {
+          showToast("Silmə xətası: " + err.message);
+        }
+      };
+
+      useEffect(() => {
+        if (!user) return;
+        setTab(user.role === "rts_mudir" ? "center" : "new");
+        // Ensure selected grade is valid for umumi orta schools (1-9)
+        const grades = getGradesForSchool(user.school_id);
+        if (!grades.includes(grade)) setGrade(grades[0] || "5A");
+        loadObservations();
+      }, [user]);
+
+      const loadObservations = async () => {
+        if (user?.mode === "cloud") {
+          const sb = getSupabaseClient();
+          const { data, error } = await sb
+            .from("observations")
+            .select("*")
+            .order("lesson_date", { ascending: false });
+          if (!error && data) setObservations(data);
+        } else {
+          const stored = localStorage.getItem("babek_arti_obs_v3");
+          if (stored) {
+            setObservations(JSON.parse(stored));
+          } else {
+            localStorage.setItem("babek_arti_obs_v3", JSON.stringify(DEMO_OBSERVATIONS));
+            setObservations(DEMO_OBSERVATIONS);
+          }
+        }
+      };
+
+      const gradeLevel = parseInt(grade, 10) || 5;
+      const suggestedTopics = TOPICS_DB[`${gradeLevel}_${subject}`] || [];
+
+      const totalScore = useMemo(() => {
+        const raw = Object.values(rubricScores).reduce((sum, item) => sum + (item.score || 0), 0);
+        return Math.round((raw / 44) * 100);
+      }, [rubricScores]);
+
+      const resetForm = () => {
+        setEditingId(null);
+        setTeacherName("");
+        setGrade("5A");
+        setSubject("Riyaziyyat");
+        setTopic("");
+        setLessonDate(new Date().toISOString().slice(0, 10));
+        setLessonHour("1-ci saat");
+        const obj = {};
+        ARTI_CRITERIA.forEach((c) => { obj[c.id] = { score: 0, note: "", summaryRemark: "", approved: false }; });
+        setRubricScores(obj);
+        setStrengths("");
+        setImprovements("");
+        setNextFocus("");
+      };
+
+      const handleSave = async (e) => {
+        e.preventDefault();
+        if (!teacherName.trim() || !topic.trim()) {
+          showToast("Zəhmət olmasa müəllimin adını və mövzunu daxil edin.");
+          return;
+        }
+        setSaving(true);
+        const payload = {
+          school_id: user.school_id || "cehri_2",
+          observer_name: user.full_name,
+          observer_role: user.role,
+          teacher_name: teacherName.trim(),
+          grade,
+          subject,
+          topic: topic.trim(),
+          lesson_date: lessonDate,
+          lesson_hour: lessonHour,
+          rubric_scores: rubricScores,
+          total_score: totalScore,
+          strengths,
+          improvements,
+          next_focus: nextFocus
+        };
+
+        try {
+          if (user.mode === "cloud") {
+            const sb = getSupabaseClient();
+            if (editingId) {
+              const { error } = await sb.from("observations").update(payload).eq("id", editingId);
+              if (error) throw error;
+            } else {
+              const { error } = await sb.from("observations").insert([{ ...payload, observer_id: user.id }]);
+              if (error) throw error;
+            }
+            await loadObservations();
+          } else {
+            let updated;
+            if (editingId) {
+              updated = observations.map((o) => (o.id === editingId ? { ...o, ...payload } : o));
+            } else {
+              updated = [{ id: "local-" + Date.now(), ...payload }, ...observations];
+            }
+            setObservations(updated);
+            localStorage.setItem("babek_arti_obs_v3", JSON.stringify(updated));
+          }
+          showToast(editingId ? "Müşahidə yeniləndi!" : "Dərs müşahidəsi yadda saxlanıldı!");
+          resetForm();
+          setTab("list");
+        } catch (err) {
+          showToast("Xəta: " + err.message);
+        } finally {
+          setSaving(false);
+        }
+      };
+
+      const startEdit = (obs) => {
+        setEditingId(obs.id);
+        setTeacherName(obs.teacher_name);
+        setGrade(obs.grade);
+        setSubject(obs.subject);
+        setTopic(obs.topic);
+        setLessonDate(obs.lesson_date);
+        setLessonHour(obs.lesson_hour);
+        setRubricScores(obs.rubric_scores || {});
+        setStrengths(obs.strengths || "");
+        setImprovements(obs.improvements || "");
+        setNextFocus(obs.next_focus || "");
+        setViewingObs(null);
+        setTab("new");
+      };
+
+      const triggerPrint = (obs) => {
+        setPrintObs(obs);
+        setTimeout(() => window.print(), 200);
+      };
+
+      const visibleObservations = useMemo(() => {
+        const q = archiveSearch.trim().toLowerCase();
+        return observations.filter((o) => {
+          if (user?.role !== "rts_mudir" && o.school_id !== user?.school_id) return false;
+          if (user?.role === "rts_mudir" && selectedSchoolFilter !== "all" && o.school_id !== selectedSchoolFilter) return false;
+          if (monthFilter !== "all" && !o.lesson_date?.startsWith(monthFilter)) return false;
+          if (q) {
+            const hay = `${o.teacher_name} ${o.subject} ${o.grade} ${o.topic} ${getSchoolName(o.school_id)}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }, [observations, user, selectedSchoolFilter, monthFilter, archiveSearch]);
+
+      const centerStats = useMemo(() => {
+        const monthObs = observations.filter((o) => monthFilter === "all" || o.lesson_date?.startsWith(monthFilter));
+        const bySchool = SCHOOLS.map((s) => {
+          const list = monthObs.filter((o) => o.school_id === s.id);
+          const dirCount = list.filter((o) => o.observer_role === "direktor").length;
+          const depCount = list.filter((o) => o.observer_role === "ders_mudiri").length;
+          const avg = list.length ? Math.round(list.reduce((a, b) => a + b.total_score, 0) / list.length) : 0;
+          return { ...s, total: list.length, dirCount, depCount, avg };
+        });
+        const filteredRows = bySchool.filter((s) => {
+          if (schoolTypeFilter !== "all" && s.type !== schoolTypeFilter) return false;
+          if (centerSearch.trim() && !s.name.toLowerCase().includes(centerSearch.toLowerCase())) return false;
+          return true;
+        });
+        const totalLessons = monthObs.length;
+        const avgAll = totalLessons ? Math.round(monthObs.reduce((a, b) => a + b.total_score, 0) / totalLessons) : 0;
+        const activeSchools = bySchool.filter((s) => s.total > 0).length;
+        const criteriaStats = ARTI_CRITERIA.map((c) => {
+          const vals = monthObs.map((o) => o.rubric_scores?.[c.id]?.score || 0).filter((v) => v > 0);
+          const avg = vals.length ? +(vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2) : 0;
+          return { id: c.id, title: c.title, avg, count: vals.length };
+        });
+        return { bySchool: filteredRows, allSchools: bySchool, totalLessons, avgAll, activeSchools, criteriaStats };
+      }, [observations, monthFilter, schoolTypeFilter, centerSearch]);
+
+      if (!user) {
+        return <LoginScreen onLogin={setUser} dark={dark} setDark={setDark} />;
+      }
+
+      const glassClass = dark ? "glass-dark" : "glass-light";
+      const inputClass = dark
+        ? "w-full px-3.5 py-2.5 rounded-xl text-sm bg-white/[0.06] border border-white/15 text-slate-100 placeholder-slate-400 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 transition"
+        : "w-full px-3.5 py-2.5 rounded-xl text-sm bg-white border border-slate-300/90 text-slate-900 placeholder-slate-400 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 shadow-sm transition";
+
+      const currentSchoolObj = getSchoolObj(user.school_id);
+
+      return (
+        <>
+          <PrintReport obs={printObs} />
+
+          <div className={`no-print min-h-screen relative overflow-x-hidden pb-16 ${dark ? "theme-dark bg-[#070B14] text-slate-100" : "theme-light bg-gradient-to-br from-slate-50 via-indigo-50/35 to-blue-50/50 text-slate-900"}`}>
+            <div className="orb-1 fixed -top-32 -left-24 w-[420px] h-[420px] rounded-full bg-blue-600/25 blur-3xl pointer-events-none" />
+            <div className="orb-2 fixed top-1/3 -right-32 w-[380px] h-[380px] rounded-full bg-indigo-500/20 blur-3xl pointer-events-none" />
+
+            {toast && (
+              <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-blue-600 text-white text-sm font-medium shadow-2xl">
+                {toast}
+              </div>
+            )}
+
+            {/* Sticky Top Header */}
+            <header className={`sticky top-0 z-30 px-4 py-3 ${glassClass} border-t-0 border-x-0`}>
+              <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold shadow-lg">
+                    A
+                  </div>
+                  <div>
+                    <div className="text-sm sm:text-base font-bold leading-tight flex flex-wrap items-center gap-2">
+                      <span>{user.role === "rts_mudir" ? "Babək RTŞ • Mərkəzi Panel" : getSchoolName(user.school_id)}</span>
+                      {currentSchoolObj?.type === "umumi_orta" && (
+                        <span className="px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-400 text-[10px] font-semibold">
+                          Ümumi orta (1–9)
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-[11px] opacity-70 flex items-center gap-2 mt-0.5">
+                      <span>{user.full_name} • {getRoleLabel(user.role)}</span>
+                      <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px]">
+                        {user.mode === "cloud" ? "Bulud" : "Lokal"}
+                      </span>
+                      <span className={`px-1.5 py-0.5 rounded text-[10px] ${isOnline ? "bg-blue-500/20 text-blue-400" : "bg-red-500/20 text-red-400"}`}>
+                        {isOnline ? "● Onlayn" : "○ Oflayn"}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setDark(!dark)}
+                    className="btn-neutral-soft px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 border border-white/15 hover:bg-white/20 transition"
+                  >
+                    {dark ? "☀️" : "🌙"}
+                  </button>
+                  <button
+                    onClick={() => {
+                      if (user.mode === "cloud") getSupabaseClient()?.auth.signOut();
+                      setUser(null);
+                    }}
+                    className="btn-red-soft px-3 py-2 rounded-xl text-xs font-semibold bg-red-500/15 text-red-400 border border-red-500/30 hover:bg-red-500/25 transition"
+                  >
+                    Çıxış
+                  </button>
+                </div>
+              </div>
+
+              {/* Navigation Pills */}
+              <div className="max-w-6xl mx-auto mt-3 flex gap-2 overflow-x-auto no-scrollbar">
+                {user.role === "rts_mudir" && (
+                  <button
+                    onClick={() => setTab("center")}
+                    className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${tab === "center" ? "bg-blue-600 text-white shadow-md" : "btn-neutral-soft bg-white/10 hover:bg-white/20 border border-white/10"}`}
+                  >
+                    🏛️ Rayon İcmalı (36 Məktəb)
+                  </button>
+                )}
+                {user.role !== "rts_mudir" && (
+                  <button
+                    onClick={() => { resetForm(); setTab("new"); }}
+                    className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${tab === "new" ? "bg-blue-600 text-white shadow-md" : "btn-neutral-soft bg-white/10 hover:bg-white/20 border border-white/10"}`}
+                  >
+                    ➕ Yeni ARTİ Müşahidə
+                  </button>
+                )}
+                <button
+                  onClick={() => setTab("list")}
+                  className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${tab === "list" ? "bg-blue-600 text-white shadow-md" : "btn-neutral-soft bg-white/10 hover:bg-white/20 border border-white/10"}`}
+                >
+                  📂 Bütün Dinləmələr ({visibleObservations.length})
+                </button>
+              </div>
+            </header>
+
+            <main className="max-w-6xl mx-auto p-4 relative z-10">
+              {/* =========================================================
+                  TAB 1: BABƏK RTŞ MƏRKƏZİ PANEL (36 MƏKTƏB)
+                 ========================================================= */}
+              {tab === "center" && user.role === "rts_mudir" && (
+                <div className="space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h2 className="text-lg font-bold">Babək Rayonu — 36 Ümumtəhsil Məktəbi</h2>
+                      <div className="text-xs opacity-65">34 tam orta məktəb • 2 ümumi orta məktəb (Gülşənabad, Araz)</div>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <select
+                        value={monthFilter}
+                        onChange={(e) => setMonthFilter(e.target.value)}
+                        className={`px-4 py-2 rounded-xl text-xs font-semibold outline-none border ${dark ? "bg-slate-900 border-white/15" : "bg-white border-slate-300"}`}
+                      >
+                        {availableMonths.map((m) => (
+                          <option key={m} value={m}>{formatMonthLabel(m)}</option>
+                        ))}
+                        <option value="all">Bütün aylar</option>
+                      </select>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const rows = centerStats.bySchool.map((s, idx) => ({
+                            "№": idx + 1,
+                            "Məktəb": s.name,
+                            "Növ": s.type === "umumi_orta" ? "Ümumi orta (1-9)" : "Tam orta (1-11)",
+                            "Direktor (dərs sayı)": s.dirCount,
+                            "Dərs Müdiri (dərs sayı)": s.depCount,
+                            "Cəmi Dinləmə": s.total,
+                            "Orta ARTİ Balı (100-dən)": s.avg || 0
+                          }));
+                          exportToExcel(rows, "Babek_RTS_Icmal", `Babek_RTS_Icmal_${monthFilter}`);
+                          showToast("Excel hesabatı yükləndi!");
+                        }}
+                        className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition"
+                      >
+                        📊 Excel-ə çıxar
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* KPI Cards */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div className={`p-4 rounded-2xl ${glassClass}`}>
+                      <div className="text-xs opacity-65">Cəmi məktəb</div>
+                      <div className="text-2xl font-bold mt-1">36</div>
+                      <div className="text-[10px] opacity-60">34 tam • 2 ümumi orta</div>
+                    </div>
+                    <div className={`p-4 rounded-2xl ${glassClass}`}>
+                      <div className="text-xs opacity-65">Dinlənilən dərs</div>
+                      <div className="text-2xl font-bold mt-1 text-blue-500">{centerStats.totalLessons}</div>
+                    </div>
+                    <div className={`p-4 rounded-2xl ${glassClass}`}>
+                      <div className="text-xs opacity-65">Orta ARTİ balı</div>
+                      <div className="text-2xl font-bold mt-1 text-emerald-500">{centerStats.avgAll} / 100</div>
+                    </div>
+                    <div className={`p-4 rounded-2xl ${glassClass}`}>
+                      <div className="text-xs opacity-65">Aktiv məktəb</div>
+                      <div className="text-2xl font-bold mt-1 text-indigo-400">{centerStats.activeSchools} / 36</div>
+                    </div>
+                  </div>
+
+                  {/* 11 Meyar Analitikası */}
+                  <div className={`p-5 rounded-3xl space-y-3 ${glassClass}`}>
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-sm font-bold">📈 11 ARTİ Meyarı üzrə Rayon Analitikası (Orta Bal / 4.0)</h3>
+                      <span className="text-[11px] opacity-60">{formatMonthLabel(monthFilter)}</span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                      {centerStats.criteriaStats.map((cs) => {
+                        const pct = Math.round((cs.avg / 4) * 100);
+                        const barColor = cs.avg >= 3.2 ? "bg-emerald-500" : cs.avg >= 2.5 ? "bg-blue-500" : cs.avg > 0 ? "bg-amber-500" : "bg-white/20";
+                        return (
+                          <div key={cs.id} className="card-inner p-3 rounded-xl bg-white/[0.04] border border-white/10">
+                            <div className="flex items-center justify-between text-[11px] mb-1.5 gap-2">
+                              <span className="truncate font-medium">{cs.title}</span>
+                              <span className="font-bold shrink-0">{cs.avg ? cs.avg.toFixed(1) : "—"}</span>
+                            </div>
+                            <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                              <div className={`h-full rounded-full ${barColor}`} style={{ width: `${pct}%` }} />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Filters */}
+                  <div className="flex flex-wrap gap-2 items-center">
+                    <input
+                      type="text"
+                      placeholder="🔍 Məktəb adı ilə axtar..."
+                      value={centerSearch}
+                      onChange={(e) => setCenterSearch(e.target.value)}
+                      className={`flex-1 min-w-[200px] px-4 py-2 rounded-xl text-xs outline-none border ${dark ? "bg-white/10 border-white/15 text-white" : "bg-white border-slate-300"}`}
+                    />
+                    <div className="flex gap-1.5">
+                      <button
+                        onClick={() => setSchoolTypeFilter("all")}
+                        className={`px-3 py-2 rounded-xl text-xs font-semibold ${schoolTypeFilter === "all" ? "bg-blue-600 text-white" : "btn-neutral-soft bg-white/10 border border-white/10"}`}
+                      >
+                        Hamısı (36)
+                      </button>
+                      <button
+                        onClick={() => setSchoolTypeFilter("tam_orta")}
+                        className={`px-3 py-2 rounded-xl text-xs font-semibold ${schoolTypeFilter === "tam_orta" ? "bg-blue-600 text-white" : "btn-neutral-soft bg-white/10 border border-white/10"}`}
+                      >
+                        Tam orta (34)
+                      </button>
+                      <button
+                        onClick={() => setSchoolTypeFilter("umumi_orta")}
+                        className={`px-3 py-2 rounded-xl text-xs font-semibold ${schoolTypeFilter === "umumi_orta" ? "bg-amber-600 text-white" : "btn-neutral-soft bg-white/10 border border-white/10"}`}
+                      >
+                        Ümumi orta (2)
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Schools Table */}
+                  <div className={`rounded-3xl overflow-hidden ${glassClass}`}>
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left text-xs sm:text-sm">
+                        <thead className="table-head bg-white/[0.06] text-[11px] font-bold uppercase tracking-wider opacity-80">
+                          <tr>
+                            <th className="p-3.5">#</th>
+                            <th className="p-3.5">Məktəb</th>
+                            <th className="p-3.5">Növ</th>
+                            <th className="p-3.5 text-center">Direktor</th>
+                            <th className="p-3.5 text-center">Dərs Müdiri</th>
+                            <th className="p-3.5 text-center">Cəmi</th>
+                            <th className="p-3.5 text-center">Orta Bal</th>
+                            <th className="p-3.5 text-right">Əməliyyat</th>
+                          </tr>
+                        </thead>
+                        <tbody className="table-divide divide-y divide-white/10">
+                          {centerStats.bySchool.map((s, idx) => (
+                            <tr key={s.id} className="hover:bg-white/5 transition">
+                              <td className="p-3.5 opacity-60">{idx + 1}</td>
+                              <td className="p-3.5 font-medium">{s.name}</td>
+                              <td className="p-3.5">
+                                {s.type === "umumi_orta" ? (
+                                  <span className="px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-400 text-[10px] font-semibold whitespace-nowrap">
+                                    Ümumi orta
+                                  </span>
+                                ) : (
+                                  <span className="px-2 py-0.5 rounded-lg bg-blue-500/15 text-blue-400 text-[10px] font-semibold whitespace-nowrap">
+                                    Tam orta
+                                  </span>
+                                )}
+                              </td>
+                              <td className="p-3.5 text-center">{s.dirCount}</td>
+                              <td className="p-3.5 text-center">{s.depCount}</td>
+                              <td className="p-3.5 text-center font-bold">{s.total}</td>
+                              <td className="p-3.5 text-center">
+                                <span className={`px-2 py-0.5 rounded-lg text-xs font-semibold ${s.avg >= 80 ? "bg-emerald-500/20 text-emerald-400" : s.avg > 0 ? "bg-amber-500/20 text-amber-400" : "bg-white/10 opacity-50"}`}>
+                                  {s.avg ? `${s.avg}/100` : "—"}
+                                </span>
+                              </td>
+                              <td className="p-3.5 text-right">
+                                <button
+                                  onClick={() => { setSelectedSchoolFilter(s.id); setTab("list"); }}
+                                  className="btn-blue-soft px-3 py-1.5 rounded-xl bg-blue-600/25 hover:bg-blue-600/40 border border-blue-400/30 text-blue-400 text-xs font-bold whitespace-nowrap transition"
+                                >
+                                  Dərslərə bax →
+                                </button>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* =========================================================
+                  TAB 2: YENİ ARTİ DƏRS MÜŞAHİDƏSİ FORMASI
+                 ========================================================= */}
+              {tab === "new" && (
+                <form onSubmit={handleSave} className="space-y-5">
+                  <div className={`p-4 rounded-3xl flex flex-wrap items-center justify-between gap-4 ${glassClass}`}>
+                    <div className="flex items-center gap-4">
+                      <ScoreRing score={totalScore} max={100} dark={dark} />
+                      <div>
+                        <div className="text-sm font-bold">{editingId ? "Müşahidənin Redaktəsi" : "ARTİ Rubrik – Müşahidə Forması"}</div>
+                        <div className="text-xs opacity-70">11 meyar üzrə canlı qiymətləndirmə (maksimum 100 bal)</div>
+                      </div>
+                    </div>
+                    <div className="flex gap-1.5 flex-wrap">
+                      {ARTI_CRITERIA.map((c) => {
+                        const sc = rubricScores[c.id]?.score || 0;
+                        return (
+                          <a
+                            key={c.id}
+                            href={`#crit-${c.id}`}
+                            className={`w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center transition ${sc > 0 ? "bg-blue-600 text-white" : "bg-white/10 opacity-60"}`}
+                          >
+                            {c.id}
+                          </a>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* General Metadata */}
+                  <div className={`p-5 rounded-3xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 ${glassClass}`}>
+                    <div>
+                      <label className="text-xs opacity-70 block mb-1">Müəllimin adı, soyadı *</label>
+                      <input
+                        type="text"
+                        required
+                        list="teachers-datalist"
+                        placeholder="Məs: Əliyeva Sevinc"
+                        value={teacherName}
+                        onChange={(e) => setTeacherName(e.target.value)}
+                        className={inputClass}
+                      />
+                      <datalist id="teachers-datalist">
+                        {schoolTeachers.map((t, i) => <option key={i} value={t} />)}
+                      </datalist>
+                    </div>
+                    <div>
+                      <label className="text-xs opacity-70 block mb-1">
+                        Sinif {currentSchoolObj?.type === "umumi_orta" ? "(1–9)" : "(1–11)"}
+                      </label>
+                      <select value={grade} onChange={(e) => setGrade(e.target.value)} className={inputClass}>
+                        {availableGrades.map((g) => <option key={g} value={g} className="text-black">{g}</option>)}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="text-xs opacity-70 block mb-1">Fənn</label>
+                      <select value={subject} onChange={(e) => setSubject(e.target.value)} className={inputClass}>
+                        {SUBJECTS.map((s) => <option key={s} value={s} className="text-black">{s}</option>)}
+                      </select>
+                    </div>
+                    <div className="sm:col-span-2 lg:col-span-1">
+                      <label className="text-xs opacity-70 block mb-1">Mövzu (Siyahıdan seçin və ya yazın) *</label>
+                      <input
+                        type="text"
+                        required
+                        list="topics-datalist"
+                        placeholder="Mövzunu seçin və ya daxil edin..."
+                        value={topic}
+                        onChange={(e) => setTopic(e.target.value)}
+                        className={inputClass}
+                      />
+                      <datalist id="topics-datalist">
+                        {suggestedTopics.map((t, i) => <option key={i} value={t} />)}
+                      </datalist>
+                    </div>
+                    <div>
+                      <label className="text-xs opacity-70 block mb-1">Tarix</label>
+                      <input type="date" value={lessonDate} onChange={(e) => setLessonDate(e.target.value)} className={inputClass} />
+                    </div>
+                    <div>
+                      <label className="text-xs opacity-70 block mb-1">Dərs saatı</label>
+                      <select value={lessonHour} onChange={(e) => setLessonHour(e.target.value)} className={inputClass}>
+                        {LESSON_HOURS.map((h) => <option key={h} value={h} className="text-black">{h}</option>)}
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Previous Observation Reminder Banner */}
+                  {previousTeacherObs && (
+                    <div className="p-4 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-xs space-y-1">
+                      <div className="font-bold text-amber-400">
+                        📌 {previousTeacherObs.teacher_name} — Əvvəlki müşahidə xatırlatması ({previousTeacherObs.lesson_date} • Bal: {previousTeacherObs.total_score}/100)
+                      </div>
+                      <div className="opacity-90">
+                        <b>Növbəti müşahidə üçün diqqət nöqtəsi:</b> {previousTeacherObs.next_focus || "Qeyd edilməyib"}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* 11 ARTI Criteria */}
+                  <div className="space-y-4">
+                    {ARTI_CRITERIA.map((c) => {
+                      const current = rubricScores[c.id] || { score: 0, note: "" };
+                      return (
+                        <div id={`crit-${c.id}`} key={c.id} className={`p-5 rounded-3xl space-y-3.5 ${glassClass}`}>
+                          <div className="flex items-start justify-between gap-2">
+                            <div>
+                              <h3 className="text-accent-blue text-sm sm:text-base font-bold text-blue-400">{c.title}</h3>
+                              <p className="text-xs opacity-75 mt-1"><span className="font-semibold">Nəyə baxılmalıdır?</span> {c.lookFor}</p>
+                            </div>
+                            <span className="px-2.5 py-1 rounded-xl btn-blue-soft border border-blue-400/25 bg-blue-500/20 text-blue-400 text-xs font-bold shrink-0">
+                              {current.score} / 4
+                            </span>
+                          </div>
+
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                            {c.levels.map((desc, idx) => {
+                              const val = idx + 1;
+                              const active = current.score === val;
+                              return (
+                                <button
+                                  type="button"
+                                  key={val}
+                                  onClick={() => setRubricScores((prev) => ({ ...prev, [c.id]: { ...prev[c.id], score: val } }))}
+                                  className={`p-3 rounded-2xl text-left text-xs leading-relaxed border transition ${
+                                    active
+                                      ? "bg-blue-600/25 border-blue-400 shadow-md"
+                                      : dark
+                                      ? "bg-white/5 border-white/10 hover:bg-white/10"
+                                      : "bg-white/60 border-slate-200 hover:bg-white"
+                                  }`}
+                                >
+                                  <div className="flex items-center gap-2 mb-1">
+                                    <span className={`w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center ${active ? "bg-blue-500 text-white" : "bg-white/15"}`}>
+                                      {val}
+                                    </span>
+                                    <span className="font-semibold opacity-80">Səviyyə {val}</span>
+                                  </div>
+                                  <div className="opacity-85">{desc}</div>
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          <div className="space-y-2">
+                            <div className="flex flex-wrap sm:flex-nowrap gap-2 items-center">
+                              <button
+                                type="button"
+                                onClick={() => setActiveNoteCritId(activeNoteCritId === c.id ? null : c.id)}
+                                className={`px-3 py-2.5 rounded-xl border text-xs font-bold shrink-0 transition flex items-center gap-1.5 ${
+                                  activeNoteCritId === c.id
+                                    ? "bg-blue-600 text-white border-blue-400"
+                                    : "btn-blue-soft bg-blue-600/20 hover:bg-blue-600/35 border-blue-400/35 text-blue-300"
+                                }`}
+                              >
+                                <span>📋 Şablon</span>
+                                <span className="opacity-80">{activeNoteCritId === c.id ? "▴" : "▾"}</span>
+                              </button>
+                              <input
+                                type="text"
+                                placeholder="Müşahidə qeydi / Konkret nümunə..."
+                                value={current.note || ""}
+                                onChange={(e) => setRubricScores((prev) => ({ ...prev, [c.id]: { ...prev[c.id], note: e.target.value } }))}
+                                className={`${inputClass} flex-1 min-w-[180px]`}
+                              />
+                            </div>
+                            {activeNoteCritId === c.id && (
+                              <div className={`p-3 rounded-2xl border space-y-1.5 ${dark ? "bg-slate-900/80 border-blue-400/35" : "bg-slate-50 border-blue-200"}`}>
+                                <div className="flex items-center justify-between text-[11px] opacity-75 pb-1 border-b border-white/10">
+                                  <span>Kurikulum əsaslı hazır müşahidə qeydləri:</span>
+                                  <button type="button" onClick={() => setActiveNoteCritId(null)} className="font-bold px-1.5">Bağla ✕</button>
+                                </div>
+                                <div className="max-h-40 overflow-y-auto space-y-1.5 pr-1">
+                                  {(OBSERVATION_NOTE_TEMPLATES[c.id] || []).map((tpl, i) => {
+                                    const picked = (current.note || "").includes(tpl);
+                                    return (
+                                      <button
+                                        key={i}
+                                        type="button"
+                                        onClick={() => {
+                                          setRubricScores((prev) => {
+                                            const cur = prev[c.id]?.note || "";
+                                            const nextText = cur.includes(tpl)
+                                              ? cur.replace(tpl, "").replace(/\s{2,}/g, " ").trim()
+                                              : cur ? `${cur} ${tpl}` : tpl;
+                                            return { ...prev, [c.id]: { ...prev[c.id], note: nextText } };
+                                          });
+                                        }}
+                                        className={`w-full p-2 rounded-xl text-left text-xs border flex items-start gap-2 transition ${
+                                          picked
+                                            ? "bg-blue-600/25 border-blue-400 font-medium"
+                                            : dark ? "bg-white/5 border-white/10 hover:bg-white/10" : "bg-white border-slate-200 hover:bg-slate-100"
+                                        }`}
+                                      >
+                                        <span className={`w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5 ${picked ? "bg-blue-500 text-white" : "bg-white/15"}`}>
+                                          {picked ? "✓" : ""}
+                                        </span>
+                                        <span>{tpl}</span>
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                                <div className="flex justify-end pt-1">
+                                  <button type="button" onClick={() => setActiveNoteCritId(null)} className="px-3.5 py-1 rounded-xl bg-emerald-600 text-white text-xs font-bold">
+                                    ✓ Təsdiqlə (OK)
+                                  </button>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* =======================================================
+                      MÜŞAHİDƏNİN YEKUN QEYDLƏRİ CƏDVƏLİ + KURİKULUM RƏYLƏRİ
+                     ======================================================= */}
+                  <div className={`p-5 rounded-3xl space-y-5 ${glassClass}`}>
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+                      <div>
+                        <h3 className="text-base sm:text-lg font-bold">Müşahidənin yekun qeydləri (11 Meyar)</h3>
+                        <p className="text-xs opacity-70 mt-0.5">
+                          Müəllim: <span className="font-semibold text-blue-400">{teacherName || "Qeyd edilməyib"}</span> •
+                          Ümumi bal: <span className="font-bold text-emerald-400">{totalScore} / 100</span>.
+                          Hər meyarın qarşısında balına uyğun kurikulum rəylərini seçib <b>OK</b> ilə təsdiqləyin.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const next = { ...rubricScores };
+                          const autoStrengths = [];
+                          const autoImprovements = [];
+                          ARTI_CRITERIA.forEach((c) => {
+                            const item = next[c.id] || { score: 0, note: "", summaryRemark: "", approved: false };
+                            if (item.score > 0) {
+                              const pool = item.score >= 3 ? CURRICULUM_REMARKS[c.id].high : CURRICULUM_REMARKS[c.id].low;
+                              const chosen = item.summaryRemark?.trim() || pool[0];
+                              next[c.id] = { ...item, summaryRemark: chosen, approved: true };
+                              if (item.score >= 3) autoStrengths.push(`${c.id}. ${chosen}`);
+                              else autoImprovements.push(`${c.id}. ${chosen}`);
+                            }
+                          });
+                          setRubricScores(next);
+                          if (!strengths.trim() && autoStrengths.length) setStrengths(autoStrengths.slice(0, 3).join(" "));
+                          if (!improvements.trim() && autoImprovements.length) setImprovements(autoImprovements.slice(0, 3).join(" "));
+                          showToast("Bütün qiymətləndirilmiş meyarlar üzrə kurikulum rəyləri seçildi və OK edildi!");
+                        }}
+                        className="btn-emerald-soft px-3.5 py-2 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/40 text-emerald-300 text-xs font-bold shadow-sm transition"
+                      >
+                        ✨ Hamısını avtomatik seç və OK et
+                      </button>
+                    </div>
+
+                    {/* 11 Criteria Summary Table */}
+                    <div className="space-y-3">
+                      {ARTI_CRITERIA.map((c) => {
+                        const item = rubricScores[c.id] || { score: 0, note: "", summaryRemark: "", approved: false };
+                        const sc = item.score || 0;
+                        const isHigh = sc >= 3;
+                        const suggestions = sc > 0 ? (isHigh ? CURRICULUM_REMARKS[c.id].high : CURRICULUM_REMARKS[c.id].low) : [];
+                        const isOpen = activeRemarkCritId === c.id;
+
+                        return (
+                          <div
+                            key={c.id}
+                            className={`p-3.5 rounded-2xl border transition ${
+                              item.approved
+                                ? "bg-emerald-500/10 border-emerald-400/40"
+                                : dark
+                                ? "bg-white/5 border-white/10"
+                                : "bg-white/70 border-slate-200"
+                            }`}
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                              <div className="text-xs sm:text-sm font-bold">{c.title}</div>
+                              <div className="flex items-center gap-1.5">
+                                {sc > 0 ? (
+                                  <>
+                                    <span className={`px-2 py-0.5 rounded-lg text-[11px] font-bold ${isHigh ? "bg-emerald-600 text-white" : "bg-amber-600 text-white"}`}>
+                                      Bal: {sc}/4
+                                    </span>
+                                    <span className={`px-2 py-0.5 rounded-lg text-[10px] font-bold ${isHigh ? "bg-emerald-500/20 text-emerald-400" : "bg-amber-500/20 text-amber-400"}`}>
+                                      {isHigh ? "Güclü tərəf" : "İnkişaf istiqaməti"}
+                                    </span>
+                                  </>
+                                ) : (
+                                  <span className="px-2 py-0.5 rounded-lg text-[10px] opacity-55 bg-white/10">
+                                    Bal seçilməyib
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+
+                            {sc === 0 ? (
+                              <div className="text-[11px] opacity-55 italic">
+                                Yuxarıdakı meyardan bal seçdikdə uyğun kurikulum rəyləri burada aktiv olacaq.
+                              </div>
+                            ) : (
+                              <div className="space-y-2.5">
+                                <div className="flex flex-wrap sm:flex-nowrap gap-2 items-center">
+                                  <button
+                                    type="button"
+                                    onClick={() => setActiveRemarkCritId(isOpen ? null : c.id)}
+                                    className={`px-3 py-2 rounded-xl border text-xs font-bold shrink-0 transition flex items-center gap-1.5 ${
+                                      isOpen
+                                        ? "bg-indigo-600 text-white border-indigo-400"
+                                        : "btn-indigo-soft bg-indigo-600/25 hover:bg-indigo-600/45 border-indigo-400/40 text-indigo-300"
+                                    }`}
+                                  >
+                                    <span>📋 Rəy seç</span>
+                                    <span className="opacity-80">{isOpen ? "▴" : "▾"}</span>
+                                  </button>
+                                  <input
+                                    type="text"
+                                    onFocus={() => setActiveRemarkCritId(c.id)}
+                                    onClick={() => setActiveRemarkCritId(c.id)}
+                                    placeholder="Rəy seçmək üçün toxunun və ya öz qeydinizi yazın..."
+                                    value={item.summaryRemark || ""}
+                                    onChange={(e) =>
+                                      setRubricScores((prev) => ({
+                                        ...prev,
+                                        [c.id]: { ...prev[c.id], summaryRemark: e.target.value, approved: false }
+                                      }))
+                                    }
+                                    className={`${inputClass} !py-2 !text-xs flex-1 min-w-[160px]`}
+                                  />
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setRubricScores((prev) => {
+                                        const cur = prev[c.id] || {};
+                                        const textToUse = cur.summaryRemark?.trim() || suggestions[0] || "";
+                                        return {
+                                          ...prev,
+                                          [c.id]: { ...cur, summaryRemark: textToUse, approved: true }
+                                        };
+                                      });
+                                      if (isOpen) setActiveRemarkCritId(null);
+                                    }}
+                                    className={`px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition ${
+                                      item.approved
+                                        ? "bg-emerald-600 text-white shadow-md"
+                                        : "btn-blue-soft bg-blue-600/25 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-400/40"
+                                    }`}
+                                  >
+                                    {item.approved ? "✓ OK" : "OK"}
+                                  </button>
+                                </div>
+
+                                {/* Inline Scrollable Remarks List inside the same box */}
+                                {isOpen && (
+                                  <div className={`p-3 rounded-2xl border space-y-2 ${dark ? "bg-slate-900/80 border-indigo-400/35" : "bg-slate-50 border-indigo-200"}`}>
+                                    <div className="flex items-center justify-between text-[11px] opacity-75 pb-1 border-b border-white/10">
+                                      <span>Uyğun kurikulum rəyləri (istədiyinizi seçin):</span>
+                                      <button
+                                        type="button"
+                                        onClick={() => setActiveRemarkCritId(null)}
+                                        className="text-xs font-bold opacity-70 hover:opacity-100 px-1.5"
+                                      >
+                                        Bağla ✕
+                                      </button>
+                                    </div>
+                                    <div className="max-h-44 overflow-y-auto space-y-1.5 pr-1">
+                                      {suggestions.map((text, idx) => {
+                                        const selected = (item.summaryRemark || "").includes(text);
+                                        return (
+                                          <button
+                                            key={idx}
+                                            type="button"
+                                            onClick={() => {
+                                              setRubricScores((prev) => {
+                                                const cur = prev[c.id]?.summaryRemark || "";
+                                                let updatedText;
+                                                if (cur.includes(text)) {
+                                                  updatedText = cur.replace(text, "").replace(/\s{2,}/g, " ").trim();
+                                                } else {
+                                                  updatedText = cur ? `${cur} ${text}` : text;
+                                                }
+                                                return {
+                                                  ...prev,
+                                                  [c.id]: { ...prev[c.id], summaryRemark: updatedText, approved: false }
+                                                };
+                                              });
+                                            }}
+                                            className={`w-full p-2.5 rounded-xl text-left text-xs leading-relaxed border flex items-start gap-2 transition ${
+                                              selected
+                                                ? "bg-blue-600/25 border-blue-400 font-medium"
+                                                : dark
+                                                ? "bg-white/5 border-white/10 hover:bg-white/10"
+                                                : "bg-white border-slate-200 hover:bg-slate-100"
+                                            }`}
+                                          >
+                                            <span className={`w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5 ${selected ? "bg-blue-500 text-white" : "bg-white/15"}`}>
+                                              {selected ? "✓" : ""}
+                                            </span>
+                                            <span>{text}</span>
+                                          </button>
+                                        );
+                                      })}
+                                    </div>
+                                    <div className="flex justify-end pt-1">
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          setRubricScores((prev) => {
+                                            const cur = prev[c.id] || {};
+                                            const textToUse = cur.summaryRemark?.trim() || suggestions[0] || "";
+                                            return {
+                                              ...prev,
+                                              [c.id]: { ...cur, summaryRemark: textToUse, approved: true }
+                                            };
+                                          });
+                                          setActiveRemarkCritId(null);
+                                        }}
+                                        className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow"
+                                      >
+                                        ✓ Təsdiqlə (OK)
+                                      </button>
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Overall 3 textareas with 5 curriculum template answers each */}
+                    <div className="pt-3 border-t border-white/10 space-y-4">
+                      {[
+                        {
+                          key: "strengths",
+                          label: "Ümumi güclü tərəflər",
+                          placeholder: "Dərsin əsas müsbət tərəfləri...",
+                          value: strengths,
+                          setter: setStrengths,
+                          accent: "emerald"
+                        },
+                        {
+                          key: "improvements",
+                          label: "İnkişaf etdirilməsi tövsiyə olunan istiqamətlər",
+                          placeholder: "Metodiki tövsiyələr...",
+                          value: improvements,
+                          setter: setImprovements,
+                          accent: "amber"
+                        },
+                        {
+                          key: "nextFocus",
+                          label: "Növbəti müşahidə üçün əsas diqqət nöqtəsi",
+                          placeholder: "Növbəti dəfə nəyə fokuslanılacaq...",
+                          value: nextFocus,
+                          setter: setNextFocus,
+                          accent: "blue"
+                        }
+                      ].map((sec) => {
+                        const isOpen = activeFinalPicker === sec.key;
+                        const list = FINAL_SECTION_TEMPLATES[sec.key] || [];
+                        return (
+                          <div key={sec.key} className="space-y-2">
+                            <div className="flex items-center justify-between gap-2">
+                              <label className="text-xs font-semibold opacity-85">{sec.label}</label>
+                              <button
+                                type="button"
+                                onClick={() => setActiveFinalPicker(isOpen ? null : sec.key)}
+                                className={`px-3 py-1.5 rounded-xl border text-[11px] font-bold transition flex items-center gap-1.5 ${
+                                  isOpen
+                                    ? "bg-indigo-600 text-white border-indigo-400"
+                                    : "btn-indigo-soft bg-indigo-600/20 hover:bg-indigo-600/35 border-indigo-400/35 text-indigo-300 shadow-sm"
+                                }`}
+                              >
+                                <span>📋 Hazır cavab seç (5)</span>
+                                <span>{isOpen ? "▴" : "▾"}</span>
+                              </button>
+                            </div>
+                            <textarea
+                              rows="2"
+                              value={sec.value}
+                              onFocus={() => setActiveFinalPicker(sec.key)}
+                              onChange={(e) => sec.setter(e.target.value)}
+                              className={inputClass}
+                              placeholder={sec.placeholder}
+                            />
+                            {isOpen && (
+                              <div className={`p-3 rounded-2xl border space-y-2 ${dark ? "bg-slate-900/85 border-indigo-400/35" : "bg-slate-50 border-indigo-200"}`}>
+                                <div className="flex items-center justify-between text-[11px] opacity-75 pb-1 border-b border-white/10">
+                                  <span>Kurikulum əsaslı 5 hazır cavab (bir və ya bir neçəsini seçin):</span>
+                                  <button type="button" onClick={() => setActiveFinalPicker(null)} className="font-bold px-1.5">Bağla ✕</button>
+                                </div>
+                                <div className="max-h-48 overflow-y-auto space-y-1.5 pr-1">
+                                  {list.map((tpl, idx) => {
+                                    const picked = (sec.value || "").includes(tpl);
+                                    return (
+                                      <button
+                                        key={idx}
+                                        type="button"
+                                        onClick={() => {
+                                          const cur = sec.value || "";
+                                          const nextText = cur.includes(tpl)
+                                            ? cur.replace(tpl, "").replace(/\s{2,}/g, " ").trim()
+                                            : cur ? `${cur} ${tpl}` : tpl;
+                                          sec.setter(nextText);
+                                        }}
+                                        className={`w-full p-2.5 rounded-xl text-left text-xs leading-relaxed border flex items-start gap-2 transition ${
+                                          picked
+                                            ? "bg-blue-600/25 border-blue-400 font-medium"
+                                            : dark ? "bg-white/5 border-white/10 hover:bg-white/10" : "bg-white border-slate-200 hover:bg-slate-100"
+                                        }`}
+                                      >
+                                        <span className={`w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5 ${picked ? "bg-blue-500 text-white" : "bg-white/15"}`}>
+                                          {picked ? "✓" : ""}
+                                        </span>
+                                        <span>{tpl}</span>
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                                <div className="flex justify-end pt-1">
+                                  <button
+                                    type="button"
+                                    onClick={() => setActiveFinalPicker(null)}
+                                    className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow"
+                                  >
+                                    ✓ Təsdiqlə (OK)
+                                  </button>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={saving}
+                      className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-sm shadow-xl shadow-blue-600/30 active:scale-[0.99] transition"
+                    >
+                      {saving ? "Yadda saxlanılır..." : editingId ? "Dəyişiklikləri Yadda Saxla" : "Müşahidəni Yadda Saxla"}
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              {/* =========================================================
+                  TAB 3: BÜTÜN DİNLƏMƏLƏR (ARXİV)
+                 ========================================================= */}
+              {tab === "list" && (
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h2 className="text-lg font-bold">Dərs Dinləmə Arxivi</h2>
+                    <div className="flex flex-wrap gap-2 items-center">
+                      <input
+                        type="text"
+                        placeholder="🔍 Müəllim, fənn, sinif axtar..."
+                        value={archiveSearch}
+                        onChange={(e) => setArchiveSearch(e.target.value)}
+                        className={`px-3 py-2 rounded-xl text-xs outline-none border min-w-[180px] ${dark ? "bg-white/10 border-white/15 text-white" : "bg-white border-slate-300"}`}
+                      />
+                      {user.role === "rts_mudir" && (
+                        <select
+                          value={selectedSchoolFilter}
+                          onChange={(e) => setSelectedSchoolFilter(e.target.value)}
+                          className={`px-3 py-2 rounded-xl text-xs outline-none border ${dark ? "bg-slate-900 border-white/15" : "bg-white border-slate-300"}`}
+                        >
+                          <option value="all">Bütün məktəblər (36)</option>
+                          {SCHOOLS.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+                        </select>
+                      )}
+                      <select
+                        value={monthFilter}
+                        onChange={(e) => setMonthFilter(e.target.value)}
+                        className={`px-3 py-2 rounded-xl text-xs outline-none border ${dark ? "bg-slate-900 border-white/15" : "bg-white border-slate-300"}`}
+                      >
+                        <option value="all">Bütün tarixlər</option>
+                        {availableMonths.map((m) => (
+                          <option key={m} value={m}>{formatMonthLabel(m)}</option>
+                        ))}
+                      </select>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (!visibleObservations.length) { showToast("İxrac ediləcək qeyd yoxdur."); return; }
+                          const rows = visibleObservations.map((o, idx) => {
+                            const base = {
+                              "№": idx + 1,
+                              "Tarix": o.lesson_date,
+                              "Məktəb": getSchoolName(o.school_id),
+                              "Müəllim": o.teacher_name,
+                              "Sinif": o.grade,
+                              "Fənn": o.subject,
+                              "Mövzu": o.topic,
+                              "Saat": o.lesson_hour,
+                              "Dinləyici": `${o.observer_name} (${getRoleLabel(o.observer_role)})`,
+                              "Ümumi Bal (100)": o.total_score
+                            };
+                            ARTI_CRITERIA.forEach((c) => {
+                              base[`Meyar ${c.id}`] = o.rubric_scores?.[c.id]?.score || 0;
+                            });
+                            base["Güclü tərəflər"] = o.strengths || "";
+                            base["Tövsiyələr"] = o.improvements || "";
+                            base["Növbəti diqqət"] = o.next_focus || "";
+                            return base;
+                          });
+                          exportToExcel(rows, "Ders_Dinlemeleri", `ARTI_Ders_Dinlemeleri_${monthFilter}`);
+                          showToast("Arxiv Excel-ə çıxarıldı!");
+                        }}
+                        className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition"
+                      >
+                        📊 Excel
+                      </button>
+                    </div>
+                  </div>
+
+                  {visibleObservations.length === 0 ? (
+                    <div className={`p-10 rounded-3xl text-center opacity-70 ${glassClass}`}>
+                      Seçilmiş filtr üzrə dərs dinləmə qeydi tapılmadı.
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {visibleObservations.map((obs) => (
+                        <div key={obs.id} className={`p-5 rounded-3xl flex flex-col justify-between gap-4 ${glassClass}`}>
+                          <div className="flex items-start justify-between gap-3">
+                            <div>
+                              <div className="text-[11px] font-semibold text-blue-400">{getSchoolName(obs.school_id)}</div>
+                              <div className="text-base font-bold mt-0.5">{obs.teacher_name}</div>
+                              <div className="text-xs opacity-75 mt-0.5">{obs.grade} • {obs.subject} • {obs.lesson_hour}</div>
+                              <div className="text-xs opacity-90 mt-1.5 font-medium">Mövzu: {obs.topic}</div>
+                              <div className="text-[11px] opacity-60 mt-1">
+                                Dinləyici: {obs.observer_name} ({getRoleLabel(obs.observer_role)}) • {obs.lesson_date}
+                              </div>
+                            </div>
+                            <ScoreRing score={obs.total_score} max={100} size={56} dark={dark} />
+                          </div>
+
+                          <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
+                            <button
+                              onClick={() => setViewingObs(obs)}
+                              className="btn-blue-soft flex-1 py-2 px-2 rounded-xl bg-blue-600/20 hover:bg-blue-600/35 border border-blue-400/25 text-blue-400 text-xs font-bold transition"
+                            >
+                              Bax
+                            </button>
+                            {user.role !== "rts_mudir" && (
+                              <button
+                                onClick={() => startEdit(obs)}
+                                className="btn-amber-soft flex-1 py-2 px-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/25 text-amber-400 text-xs font-bold transition"
+                              >
+                                Redaktə
+                              </button>
+                            )}
+                            <button
+                              onClick={() => exportObsToWord(obs)}
+                              className="btn-indigo-soft flex-1 py-2 px-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/35 border border-indigo-400/25 text-indigo-300 text-xs font-bold transition"
+                            >
+                              📄 Word
+                            </button>
+                            <button
+                              onClick={() => triggerPrint(obs)}
+                              className="btn-emerald-soft flex-1 py-2 px-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/25 text-emerald-400 text-xs font-bold transition"
+                            >
+                              🖨️ PDF
+                            </button>
+                            {user.role !== "rts_mudir" && (
+                              <button
+                                onClick={() => handleDelete(obs)}
+                                className="btn-red-soft py-2 px-2.5 rounded-xl bg-red-500/20 hover:bg-red-500/35 border border-red-400/25 text-red-400 text-xs font-bold transition"
+                                title="Sil"
+                              >
+                                🗑️
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </main>
+
+            {/* Detail Modal */}
+            {viewingObs && (
+              <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+                <div className={`w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl p-6 space-y-4 ${glassClass}`}>
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <div className="text-xs text-blue-400 font-semibold">{getSchoolName(viewingObs.school_id)}</div>
+                      <h3 className="text-lg font-bold">{viewingObs.teacher_name} — {viewingObs.subject} ({viewingObs.grade})</h3>
+                      <div className="text-xs opacity-70">{viewingObs.topic} • {viewingObs.lesson_date} ({viewingObs.lesson_hour})</div>
+                    </div>
+                    <button onClick={() => setViewingObs(null)} className="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-bold">✕</button>
+                  </div>
+
+                  <div className="space-y-2">
+                    {ARTI_CRITERIA.map((c) => {
+                      const item = viewingObs.rubric_scores?.[c.id] || {};
+                      return (
+                        <div key={c.id} className="card-inner p-3 rounded-2xl bg-white/[0.04] border border-white/10 flex items-start justify-between gap-3 text-xs">
+                          <div>
+                            <div className="font-semibold">{c.title}</div>
+                            {item.summaryRemark && <div className="text-emerald-300 mt-0.5">Rəy: {item.summaryRemark}</div>}
+                            {item.note && <div className="opacity-75 mt-0.5">Nümunə qeydi: {item.note}</div>}
+                          </div>
+                          <span className="px-2 py-0.5 rounded-lg bg-blue-500/20 text-blue-400 font-bold shrink-0">
+                            {item.score || 0}/4
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <div className="card-inner p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2 text-xs">
+                    <div><span className="font-bold text-emerald-400">Güclü tərəflər:</span> {viewingObs.strengths || "—"}</div>
+                    <div><span className="font-bold text-amber-400">Tövsiyələr:</span> {viewingObs.improvements || "—"}</div>
+                    <div><span className="font-bold text-blue-400">Növbəti diqqət nöqtəsi:</span> {viewingObs.next_focus || "—"}</div>
+                  </div>
+
+                  <div className="flex flex-wrap justify-end gap-2">
+                    <button onClick={() => exportObsToWord(viewingObs)} className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">
+                      📄 Word (.doc) yüklə
+                    </button>
+                    <button onClick={() => triggerPrint(viewingObs)} className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">
+                      🖨️ Rəsmi ARTİ Çap / PDF
+                    </button>
+                    <button onClick={() => setViewingObs(null)} className="btn-neutral-soft px-4 py-2 rounded-xl bg-white/15 border border-white/15 text-xs font-bold">
+                      Bağla
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
