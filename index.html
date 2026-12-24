@@ -2528,223 +2528,117 @@
             )}
 
             <div className="flex flex-1 min-h-0">
-              {/* LEFT SIDEBAR: 240px wide, #000000 Pure Black per Green Deck Spec */}
-              <aside className="hidden lg:flex w-[240px] shrink-0 bg-[#000000] flex-col justify-between fixed top-0 bottom-[84px] left-0 z-30 p-5">
-                <div className="flex flex-col min-h-0 flex-1">
-                  {/* Top Logo */}
-                  <div className="flex items-center gap-3 pb-6">
-                    <div className="w-9 h-9 rounded-full bg-[#1DB954] text-white flex items-center justify-center shrink-0">
-                      <Icon name="gauge" size={19} />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-sm font-extrabold tracking-tight text-white truncate">Babək RTŞ</div>
-                      <div className="text-[11px] text-[#A7A7A7] truncate">ARTİ Monitorinq</div>
-                    </div>
-                  </div>
+              {/* MAIN CONTENT AREA (Full-width, top navigation bar, padded 112px bottom for persistent bar) */}
+              <div className="flex-1 pb-[112px] min-w-0">
+                {/* Sticky Top Navigation Bar (#000000 Green Deck Header) */}
+                <header className="sticky top-0 z-30 bg-[#000000]/95 backdrop-blur-md border-b border-[#282828] px-4 sm:px-8 py-3.5">
+                  <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
+                    {/* Left: Brand Logo + Navigation Links */}
+                    <div className="flex items-center gap-5 flex-wrap">
+                      <div className="flex items-center gap-2.5 shrink-0">
+                        <div className="w-9 h-9 rounded-full bg-[#1DB954] text-white flex items-center justify-center shrink-0">
+                          <Icon name="gauge" size={19} />
+                        </div>
+                        <div className="leading-tight">
+                          <div className="text-sm font-extrabold tracking-tight text-white">Babək RTŞ</div>
+                          <div className="text-[11px] text-[#A7A7A7]">ARTİ Monitorinq</div>
+                        </div>
+                      </div>
 
-                  {/* Primary Navigation Links (#B3B3B3 14px weight 700, active #FFFFFF) */}
-                  <nav className="space-y-1 pb-5 border-b border-[#282828]">
-                    {isRts ? (
-                      <button
-                        onClick={() => setTab("center")}
-                        className={`w-full flex items-center gap-3.5 px-3 py-2.5 rounded-[4px] text-sm font-bold transition ${
-                          tab === "center" ? "text-white bg-[#282828]" : "text-[#B3B3B3] hover:text-white"
-                        }`}
-                      >
-                        <Icon name="home" size={20} className={tab === "center" ? "text-[#1DB954]" : ""} />
-                        <span>Rayon İcmalı</span>
-                      </button>
-                    ) : (
-                      <>
-                        <button
-                          onClick={() => setTab("overview")}
-                          className={`w-full flex items-center gap-3.5 px-3 py-2.5 rounded-[4px] text-sm font-bold transition ${
-                            tab === "overview" ? "text-white bg-[#282828]" : "text-[#B3B3B3] hover:text-white"
-                          }`}
-                        >
-                          <Icon name="home" size={20} className={tab === "overview" ? "text-[#1DB954]" : ""} />
-                          <span>Analitika Paneli</span>
-                        </button>
-                        <button
-                          onClick={() => { resetForm(); setTab("new"); }}
-                          className={`w-full flex items-center gap-3.5 px-3 py-2.5 rounded-[4px] text-sm font-bold transition ${
-                            tab === "new" ? "text-white bg-[#282828]" : "text-[#B3B3B3] hover:text-white"
-                          }`}
-                        >
-                          <Icon name="plus" size={20} className={tab === "new" ? "text-[#1DB954]" : ""} />
-                          <span>Yeni Müşahidə</span>
-                        </button>
-                      </>
-                    )}
-                    <button
-                      onClick={() => setTab("list")}
-                      className={`w-full flex items-center justify-between px-3 py-2.5 rounded-[4px] text-sm font-bold transition ${
-                        tab === "list" ? "text-white bg-[#282828]" : "text-[#B3B3B3] hover:text-white"
-                      }`}
-                    >
-                      <span className="flex items-center gap-3.5">
-                        <Icon name="folder" size={20} className={tab === "list" ? "text-[#1DB954]" : ""} />
-                        <span>Dinləmə Arxivi</span>
-                      </span>
-                      <span className="gd-mono text-xs text-[#A7A7A7]">{visibleObservations.length}</span>
-                    </button>
-                  </nav>
-
-                  {/* Scrollable Quick Section Below (Schools for RTŞ, 11 Criteria / Teachers for School) */}
-                  <div className="pt-5 flex-1 min-h-0 flex flex-col">
-                    <div className="gd-overline text-[#A7A7A7] px-2 mb-3">
-                      {isRts ? "Məktəblər (36)" : tab === "new" ? "11 ARTİ Meyarı" : "Müəllimlər"}
-                    </div>
-                    <div className="flex-1 overflow-y-auto space-y-0.5 pr-1">
-                      {isRts ? (
-                        <>
+                      <nav className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                        {isRts ? (
                           <button
-                            onClick={() => { setSelectedSchoolFilter("all"); setTab("list"); }}
-                            className={`w-full text-left px-2.5 py-2 rounded-[4px] text-xs font-medium truncate transition ${
-                              selectedSchoolFilter === "all" && tab === "list" ? "text-[#1DB954] bg-[#181818] font-bold" : "text-[#B3B3B3] hover:text-white"
-                            }`}
+                            onClick={() => setTab("center")}
+                            className={`gd-chip whitespace-nowrap font-bold flex items-center gap-1.5 ${tab === "center" ? "gd-chip-active" : ""}`}
                           >
-                            Bütün məktəblər (36)
+                            <Icon name="home" size={15} />
+                            <span>Rayon İcmalı</span>
                           </button>
-                          {SCHOOLS.map((s) => (
+                        ) : (
+                          <>
                             <button
-                              key={s.id}
-                              onClick={() => { setSelectedSchoolFilter(s.id); setTab("list"); }}
-                              className={`w-full text-left px-2.5 py-1.5 rounded-[4px] text-xs truncate transition ${
-                                selectedSchoolFilter === s.id && tab === "list" ? "text-[#1DB954] bg-[#181818] font-bold" : "text-[#A7A7A7] hover:text-white"
-                              }`}
+                              onClick={() => setTab("overview")}
+                              className={`gd-chip whitespace-nowrap font-bold flex items-center gap-1.5 ${tab === "overview" ? "gd-chip-active" : ""}`}
                             >
-                              {s.name}
+                              <Icon name="home" size={15} />
+                              <span>Analitika Paneli</span>
                             </button>
-                          ))}
-                        </>
-                      ) : tab === "new" ? (
-                        ARTI_CRITERIA.map((c) => {
-                          const sc = rubricScores[c.id]?.score || 0;
-                          return (
-                            <a
-                              key={c.id}
-                              href={`#crit-${c.id}`}
-                              className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-[4px] text-xs text-[#B3B3B3] hover:text-white hover:bg-[#181818] transition"
+                            <button
+                              onClick={() => { resetForm(); setTab("new"); }}
+                              className={`gd-chip whitespace-nowrap font-bold flex items-center gap-1.5 ${tab === "new" ? "gd-chip-active" : ""}`}
                             >
-                              <span className="truncate">{c.title}</span>
-                              <span className={`gd-mono text-[11px] font-bold shrink-0 ${sc > 0 ? "text-[#1DB954]" : "text-[#535353]"}`}>
-                                {sc ? `${sc}/4` : "—"}
-                              </span>
-                            </a>
-                          );
-                        })
-                      ) : schoolTeachers.length === 0 ? (
-                        <div className="px-2.5 text-xs text-[#535353]">Hələ müəllim qeydi yoxdur</div>
-                      ) : (
-                        schoolTeachers.map((t, i) => (
-                          <button
-                            key={i}
-                            onClick={() => { setGlobalSearch(t); setTab("list"); }}
-                            className="w-full text-left px-2.5 py-1.5 rounded-[4px] text-xs text-[#A7A7A7] hover:text-white truncate transition"
-                          >
-                            {t}
-                          </button>
-                        ))
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </aside>
-
-              {/* MAIN CONTENT AREA (offset by 240px on desktop, padded 110px bottom for persistent bar) */}
-              <div className="flex-1 lg:ml-[240px] pb-[112px] min-w-0">
-                {/* Sticky Top Bar with 48px Pill Search + Profile / Logout */}
-                <header className="sticky top-0 z-20 bg-[#121212]/95 backdrop-blur-md px-4 sm:px-8 py-4 space-y-3">
-                  <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
-                    {/* 48px Pill Search Bar (#282828, 9999px radius) */}
-                    <div className="relative flex-1 max-w-md">
-                      <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#B3B3B3]">
-                        <Icon name="search" size={18} />
-                      </span>
-                      <input
-                        type="text"
-                        placeholder={isRts ? "Məktəb, müəllim və ya fənn axtar..." : "Müəllim, fənn, sinif və ya mövzu axtar..."}
-                        value={globalSearch}
-                        onChange={(e) => setGlobalSearch(e.target.value)}
-                        className="gd-search"
-                      />
-                      {globalSearch && (
+                              <Icon name="plus" size={15} />
+                              <span>Yeni Müşahidə</span>
+                            </button>
+                          </>
+                        )}
                         <button
-                          type="button"
-                          onClick={() => setGlobalSearch("")}
-                          className="absolute right-4 top-1/2 -translate-y-1/2 text-[#B3B3B3] hover:text-white"
+                          onClick={() => setTab("list")}
+                          className={`gd-chip whitespace-nowrap font-bold flex items-center gap-1.5 ${tab === "list" ? "gd-chip-active" : ""}`}
                         >
-                          <Icon name="x" size={16} />
+                          <Icon name="folder" size={15} />
+                          <span>Dinləmə Arxivi</span>
+                          <span className="gd-mono text-[11px] opacity-75">({visibleObservations.length})</span>
                         </button>
-                      )}
+                      </nav>
                     </div>
 
-                    {/* User Pill + Install + Logout */}
-                    <div className="flex items-center gap-2.5 shrink-0">
+                    {/* Right: Search + Install + User + Logout */}
+                    <div className="flex items-center gap-2.5 flex-1 sm:flex-initial justify-end">
+                      <div className="relative flex-1 sm:w-60 lg:w-72">
+                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#B3B3B3]">
+                          <Icon name="search" size={16} />
+                        </span>
+                        <input
+                          type="text"
+                          placeholder={isRts ? "Məktəb, müəllim axtar..." : "Müəllim, fənn, sinif axtar..."}
+                          value={globalSearch}
+                          onChange={(e) => setGlobalSearch(e.target.value)}
+                          className="gd-search !h-10 !pl-10 !pr-9 !text-xs"
+                        />
+                        {globalSearch && (
+                          <button
+                            type="button"
+                            onClick={() => setGlobalSearch("")}
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#B3B3B3] hover:text-white"
+                          >
+                            <Icon name="x" size={14} />
+                          </button>
+                        )}
+                      </div>
+
                       {installPrompt && (
                         <button
                           type="button"
                           onClick={handleInstallApp}
-                          className="gd-btn-secondary !px-4 !h-9 !text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"
+                          className="gd-btn-secondary !px-3.5 !h-9 !text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shrink-0"
                         >
                           <Icon name="download" size={14} />
-                          <span className="hidden sm:inline">TƏTBİQİ YÜKLƏ</span>
+                          <span className="hidden md:inline">YÜKLƏ</span>
                         </button>
                       )}
-                      <div className="hidden sm:flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 rounded-full bg-[#181818]">
+
+                      <div className="hidden xl:flex items-center gap-2 pl-1.5 pr-3.5 py-1 rounded-full bg-[#181818] shrink-0">
                         <div className="w-7 h-7 rounded-full bg-[#282828] text-white text-xs font-bold flex items-center justify-center">
                           {(user.full_name || "İ")[0].toUpperCase()}
                         </div>
                         <div className="text-xs">
                           <div className="font-bold text-white leading-tight">{user.full_name}</div>
-                          <div className="text-[11px] text-[#A7A7A7] leading-tight">{getRoleLabel(user.role)}</div>
+                          <div className="text-[10px] text-[#A7A7A7] leading-tight">{getRoleLabel(user.role)}</div>
                         </div>
                       </div>
+
                       <button
                         onClick={() => {
                           if (user.mode === "cloud") getSupabaseClient()?.auth.signOut();
                           setUser(null);
                         }}
-                        className="gd-btn-secondary !px-4 !h-9 !text-xs flex items-center gap-1.5"
+                        className="gd-btn-secondary !px-3.5 !h-9 !text-xs flex items-center gap-1.5 shrink-0"
                       >
                         <Icon name="logout" size={14} />
                         <span>ÇIXIŞ</span>
                       </button>
                     </div>
-                  </div>
-
-                  {/* Mobile Nav Chips (visible below lg breakpoint) */}
-                  <div className="lg:hidden flex items-center gap-2 overflow-x-auto no-scrollbar pt-1">
-                    {isRts ? (
-                      <button
-                        onClick={() => setTab("center")}
-                        className={`gd-chip whitespace-nowrap font-bold ${tab === "center" ? "gd-chip-active" : ""}`}
-                      >
-                        Rayon İcmalı
-                      </button>
-                    ) : (
-                      <>
-                        <button
-                          onClick={() => setTab("overview")}
-                          className={`gd-chip whitespace-nowrap font-bold ${tab === "overview" ? "gd-chip-active" : ""}`}
-                        >
-                          Analitika
-                        </button>
-                        <button
-                          onClick={() => { resetForm(); setTab("new"); }}
-                          className={`gd-chip whitespace-nowrap font-bold ${tab === "new" ? "gd-chip-active" : ""}`}
-                        >
-                          Yeni Müşahidə
-                        </button>
-                      </>
-                    )}
-                    <button
-                      onClick={() => setTab("list")}
-                      className={`gd-chip whitespace-nowrap font-bold ${tab === "list" ? "gd-chip-active" : ""}`}
-                    >
-                      Arxiv ({visibleObservations.length})
-                    </button>
                   </div>
                 </header>
 
