@@ -1,0 +1,25 @@
+{
+  "name": "Babək RTŞ • ARTİ Dərs Müşahidəsi",
+  "short_name": "ARTİ Müşahidə",
+  "description": "Babək Rayon Təhsil Şöbəsi — 36 ümumtəhsil məktəbi üzrə elektron ARTİ dərs müşahidəsi və monitorinq sistemi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "lang": "az",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
