@@ -75,35 +75,35 @@
       background-color: #282828;
     }
 
-    /* Inputs: 40px height, #282828 bg, 4px radius, 12px h-pad, #B3B3B3 placeholder, 1px #FFF focus */
+    /* Inputs: compact 36px height, #282828 bg, 6px radius */
     .gd-input {
       width: 100%;
-      height: 40px;
+      height: 36px;
       background-color: #282828;
       border: 1px solid transparent;
-      border-radius: 4px;
-      padding: 0 12px;
-      font-size: 14px;
+      border-radius: 6px;
+      padding: 0 11px;
+      font-size: 13px;
       color: #FFFFFF;
       outline: none;
       transition: border-color 150ms ease, background-color 150ms ease;
     }
     .gd-input::placeholder {
-      color: #B3B3B3;
+      color: #8E8E93;
     }
     .gd-input:focus {
       border-color: #FFFFFF;
     }
 
-    /* Top Search Bar: 48px height, #282828 bg, 9999px pill radius */
+    /* Top Search Bar: compact 36px height, pill radius */
     .gd-search {
       width: 100%;
-      height: 48px;
+      height: 36px;
       background-color: #282828;
       border: 1px solid transparent;
       border-radius: 9999px;
-      padding: 0 42px;
-      font-size: 14px;
+      padding: 0 36px;
+      font-size: 13px;
       color: #FFFFFF;
       outline: none;
       transition: border-color 150ms ease, background-color 150ms ease;
@@ -116,54 +116,59 @@
       background-color: #2A2A2A;
     }
 
-    /* Primary Pill Button: #1DB954 fill, #FFFFFF text, 9999px pill, 14px weight 700, 0.05em uppercase, hover 1.04x #1ED760 */
+    /* Primary Pill Button: compact, crisp, comfortable */
     .gd-btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 36px;
-      padding: 0 32px;
+      gap: 6px;
+      height: 34px;
+      padding: 0 18px;
       border-radius: 9999px;
       background-color: #1DB954;
       color: #FFFFFF;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
       white-space: nowrap;
-      transition: transform 160ms ease, background-color 160ms ease;
+      transition: transform 140ms ease, background-color 140ms ease;
     }
     .gd-btn-primary:hover:not(:disabled) {
       background-color: #1ED760;
-      transform: scale(1.04);
+      transform: scale(1.02);
     }
     .gd-btn-primary:active:not(:disabled) {
-      transform: scale(1.0);
+      transform: scale(0.99);
     }
     .gd-btn-primary:disabled {
       opacity: 0.5;
       cursor: not-allowed;
     }
 
-    /* Secondary Pill Button: 1px #727272 border, transparent fill, white text */
+    /* Secondary Pill Button: compact */
     .gd-btn-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 36px;
-      padding: 0 24px;
+      gap: 6px;
+      height: 32px;
+      padding: 0 14px;
       border-radius: 9999px;
-      border: 1px solid #727272;
+      border: 1px solid #535353;
       background-color: transparent;
       color: #FFFFFF;
-      transition: transform 160ms ease, border-color 160ms ease;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform 140ms ease, border-color 140ms ease, background-color 140ms ease;
     }
     .gd-btn-secondary:hover {
       border-color: #FFFFFF;
-      transform: scale(1.04);
+      background-color: rgba(255, 255, 255, 0.06);
     }
 
-    /* Ghost Button: text-only in #B3B3B3, hover turns white */
+    /* Ghost Button */
     .gd-btn-ghost {
       color: #B3B3B3;
       background: transparent;
@@ -173,17 +178,18 @@
       color: #FFFFFF;
     }
 
-    /* Filter Chips: Pill (9999px), #282828 bg, white text; Selected: #FFFFFF bg, #000000 text */
+    /* Filter Chips: compact pill */
     .gd-chip {
       border-radius: 9999px;
       background-color: #282828;
-      color: #FFFFFF;
-      font-size: 13px;
-      padding: 5px 14px;
-      transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+      color: #D4D4D8;
+      font-size: 12px;
+      padding: 5px 12px;
+      transition: background-color 150ms ease, color 150ms ease;
     }
     .gd-chip:hover {
       background-color: #333333;
+      color: #FFFFFF;
     }
     .gd-chip-active, .gd-chip-active:hover {
       background-color: #FFFFFF !important;
@@ -191,12 +197,12 @@
       font-weight: 700;
     }
 
-    /* Track-Style Rows: 56px min-height, 16px padding, hover #282828 */
+    /* Track-Style Rows: compact 44px height */
     .gd-row {
-      min-height: 56px;
-      padding: 8px 16px;
-      border-radius: 4px;
-      transition: background-color 150ms ease;
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: background-color 140ms ease;
     }
     .gd-row:hover {
       background-color: #282828;
@@ -1091,11 +1097,11 @@
       }
 
       const W = 720;
-      const H = 228;
-      const padL = 42;
-      const padR = 18;
-      const padT = 18;
-      const padB = 34;
+      const H = 192;
+      const padL = 38;
+      const padR = 16;
+      const padT = 14;
+      const padB = 28;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
 
@@ -1140,7 +1146,7 @@
       return (
         <div className="relative w-full">
           <div
-            className="h-9 mb-3 px-3 rounded-[4px] bg-[#282828] flex items-center justify-between gap-3 text-xs"
+            className="h-8 mb-2.5 px-3 rounded-[6px] bg-[#282828] flex items-center justify-between gap-3 text-xs"
             style={{ boxShadow: activePoint ? "0 4px 12px rgba(0,0,0,0.4)" : "none" }}
           >
             {activePoint ? (
@@ -1472,8 +1478,8 @@
                       className="gd-input"
                     />
                   </div>
-                  <div className="pt-2">
-                    <button type="submit" disabled={loading} className="gd-btn-primary w-full !h-12">
+                  <div className="pt-1">
+                    <button type="submit" disabled={loading} className="gd-btn-primary w-full !h-10">
                       {loading ? "YOXLANILIR..." : "DAXİL OL"}
                     </button>
                   </div>
@@ -1508,7 +1514,7 @@
                                 key={r.id}
                                 type="button"
                                 onClick={() => setSelectedRole(r.id)}
-                                className={`gd-chip flex-1 h-[40px] text-center font-bold ${active ? "gd-chip-active" : ""}`}
+                                className={`gd-chip flex-1 h-[36px] text-center font-bold ${active ? "gd-chip-active" : ""}`}
                               >
                                 {r.label}
                               </button>
@@ -1617,8 +1623,8 @@
                     </div>
                   </div>
 
-                  <div className="pt-2">
-                    <button type="submit" disabled={loading} className="gd-btn-primary w-full !h-12">
+                  <div className="pt-1">
+                    <button type="submit" disabled={loading} className="gd-btn-primary w-full !h-10">
                       {loading ? "QEYDİYYAT APARILIR..." : "QEYDİYYATI TAMAMLA"}
                     </button>
                   </div>
@@ -2150,27 +2156,28 @@
           (isRts && dashboardData.inactiveSchools > 0 ? 1 : 0);
 
         return (
-          <div className="space-y-8">
+          <div className="space-y-5">
             {/* Page Title + Month Filter Chips */}
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <div className="gd-overline text-[#B3B3B3] mb-1">
+                  <div className="gd-overline text-[#A7A7A7]">
                     {isRts ? "Elm və Təhsil Nazirliyi • Babək RTŞ" : getRoleLabel(user.role)}
                   </div>
-                  <h1 className="text-[28px] sm:text-[32px] leading-[36px] sm:leading-[40px] font-bold tracking-[-0.02em] text-white">
+                  <h1 className="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-white mt-0.5">
                     {isRts ? "Rayon İcmalı (36 Məktəb)" : getSchoolName(user.school_id)}
                   </h1>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2">
                   {!isRts ? (
                     <button
                       type="button"
                       onClick={() => { resetForm(); setTab("new"); }}
                       className="gd-btn-primary"
                     >
-                      YENİ MÜŞAHİDƏ
+                      <Icon name="plus" size={14} />
+                      <span>YENİ MÜŞAHİDƏ</span>
                     </button>
                   ) : (
                     <button
@@ -2178,14 +2185,15 @@
                       onClick={exportRtsSummaryExcel}
                       className="gd-btn-primary"
                     >
-                      EXCEL HESABAT
+                      <Icon name="download" size={14} />
+                      <span>EXCEL HESABAT</span>
                     </button>
                   )}
                 </div>
               </div>
 
-              {/* Horizontal Scrollable Pill Filter Chips (Selected: #FFFFFF bg, #000000 text) */}
-              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              {/* Horizontal Scrollable Pill Filter Chips */}
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                 <button
                   type="button"
                   onClick={() => setMonthFilter("all")}
@@ -2206,72 +2214,72 @@
               </div>
             </div>
 
-            {/* 3 KPI Surface Cards (#181818, 8px radius, borderless) */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="gd-card gd-card-hover p-5 flex items-center justify-between gap-4">
+            {/* 3 Compact KPI Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="gd-card gd-card-hover p-4 flex items-center justify-between gap-3">
                 <div>
                   <div className="gd-overline text-[#A7A7A7]">Dinlənilən Dərslər</div>
-                  <div className="gd-mono text-[36px] font-bold text-white leading-tight mt-2">
+                  <div className="gd-mono text-2xl font-bold text-white leading-tight mt-1">
                     {dashboardData.totalLessons}
                   </div>
-                  <div className="text-xs text-[#A7A7A7] mt-1">
+                  <div className="text-[11px] text-[#A7A7A7] mt-0.5">
                     {isRts ? `${dashboardData.activeSchools} məktəbdən daxil olub` : `${schoolTeachers.length} müəllim əhatə olunub`}
                   </div>
                 </div>
-                <div className="w-12 h-12 rounded-full bg-[#1DB954] text-white flex items-center justify-center shrink-0">
-                  <Icon name="activity" size={22} />
+                <div className="w-9 h-9 rounded-full bg-[#1DB954] text-white flex items-center justify-center shrink-0">
+                  <Icon name="activity" size={18} />
                 </div>
               </div>
 
-              <div className="gd-card gd-card-hover p-5 flex items-center justify-between gap-4">
+              <div className="gd-card gd-card-hover p-4 flex items-center justify-between gap-3">
                 <div>
                   <div className="gd-overline text-[#A7A7A7]">Orta ARTİ Balı</div>
-                  <div className={`gd-mono text-[36px] font-bold leading-tight mt-2 ${scoreTextColor(dashboardData.avgAll)}`}>
-                    {dashboardData.avgAll}<span className="text-base text-[#A7A7A7] font-normal"> / 100</span>
+                  <div className={`gd-mono text-2xl font-bold leading-tight mt-1 ${scoreTextColor(dashboardData.avgAll)}`}>
+                    {dashboardData.avgAll}<span className="text-xs text-[#A7A7A7] font-normal"> / 100</span>
                   </div>
-                  <div className="text-xs text-[#A7A7A7] mt-1">
-                    {dashboardData.avgAll >= 80 ? "Yüksək keyfiyyət göstəricisi" : dashboardData.avgAll >= 65 ? "Normal keyfiyyət diapazonu" : dashboardData.avgAll > 0 ? "Metodiki dəstək tələb olunur" : "Məlumat daxil edilməyib"}
+                  <div className="text-[11px] text-[#A7A7A7] mt-0.5">
+                    {dashboardData.avgAll >= 80 ? "Yüksək keyfiyyət" : dashboardData.avgAll >= 65 ? "Normal diapazon" : dashboardData.avgAll > 0 ? "Dəstək tələb olunur" : "Məlumat yoxdur"}
                   </div>
                 </div>
-                <ScoreRing score={dashboardData.avgAll} max={100} size={56} />
+                <ScoreRing score={dashboardData.avgAll} max={100} size={46} />
               </div>
 
-              <div className="gd-card gd-card-hover p-5 flex items-center justify-between gap-4">
+              <div className="gd-card gd-card-hover p-4 flex items-center justify-between gap-3">
                 <div>
                   <div className="gd-overline text-[#A7A7A7]">
                     {isRts ? "Aktiv Məktəblər" : "Diqqət Tələb Edən"}
                   </div>
-                  <div className="gd-mono text-[36px] font-bold text-white leading-tight mt-2">
+                  <div className="gd-mono text-2xl font-bold text-white leading-tight mt-1">
                     {isRts ? (
-                      <>{dashboardData.activeSchools}<span className="text-base text-[#A7A7A7] font-normal"> / 36</span></>
+                      <>{dashboardData.activeSchools}<span className="text-xs text-[#A7A7A7] font-normal"> / 36</span></>
                     ) : (
                       <span className={dashboardData.lowScoreObs.length > 0 ? "text-[#E22134]" : "text-[#1DB954]"}>
                         {dashboardData.lowScoreObs.length}
                       </span>
                     )}
                   </div>
-                  <div className="text-xs text-[#A7A7A7] mt-1">
+                  <div className="text-[11px] text-[#A7A7A7] mt-0.5">
                     {isRts
                       ? `${dashboardData.inactiveSchools} məktəbdə qeyd yoxdur`
-                      : "65 baldan aşağı qiymətləndirilən dərs"}
+                      : "65 baldan aşağı dərs"}
                   </div>
                 </div>
-                <div className={`w-12 h-12 rounded-full flex items-center justify-center shrink-0 ${
+                <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${
                   (isRts ? dashboardData.inactiveSchools === 0 : dashboardData.lowScoreObs.length === 0)
                     ? "bg-[#282828] text-[#1DB954]"
                     : "bg-[#E22134]/20 text-[#E22134]"
                 }`}>
-                  <Icon name={isRts ? "building" : "alert"} size={20} />
+                  <Icon name={isRts ? "building" : "alert"} size={17} />
                 </div>
               </div>
             </div>
 
             {/* 8-Col Area Chart + 4-Col Alerts Section */}
-            <div className="grid grid-cols-12 gap-6">
-              <div className="col-span-12 lg:col-span-8 gd-card p-6 space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="grid grid-cols-12 gap-4">
+              <div className="col-span-12 lg:col-span-8 gd-card p-4 space-y-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h2 className="text-[20px] font-bold tracking-[-0.01em] text-white">
+                    <h2 className="text-base font-bold text-white">
                       {chartMode === "criteria" ? "11 ARTİ Meyarı üzrə Orta Bal" : "Son Dərslər üzrə Bal Dinamikası"}
                     </h2>
                     <p className="text-xs text-[#A7A7A7] mt-0.5">
@@ -2319,9 +2327,9 @@
                 </div>
               </div>
 
-              <div className="col-span-12 lg:col-span-4 gd-card p-6 flex flex-col gap-4">
+              <div className="col-span-12 lg:col-span-4 gd-card p-4 flex flex-col gap-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-[20px] font-bold tracking-[-0.01em] text-white">Diqqət Mərkəzi</h2>
+                  <h2 className="text-base font-bold text-white">Diqqət Mərkəzi</h2>
                   <span className={`gd-mono px-2.5 py-0.5 rounded-full text-xs font-bold ${
                     alertCount > 0 ? "bg-[#E22134] text-white" : "bg-[#1DB954]/20 text-[#1DB954]"
                   }`}>
@@ -2387,9 +2395,9 @@
 
             {/* Track-Style List Section (56px rows, #282828 hover, 40px 4px-radius badge) */}
             {isRts ? (
-              <div className="gd-card p-6 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-[24px] leading-[32px] font-bold tracking-[-0.01em] text-white">
+              <div className="gd-card p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="text-base font-bold text-white">
                     Məktəblər üzrə Reytinq və İcra
                   </h2>
                   <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
@@ -2452,9 +2460,9 @@
                 </div>
               </div>
             ) : (
-              <div className="gd-card p-6 space-y-4">
-                <div className="flex items-center justify-between gap-3">
-                  <h2 className="text-[24px] leading-[32px] font-bold tracking-[-0.01em] text-white">
+              <div className="gd-card p-4 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-base font-bold text-white">
                     Son Dərs Müşahidələri
                   </h2>
                   <button
@@ -2528,20 +2536,20 @@
             )}
 
             <div className="flex flex-1 min-h-0">
-              {/* MAIN CONTENT AREA (Full-width, top navigation bar, padded 112px bottom for persistent bar) */}
-              <div className="flex-1 pb-[112px] min-w-0">
-                {/* Sticky Top Navigation Bar (#000000 Green Deck Header) */}
-                <header className="sticky top-0 z-30 bg-[#000000]/95 backdrop-blur-md border-b border-[#282828] px-4 sm:px-8 py-3.5">
-                  <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
+              {/* MAIN CONTENT AREA (Clean, compact full-width layout) */}
+              <div className="flex-1 pb-12 min-w-0">
+                {/* Sticky Top Navigation Bar */}
+                <header className="sticky top-0 z-30 bg-[#000000]/95 backdrop-blur-md border-b border-[#282828] px-4 sm:px-6 py-2.5">
+                  <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
                     {/* Left: Brand Logo + Navigation Links */}
-                    <div className="flex items-center gap-5 flex-wrap">
-                      <div className="flex items-center gap-2.5 shrink-0">
-                        <div className="w-9 h-9 rounded-full bg-[#1DB954] text-white flex items-center justify-center shrink-0">
-                          <Icon name="gauge" size={19} />
+                    <div className="flex items-center gap-4 flex-wrap">
+                      <div className="flex items-center gap-2 shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-[#1DB954] text-white flex items-center justify-center shrink-0">
+                          <Icon name="gauge" size={16} />
                         </div>
                         <div className="leading-tight">
-                          <div className="text-sm font-extrabold tracking-tight text-white">Babək RTŞ</div>
-                          <div className="text-[11px] text-[#A7A7A7]">ARTİ Monitorinq</div>
+                          <div className="text-xs font-extrabold tracking-tight text-white">Babək RTŞ</div>
+                          <div className="text-[10px] text-[#A7A7A7]">ARTİ Monitorinq</div>
                         </div>
                       </div>
 
@@ -2551,7 +2559,7 @@
                             onClick={() => setTab("center")}
                             className={`gd-chip whitespace-nowrap font-bold flex items-center gap-1.5 ${tab === "center" ? "gd-chip-active" : ""}`}
                           >
-                            <Icon name="home" size={15} />
+                            <Icon name="home" size={14} />
                             <span>Rayon İcmalı</span>
                           </button>
                         ) : (
@@ -2560,14 +2568,14 @@
                               onClick={() => setTab("overview")}
                               className={`gd-chip whitespace-nowrap font-bold flex items-center gap-1.5 ${tab === "overview" ? "gd-chip-active" : ""}`}
                             >
-                              <Icon name="home" size={15} />
-                              <span>Analitika Paneli</span>
+                              <Icon name="home" size={14} />
+                              <span>Analitika</span>
                             </button>
                             <button
                               onClick={() => { resetForm(); setTab("new"); }}
                               className={`gd-chip whitespace-nowrap font-bold flex items-center gap-1.5 ${tab === "new" ? "gd-chip-active" : ""}`}
                             >
-                              <Icon name="plus" size={15} />
+                              <Icon name="plus" size={14} />
                               <span>Yeni Müşahidə</span>
                             </button>
                           </>
@@ -2576,33 +2584,33 @@
                           onClick={() => setTab("list")}
                           className={`gd-chip whitespace-nowrap font-bold flex items-center gap-1.5 ${tab === "list" ? "gd-chip-active" : ""}`}
                         >
-                          <Icon name="folder" size={15} />
-                          <span>Dinləmə Arxivi</span>
+                          <Icon name="folder" size={14} />
+                          <span>Arxiv</span>
                           <span className="gd-mono text-[11px] opacity-75">({visibleObservations.length})</span>
                         </button>
                       </nav>
                     </div>
 
                     {/* Right: Search + Install + User + Logout */}
-                    <div className="flex items-center gap-2.5 flex-1 sm:flex-initial justify-end">
-                      <div className="relative flex-1 sm:w-60 lg:w-72">
-                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#B3B3B3]">
-                          <Icon name="search" size={16} />
+                    <div className="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+                      <div className="relative flex-1 sm:w-52 lg:w-64">
+                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#B3B3B3]">
+                          <Icon name="search" size={14} />
                         </span>
                         <input
                           type="text"
-                          placeholder={isRts ? "Məktəb, müəllim axtar..." : "Müəllim, fənn, sinif axtar..."}
+                          placeholder={isRts ? "Məktəb, müəllim axtar..." : "Müəllim, fənn axtar..."}
                           value={globalSearch}
                           onChange={(e) => setGlobalSearch(e.target.value)}
-                          className="gd-search !h-10 !pl-10 !pr-9 !text-xs"
+                          className="gd-search !h-8 !pl-8 !pr-8 !text-xs"
                         />
                         {globalSearch && (
                           <button
                             type="button"
                             onClick={() => setGlobalSearch("")}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#B3B3B3] hover:text-white"
+                            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#B3B3B3] hover:text-white"
                           >
-                            <Icon name="x" size={14} />
+                            <Icon name="x" size={13} />
                           </button>
                         )}
                       </div>
@@ -2611,21 +2619,18 @@
                         <button
                           type="button"
                           onClick={handleInstallApp}
-                          className="gd-btn-secondary !px-3.5 !h-9 !text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shrink-0"
+                          className="gd-btn-secondary !px-3 !h-8 !text-[11px] uppercase tracking-wider shrink-0"
                         >
-                          <Icon name="download" size={14} />
-                          <span className="hidden md:inline">YÜKLƏ</span>
+                          <Icon name="download" size={13} />
+                          <span className="hidden md:inline">Yüklə</span>
                         </button>
                       )}
 
-                      <div className="hidden xl:flex items-center gap-2 pl-1.5 pr-3.5 py-1 rounded-full bg-[#181818] shrink-0">
-                        <div className="w-7 h-7 rounded-full bg-[#282828] text-white text-xs font-bold flex items-center justify-center">
+                      <div className="hidden lg:flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-[#181818] shrink-0">
+                        <div className="w-6 h-6 rounded-full bg-[#282828] text-white text-[11px] font-bold flex items-center justify-center">
                           {(user.full_name || "İ")[0].toUpperCase()}
                         </div>
-                        <div className="text-xs">
-                          <div className="font-bold text-white leading-tight">{user.full_name}</div>
-                          <div className="text-[10px] text-[#A7A7A7] leading-tight">{getRoleLabel(user.role)}</div>
-                        </div>
+                        <div className="text-[11px] font-bold text-white">{user.full_name}</div>
                       </div>
 
                       <button
@@ -2633,16 +2638,16 @@
                           if (user.mode === "cloud") getSupabaseClient()?.auth.signOut();
                           setUser(null);
                         }}
-                        className="gd-btn-secondary !px-3.5 !h-9 !text-xs flex items-center gap-1.5 shrink-0"
+                        className="gd-btn-secondary !px-3 !h-8 !text-[11px] shrink-0"
                       >
-                        <Icon name="logout" size={14} />
-                        <span>ÇIXIŞ</span>
+                        <Icon name="logout" size={13} />
+                        <span>Çıxış</span>
                       </button>
                     </div>
                   </div>
                 </header>
 
-                <main className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-2">
+                <main className="max-w-6xl mx-auto px-4 sm:px-6 pt-5">
                   {/* DASHBOARD */}
                   {((tab === "center" && isRts) || (tab === "overview" && !isRts)) && renderDashboard()}
 
@@ -2650,23 +2655,28 @@
                       TAB: YENİ ARTİ DƏRS MÜŞAHİDƏSİ FORMASI
                      ========================================================= */}
                   {tab === "new" && (
-                    <form onSubmit={handleSave} className="space-y-8">
-                      {/* Section Header */}
-                      <div className="flex flex-wrap items-center justify-between gap-4">
-                        <div>
-                          <div className="gd-overline text-[#B3B3B3] mb-1">{getSchoolName(user.school_id)}</div>
-                          <h1 className="text-[28px] sm:text-[32px] leading-[36px] sm:leading-[40px] font-bold tracking-[-0.02em] text-white">
-                            {editingId ? "Müşahidənin Redaktəsi" : "Yeni ARTİ Dərs Müşahidəsi"}
-                          </h1>
+                    <form onSubmit={handleSave} className="space-y-5">
+                      {/* Compact Sticky Form Header */}
+                      <div className="gd-card p-4 flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex items-center gap-3">
+                          <ScoreRing score={totalScore} max={100} size={48} />
+                          <div>
+                            <h1 className="text-lg sm:text-xl font-bold text-white leading-tight">
+                              {editingId ? "Müşahidənin Redaktəsi" : "Yeni ARTİ Dərs Müşahidəsi"}
+                            </h1>
+                            <div className="text-xs text-[#A7A7A7] mt-0.5">
+                              Tamamlandı: <span className="gd-mono text-[#1DB954] font-bold">{completedCriteriaCount}/11</span> meyar
+                            </div>
+                          </div>
                         </div>
-                        <div className="flex gap-1.5 flex-wrap">
+                        <div className="flex gap-1 flex-wrap">
                           {ARTI_CRITERIA.map((c) => {
                             const sc = rubricScores[c.id]?.score || 0;
                             return (
                               <a
                                 key={c.id}
                                 href={`#crit-${c.id}`}
-                                className={`w-8 h-8 rounded-full gd-mono text-xs font-bold flex items-center justify-center transition ${
+                                className={`w-7 h-7 rounded-full gd-mono text-[11px] font-bold flex items-center justify-center transition ${
                                   sc > 0 ? "bg-[#1DB954] text-white" : "bg-[#282828] text-[#A7A7A7] hover:text-white"
                                 }`}
                               >
@@ -2677,8 +2687,8 @@
                         </div>
                       </div>
 
-                      {/* Metadata Card */}
-                      <div className="gd-card p-6 grid grid-cols-12 gap-4">
+                      {/* Compact Metadata Card */}
+                      <div className="gd-card p-4 grid grid-cols-12 gap-3">
                         <div className="col-span-12 sm:col-span-6 lg:col-span-4">
                           <label className="text-xs font-bold text-white block mb-2">Müəllimin adı, soyadı *</label>
                           <input
@@ -2753,20 +2763,20 @@
                         {ARTI_CRITERIA.map((c) => {
                           const current = rubricScores[c.id] || { score: 0, note: "" };
                           return (
-                            <div id={`crit-${c.id}`} key={c.id} className="gd-card p-6 space-y-4 scroll-mt-28">
+                            <div id={`crit-${c.id}`} key={c.id} className="gd-card p-4 space-y-3 scroll-mt-20">
                               <div className="flex items-start justify-between gap-3">
                                 <div>
-                                  <h3 className="text-base font-bold text-white">{c.title}</h3>
-                                  <p className="text-xs text-[#A7A7A7] mt-1 leading-relaxed">{c.lookFor}</p>
+                                  <h3 className="text-sm sm:text-base font-bold text-white">{c.title}</h3>
+                                  <p className="text-xs text-[#A7A7A7] mt-0.5 leading-relaxed">{c.lookFor}</p>
                                 </div>
-                                <span className={`gd-mono px-3 py-1 rounded-full text-xs font-bold shrink-0 ${
+                                <span className={`gd-mono px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0 ${
                                   current.score >= 3 ? "bg-[#1DB954] text-white" : current.score > 0 ? "bg-[#F59B23] text-black" : "bg-[#282828] text-[#A7A7A7]"
                                 }`}>
                                   {current.score} / 4
                                 </span>
                               </div>
 
-                              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                                 {c.levels.map((desc, idx) => {
                                   const val = idx + 1;
                                   const active = current.score === val;
@@ -2775,14 +2785,14 @@
                                       type="button"
                                       key={val}
                                       onClick={() => setRubricScores((prev) => ({ ...prev, [c.id]: { ...prev[c.id], score: val } }))}
-                                      className={`p-4 rounded-[8px] text-left text-xs leading-relaxed transition ${
+                                      className={`p-3 rounded-[8px] text-left text-xs leading-relaxed transition ${
                                         active
                                           ? "bg-[#282828] ring-2 ring-[#1DB954] text-white"
                                           : "bg-[#121212] hover:bg-[#282828] text-[#B3B3B3] hover:text-white"
                                       }`}
                                     >
-                                      <div className="flex items-center gap-2.5 mb-1.5">
-                                        <span className={`w-6 h-6 rounded-full gd-mono text-xs font-bold flex items-center justify-center ${
+                                      <div className="flex items-center gap-2 mb-1">
+                                        <span className={`w-5 h-5 rounded-full gd-mono text-[11px] font-bold flex items-center justify-center ${
                                           active ? "bg-[#1DB954] text-white" : "bg-[#282828] text-white"
                                         }`}>
                                           {val}
@@ -2863,7 +2873,7 @@
                       </div>
 
                       {/* Yekun Qeydlər + Kurikulum Rəyləri */}
-                      <div className="gd-card p-6 space-y-6">
+                      <div className="gd-card p-4 sm:p-5 space-y-4">
                         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#282828]">
                           <div>
                             <h2 className="text-[22px] font-bold text-white">Müşahidənin yekun qeydləri</h2>
@@ -3125,7 +3135,7 @@
                         </div>
 
                         <div className="pt-2 flex justify-end">
-                          <button type="submit" disabled={saving} className="gd-btn-primary !h-12 !px-10">
+                          <button type="submit" disabled={saving} className="gd-btn-primary !h-10 !px-8">
                             {saving ? "YADDA SAXLANILIR..." : editingId ? "DƏYİŞİKLİKLƏRİ YADDA SAXLA" : "MÜŞAHİDƏNİ YADDA SAXLA"}
                           </button>
                         </div>
@@ -3137,11 +3147,11 @@
                       TAB: DİNLƏMƏ ARXİVİ (56px Track-Style Rows)
                      ========================================================= */}
                   {tab === "list" && (
-                    <div className="space-y-6">
-                      <div className="flex flex-wrap items-end justify-between gap-4">
+                    <div className="space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <div className="gd-overline text-[#B3B3B3] mb-1">Müşahidə Kitabxanası</div>
-                          <h1 className="text-[28px] sm:text-[32px] leading-[36px] sm:leading-[40px] font-bold tracking-[-0.02em] text-white">
+                          <div className="gd-overline text-[#A7A7A7]">Müşahidə Kitabxanası</div>
+                          <h1 className="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-white mt-0.5">
                             Dinləmə Arxivi
                           </h1>
                         </div>
@@ -3286,81 +3296,6 @@
                 </main>
               </div>
             </div>
-
-            {/* PERSISTENT BOTTOM STATUS / TELEMETRY BAR (Green Deck 84px #181818 Bar) */}
-            <footer
-              className="fixed bottom-0 left-0 right-0 h-[84px] bg-[#181818] border-t border-[#282828] z-40 px-4 sm:px-6 flex items-center justify-between gap-4"
-              style={{ boxShadow: "0 -8px 24px rgba(0,0,0,0.5)" }}
-            >
-              {/* Left: Active Context */}
-              <div className="flex items-center gap-3.5 min-w-0 w-1/3">
-                <div className="w-11 h-11 rounded-[4px] bg-[#282828] flex items-center justify-center text-[#1DB954] shrink-0">
-                  <Icon name={tab === "new" ? "edit" : "building"} size={20} />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-sm font-bold text-white truncate">
-                    {tab === "new"
-                      ? (teacherName.trim() || "Yeni ARTİ Müşahidəsi")
-                      : isRts
-                      ? "Babək RTŞ • 36 Ümumtəhsil Məktəbi"
-                      : getSchoolName(user.school_id)}
-                  </div>
-                  <div className="text-xs text-[#A7A7A7] truncate">
-                    {tab === "new"
-                      ? `${grade} • ${subject} • ${lessonDate}`
-                      : `${formatMonthLabel(monthFilter)} • ${dashboardData.totalLessons} dinləmə`}
-                  </div>
-                </div>
-              </div>
-
-              {/* Center: Live Progress / Score Meter */}
-              <div className="hidden md:flex flex-col items-center justify-center gap-1.5 w-1/3 max-w-md">
-                <div className="flex items-center justify-between w-full text-xs">
-                  <span className="text-[#A7A7A7] font-medium">
-                    {tab === "new" ? `Tamamlanma (${completedCriteriaCount}/11 meyar)` : "Orta ARTİ Keyfiyyət İndeksi"}
-                  </span>
-                  <span className="gd-mono font-bold text-[#1DB954]">
-                    {tab === "new" ? `${totalScore} / 100` : `${dashboardData.avgAll} / 100`}
-                  </span>
-                </div>
-                <div className="w-full h-1.5 rounded-full bg-[#535353] overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-[#1DB954] transition-all duration-300"
-                    style={{ width: `${tab === "new" ? Math.round((completedCriteriaCount / 11) * 100) : dashboardData.avgAll}%` }}
-                  />
-                </div>
-              </div>
-
-              {/* Right: Primary Action */}
-              <div className="flex items-center justify-end gap-3 w-auto md:w-1/3">
-                {tab === "new" ? (
-                  <button
-                    type="button"
-                    disabled={saving}
-                    onClick={handleSave}
-                    className="gd-btn-primary"
-                  >
-                    {saving ? "SAXLANILIR..." : "YADDA SAXLA"}
-                  </button>
-                ) : !isRts ? (
-                  <button
-                    type="button"
-                    onClick={() => { resetForm(); setTab("new"); }}
-                    className="gd-btn-primary"
-                  >
-                    YENİ MÜŞAHİDƏ
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={tab === "list" ? exportArchiveExcel : exportRtsSummaryExcel}
-                    className="gd-btn-primary"
-                  >
-                    EXCEL İXRAC
-                  </button>
-                )}
-              </div>
-            </footer>
 
             {/* LEVEL 3 ELEVATION DETAIL MODAL (#333333 / #282828, 8px radius, no border) */}
             {viewingObs && (
