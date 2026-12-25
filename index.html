@@ -2115,7 +2115,7 @@
 
       const gradeLevel = parseInt(grade, 10) || 5;
       const gradeSubjects = (window.SUBJECTS_BY_GRADE && window.SUBJECTS_BY_GRADE[gradeLevel]) || window.ALL_SUBJECTS || SUBJECTS;
-      const allTopicsDb = window.TOPICS_DB || TOPICS_DB;
+      const allTopicsDb = window.CURRICULUM_TOPICS_DB || TOPICS_DB;
       const suggestedTopics = allTopicsDb[`${gradeLevel}_${subject}`] || [];
       const filteredTopics = useMemo(() => {
         const q = topic.trim().toLowerCase();
@@ -3034,10 +3034,11 @@
                               {suggestedTopics.length} mövzu
                             </span>
                           </div>
-                          <div className="relative">
+                          <div className="relative z-40">
                             <input
                               type="text"
                               required
+                              autoComplete="off"
                               placeholder="Mövzu seçin və ya axtarın..."
                               value={topic}
                               onFocus={() => setTopicMenuOpen(true)}
@@ -3047,6 +3048,7 @@
                             />
                             <button
                               type="button"
+                              onMouseDown={(e) => e.preventDefault()}
                               onClick={() => setTopicMenuOpen((v) => !v)}
                               className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#A7A7A7] hover:text-white p-1"
                               title="Mövzuları göstər"
@@ -3056,17 +3058,17 @@
                           </div>
                           {topicMenuOpen && suggestedTopics.length > 0 && (
                             <>
-                              <div className="fixed inset-0 z-30" onClick={() => setTopicMenuOpen(false)} />
-                              <div className="m3-menu absolute left-0 right-0 mt-1.5 z-40 max-h-64 overflow-y-auto space-y-0.5">
-                                <div className="px-3 py-1.5 text-[11px] font-bold text-[#A7A7A7] border-b border-[#282828] flex items-center justify-between">
-                                  <span>{gradeLevel}-ci sinif • {subject}</span>
-                                  <button type="button" onClick={() => setTopicMenuOpen(false)} className="text-white">✕</button>
+                              <div className="fixed inset-0 z-30" onMouseDown={() => setTopicMenuOpen(false)} />
+                              <div className="m3-menu absolute left-0 right-0 mt-1.5 z-50 max-h-72 overflow-y-auto space-y-0.5">
+                                <div className="px-3 py-1.5 text-[11px] font-bold text-[#A7A7A7] border-b border-[#282828] flex items-center justify-between sticky top-0 bg-[#1F232A]">
+                                  <span>{gradeLevel}-ci sinif • {subject} ({suggestedTopics.length})</span>
+                                  <button type="button" onClick={() => setTopicMenuOpen(false)} className="text-white px-1">✕</button>
                                 </div>
                                 {filteredTopics.map((t, idx) => (
                                   <button
                                     key={idx}
                                     type="button"
-                                    onClick={() => { setTopic(t); setTopicMenuOpen(false); }}
+                                    onMouseDown={(e) => { e.preventDefault(); setTopic(t); setTopicMenuOpen(false); }}
                                     className={`m3-menu-item !py-2 !text-xs ${topic === t ? "m3-menu-item-active" : ""}`}
                                   >
                                     <span className="leading-snug">{idx + 1}. {t}</span>
