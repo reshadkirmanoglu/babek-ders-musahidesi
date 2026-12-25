@@ -239,6 +239,131 @@
       color: #FFFFFF;
     }
 
+    /* =====================================================================
+       LIGHT MODE (theme-light) — Crisp High-Contrast Daylight Surface
+       ===================================================================== */
+    html.theme-light,
+    html.theme-light body {
+      background-color: #F4F5F7;
+      color: #111827;
+    }
+    html.theme-light .gd-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    html.theme-light .gd-card-hover:hover {
+      background-color: #F9FAFB;
+    }
+    html.theme-light .gd-input,
+    html.theme-light .gd-search {
+      background-color: #F3F4F6;
+      color: #111827;
+      border: 1px solid #D1D5DB;
+    }
+    html.theme-light .gd-input::placeholder,
+    html.theme-light .gd-search::placeholder {
+      color: #6B7280;
+    }
+    html.theme-light .gd-input:focus,
+    html.theme-light .gd-search:focus {
+      background-color: #FFFFFF;
+      border-color: #1DB954;
+    }
+    html.theme-light .gd-chip {
+      background-color: #E5E7EB;
+      color: #374151;
+    }
+    html.theme-light .gd-chip:hover {
+      background-color: #D1D5DB;
+      color: #111827;
+    }
+    html.theme-light .gd-chip-active,
+    html.theme-light .gd-chip-active:hover {
+      background-color: #111827 !important;
+      color: #FFFFFF !important;
+    }
+    html.theme-light .gd-btn-secondary {
+      border-color: #D1D5DB;
+      color: #111827;
+    }
+    html.theme-light .gd-btn-secondary:hover {
+      background-color: #F3F4F6;
+      border-color: #9CA3AF;
+    }
+    html.theme-light .gd-btn-ghost {
+      color: #4B5563;
+    }
+    html.theme-light .gd-btn-ghost:hover {
+      color: #111827;
+    }
+    html.theme-light .gd-row:hover {
+      background-color: #F3F4F6;
+    }
+    html.theme-light .bg-\[\#121212\] {
+      background-color: #F4F5F7 !important;
+    }
+    html.theme-light .bg-\[\#181818\] {
+      background-color: #FFFFFF !important;
+    }
+    html.theme-light .bg-\[\#282828\],
+    html.theme-light .bg-\[\#282828\]\/70 {
+      background-color: #F3F4F6 !important;
+    }
+    html.theme-light .bg-\[\#333333\] {
+      background-color: #E5E7EB !important;
+    }
+    html.theme-light .bg-\[\#000000\]\/95 {
+      background-color: rgba(255, 255, 255, 0.96) !important;
+      border-color: #E5E7EB !important;
+    }
+    html.theme-light .hover\:bg-\[\#282828\]:hover {
+      background-color: #E5E7EB !important;
+    }
+    html.theme-light .hover\:bg-\[\#333333\]:hover {
+      background-color: #D1D5DB !important;
+    }
+    html.theme-light .text-white {
+      color: #111827 !important;
+    }
+    html.theme-light .hover\:text-white:hover {
+      color: #111827 !important;
+    }
+    html.theme-light .gd-btn-primary,
+    html.theme-light .gd-btn-primary *,
+    html.theme-light .bg-\[\#1DB954\],
+    html.theme-light .bg-\[\#1DB954\] *,
+    html.theme-light .bg-\[\#E22134\],
+    html.theme-light .bg-\[\#E22134\] *,
+    html.theme-light .group:hover .group-hover\:bg-\[\#1DB954\] {
+      color: #FFFFFF !important;
+    }
+    html.theme-light .text-\[\#A7A7A7\],
+    html.theme-light .text-\[\#B3B3B3\] {
+      color: #6B7280 !important;
+    }
+    html.theme-light .border-\[\#282828\],
+    html.theme-light .border-\[\#333333\] {
+      border-color: #E5E7EB !important;
+    }
+    html.theme-light select option {
+      background-color: #FFFFFF;
+      color: #111827;
+    }
+    html.theme-light svg line[stroke="#282828"],
+    html.theme-light svg circle[stroke="#282828"] {
+      stroke: #E5E7EB;
+    }
+    html.theme-light svg circle[fill="#121212"] {
+      fill: #FFFFFF;
+    }
+    html.theme-light svg text[fill="#A7A7A7"] {
+      fill: #6B7280;
+    }
+    html.theme-light svg text[fill="#FFFFFF"] {
+      fill: #111827;
+    }
+
     @media print {
       html, body { background: #ffffff !important; color: #000000 !important; }
       .no-print { display: none !important; }
@@ -1041,6 +1166,10 @@
           return <svg {...p}><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>;
         case "arrowRight":
           return <svg {...p}><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>;
+        case "sun":
+          return <svg {...p}><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>;
+        case "moon":
+          return <svg {...p}><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>;
         default:
           return null;
       }
@@ -1242,7 +1371,7 @@
     // =========================================================================
     // LOGIN & REGISTRATION SCREEN (Green Deck Dark-First Minimalist Architecture)
     // =========================================================================
-    function LoginScreen({ onLogin, isAdminRoute = false, canInstall = false, onInstall }) {
+    function LoginScreen({ onLogin, isAdminRoute = false, canInstall = false, onInstall, lightMode = false, onToggleTheme }) {
       const configured = isSupabaseConfigured();
       const [authTab, setAuthTab] = useState("login"); // login | register
       const [selectedRole, setSelectedRole] = useState(isAdminRoute ? "rts_mudir" : "direktor");
@@ -1407,7 +1536,16 @@
       };
 
       return (
-        <div className="min-h-screen bg-[#121212] text-white flex flex-col items-center justify-center p-4 sm:p-6">
+        <div className="min-h-screen bg-[#121212] text-white flex flex-col items-center justify-center p-4 sm:p-6 relative">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className="gd-btn-secondary !px-3 !h-8 !text-xs fixed top-4 right-4 z-20"
+            title={lightMode ? "Qaranlıq rejim" : "İşıqlı rejim"}
+          >
+            <Icon name={lightMode ? "moon" : "sun"} size={14} />
+            <span>{lightMode ? "Qaranlıq" : "İşıqlı"}</span>
+          </button>
           <div className={`w-full transition-all duration-200 space-y-5 ${authTab === "register" ? "max-w-[780px]" : "max-w-[460px]"}`}>
             {/* Brand Header */}
             <div className="text-center space-y-2">
@@ -1735,6 +1873,7 @@
     function App() {
       const isAdminRoute = window.location.pathname.toLowerCase().startsWith("/admin");
       const [user, setUser] = useState(null);
+      const [lightMode, setLightMode] = useState(() => localStorage.getItem("babek_theme") === "light");
       const [sessionLoading, setSessionLoading] = useState(() => isSupabaseConfigured());
       const [installPrompt, setInstallPrompt] = useState(null);
       const [observations, setObservations] = useState([]);
@@ -1775,6 +1914,13 @@
       };
 
       const availableGrades = useMemo(() => getGradesForSchool(user?.school_id), [user]);
+
+      useEffect(() => {
+        document.documentElement.classList.toggle("theme-light", lightMode);
+        localStorage.setItem("babek_theme", lightMode ? "light" : "dark");
+      }, [lightMode]);
+
+      const toggleTheme = () => setLightMode((prev) => !prev);
 
       useEffect(() => {
         if ("serviceWorker" in navigator) {
@@ -2141,7 +2287,7 @@
       }
 
       if (!user) {
-        return <LoginScreen onLogin={setUser} isAdminRoute={isAdminRoute} canInstall={!!installPrompt} onInstall={handleInstallApp} />;
+        return <LoginScreen onLogin={setUser} isAdminRoute={isAdminRoute} canInstall={!!installPrompt} onInstall={handleInstallApp} lightMode={lightMode} onToggleTheme={toggleTheme} />;
       }
 
       const currentSchoolObj = getSchoolObj(user.school_id);
@@ -2632,6 +2778,15 @@
                         </div>
                         <div className="text-[11px] font-bold text-white">{user.full_name}</div>
                       </div>
+
+                      <button
+                        type="button"
+                        onClick={toggleTheme}
+                        className="gd-btn-secondary !px-2.5 !h-8 !text-[11px] shrink-0"
+                        title={lightMode ? "Qaranlıq rejimə keç" : "İşıqlı rejimə keç"}
+                      >
+                        <Icon name={lightMode ? "moon" : "sun"} size={14} />
+                      </button>
 
                       <button
                         onClick={() => {
