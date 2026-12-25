@@ -24,22 +24,24 @@
     :root {
       --gd-primary: #1DB954;
       --gd-primary-hover: #1ED760;
+      --gd-tonal-bg: rgba(29, 185, 84, 0.14);
+      --gd-tonal-text: #4ADE80;
       --gd-secondary: #535353;
       --gd-neutral: #B3B3B3;
-      --gd-bg: #121212;
-      --gd-surface-1: #181818;
-      --gd-surface-2: #282828;
-      --gd-surface-3: #333333;
+      --gd-bg: #0F1115;
+      --gd-surface-1: #181B20;
+      --gd-surface-2: #22262E;
+      --gd-surface-3: #2A2F3A;
       --gd-text-primary: #FFFFFF;
-      --gd-text-secondary: #A7A7A7;
-      --gd-border: #282828;
+      --gd-text-secondary: #9CA3AF;
+      --gd-border: rgba(255, 255, 255, 0.07);
       --gd-warning: #F59B23;
       --gd-error: #E22134;
     }
 
     * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
     html, body {
-      background-color: #121212;
+      background-color: #0F1115;
       color: #FFFFFF;
       font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 14px;
@@ -59,48 +61,83 @@
       font-size: 11px;
       line-height: 16px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
-    /* Cards: Level 1 (#181818), 8px radius, NO border (surface elevation) */
+    /* Material 3 Bento Card: 20px radius, tonal surface #181B20, subtle outline */
     .gd-card {
-      background-color: #181818;
-      border-radius: 8px;
+      background-color: #181B20;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 20px;
     }
     .gd-card-hover {
-      transition: background-color 200ms ease;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
     }
     .gd-card-hover:hover {
-      background-color: #282828;
+      background-color: #1F232A;
+      border-color: rgba(255, 255, 255, 0.12);
     }
 
-    /* Inputs: compact 36px height, #282828 bg, 6px radius */
+    /* Material 3 Modern Dropdown Menu */
+    .m3-menu {
+      background-color: #1F232A;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+      padding: 6px;
+    }
+    .m3-menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #E5E7EB;
+      text-align: left;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .m3-menu-item:hover {
+      background-color: rgba(255, 255, 255, 0.07);
+      color: #FFFFFF;
+    }
+    .m3-menu-item-active {
+      background-color: rgba(29, 185, 84, 0.16);
+      color: #4ADE80;
+      font-weight: 700;
+    }
+
+    /* Inputs: Material 3 filled tonal */
     .gd-input {
       width: 100%;
-      height: 36px;
-      background-color: #282828;
-      border: 1px solid transparent;
-      border-radius: 6px;
-      padding: 0 11px;
+      height: 38px;
+      background-color: #22262E;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 0 12px;
       font-size: 13px;
       color: #FFFFFF;
       outline: none;
       transition: border-color 150ms ease, background-color 150ms ease;
     }
     .gd-input::placeholder {
-      color: #8E8E93;
+      color: #8E95A2;
     }
     .gd-input:focus {
-      border-color: #FFFFFF;
+      border-color: #1DB954;
+      background-color: #262B34;
     }
 
-    /* Top Search Bar: compact 36px height, pill radius */
+    /* Top Search Bar: Material 3 pill */
     .gd-search {
       width: 100%;
       height: 36px;
-      background-color: #282828;
-      border: 1px solid transparent;
+      background-color: #181B20;
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 9999px;
       padding: 0 36px;
       font-size: 13px;
@@ -109,20 +146,20 @@
       transition: border-color 150ms ease, background-color 150ms ease;
     }
     .gd-search::placeholder {
-      color: #A7A7A7;
+      color: #8E95A2;
     }
     .gd-search:focus {
-      border-color: #FFFFFF;
-      background-color: #2A2A2A;
+      border-color: #1DB954;
+      background-color: #1F232A;
     }
 
-    /* Primary Pill Button: compact, crisp, comfortable */
+    /* Primary Pill Button */
     .gd-btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      height: 34px;
+      height: 36px;
       padding: 0 18px;
       border-radius: 9999px;
       background-color: #1DB954;
@@ -132,45 +169,47 @@
       letter-spacing: 0.03em;
       text-transform: uppercase;
       white-space: nowrap;
-      transition: transform 140ms ease, background-color 140ms ease;
+      transition: transform 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
     }
     .gd-btn-primary:hover:not(:disabled) {
       background-color: #1ED760;
-      transform: scale(1.02);
+      box-shadow: 0 4px 16px rgba(29, 185, 84, 0.3);
+      transform: translateY(-1px);
     }
     .gd-btn-primary:active:not(:disabled) {
-      transform: scale(0.99);
+      transform: translateY(0);
     }
     .gd-btn-primary:disabled {
       opacity: 0.5;
       cursor: not-allowed;
     }
 
-    /* Secondary Pill Button: compact */
+    /* Secondary Tonal Pill Button */
     .gd-btn-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      height: 32px;
+      height: 34px;
       padding: 0 14px;
       border-radius: 9999px;
-      border: 1px solid #535353;
-      background-color: transparent;
-      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background-color: #181B20;
+      color: #E5E7EB;
       font-size: 12px;
       font-weight: 600;
       white-space: nowrap;
-      transition: transform 140ms ease, border-color 140ms ease, background-color 140ms ease;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
     }
     .gd-btn-secondary:hover {
-      border-color: #FFFFFF;
-      background-color: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.22);
+      background-color: #22262E;
+      color: #FFFFFF;
     }
 
     /* Ghost Button */
     .gd-btn-ghost {
-      color: #B3B3B3;
+      color: #9CA3AF;
       background: transparent;
       transition: color 150ms ease;
     }
@@ -178,34 +217,34 @@
       color: #FFFFFF;
     }
 
-    /* Filter Chips: compact pill */
+    /* Material 3 Tonal Nav / Filter Chips */
     .gd-chip {
       border-radius: 9999px;
-      background-color: #282828;
-      color: #D4D4D8;
+      background-color: #1F232A;
+      color: #9CA3AF;
       font-size: 12px;
-      padding: 5px 12px;
+      padding: 6px 14px;
       transition: background-color 150ms ease, color 150ms ease;
     }
     .gd-chip:hover {
-      background-color: #333333;
+      background-color: #282D37;
       color: #FFFFFF;
     }
     .gd-chip-active, .gd-chip-active:hover {
-      background-color: #FFFFFF !important;
-      color: #000000 !important;
+      background-color: rgba(29, 185, 84, 0.16) !important;
+      color: #4ADE80 !important;
       font-weight: 700;
     }
 
-    /* Track-Style Rows: compact 44px height */
+    /* Compact Bento List Rows */
     .gd-row {
-      min-height: 44px;
-      padding: 6px 12px;
-      border-radius: 6px;
+      min-height: 46px;
+      padding: 7px 12px;
+      border-radius: 12px;
       transition: background-color 140ms ease;
     }
     .gd-row:hover {
-      background-color: #282828;
+      background-color: #22262E;
     }
 
     /* Checkboxes: 16px square, 2px radius; Unchecked 1px #727272; Checked #1DB954 fill */
@@ -280,10 +319,27 @@
     }
     html.theme-light .gd-chip-active,
     html.theme-light .gd-chip-active:hover {
-      background-color: #111827 !important;
-      color: #FFFFFF !important;
+      background-color: #DCFCE7 !important;
+      color: #15803D !important;
+    }
+    html.theme-light .m3-menu {
+      background-color: #FFFFFF;
+      border-color: #E5E7EB;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+    html.theme-light .m3-menu-item {
+      color: #374151;
+    }
+    html.theme-light .m3-menu-item:hover {
+      background-color: #F3F4F6;
+      color: #111827;
+    }
+    html.theme-light .m3-menu-item-active {
+      background-color: #DCFCE7;
+      color: #15803D;
     }
     html.theme-light .gd-btn-secondary {
+      background-color: #FFFFFF;
       border-color: #D1D5DB;
       color: #111827;
     }
@@ -1874,6 +1930,8 @@
       const isAdminRoute = window.location.pathname.toLowerCase().startsWith("/admin");
       const [user, setUser] = useState(null);
       const [lightMode, setLightMode] = useState(() => localStorage.getItem("babek_theme") === "light");
+      const [userMenuOpen, setUserMenuOpen] = useState(false);
+      const [monthMenuOpen, setMonthMenuOpen] = useState(false);
       const [sessionLoading, setSessionLoading] = useState(() => isSupabaseConfigured());
       const [installPrompt, setInstallPrompt] = useState(null);
       const [observations, setObservations] = useState([]);
@@ -2302,25 +2360,64 @@
           (isRts && dashboardData.inactiveSchools > 0 ? 1 : 0);
 
         return (
-          <div className="space-y-5">
-            {/* Page Title + Month Filter Chips */}
-            <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-4">
+            {/* BENTO ROW 1: 12-Col Bento Grid (Hero 5 + KPI 2 + KPI 3 + KPI 2) */}
+            <div className="grid grid-cols-12 gap-4">
+              {/* Hero Bento Tile (5 cols) */}
+              <div className="col-span-12 lg:col-span-5 gd-card p-5 flex flex-col justify-between gap-4">
                 <div>
-                  <div className="gd-overline text-[#A7A7A7]">
+                  <div className="gd-overline text-[#4ADE80]">
                     {isRts ? "Elm və Təhsil Nazirliyi • Babək RTŞ" : getRoleLabel(user.role)}
                   </div>
-                  <h1 className="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-white mt-0.5">
+                  <h1 className="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-white mt-1 leading-snug">
                     {isRts ? "Rayon İcmalı (36 Məktəb)" : getSchoolName(user.school_id)}
                   </h1>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
+                  {/* Modern Month Dropdown Menu */}
+                  <div className="relative">
+                    <button
+                      type="button"
+                      onClick={() => setMonthMenuOpen((v) => !v)}
+                      className="gd-btn-secondary !h-9 !px-3.5"
+                    >
+                      <span>{formatMonthLabel(monthFilter)}</span>
+                      <Icon name="chevronDown" size={14} className={monthMenuOpen ? "rotate-180 transition" : "transition"} />
+                    </button>
+                    {monthMenuOpen && (
+                      <>
+                        <div className="fixed inset-0 z-30" onClick={() => setMonthMenuOpen(false)} />
+                        <div className="m3-menu absolute left-0 mt-2 w-48 z-40 max-h-64 overflow-y-auto">
+                          <button
+                            type="button"
+                            onClick={() => { setMonthFilter("all"); setMonthMenuOpen(false); }}
+                            className={`m3-menu-item ${monthFilter === "all" ? "m3-menu-item-active" : ""}`}
+                          >
+                            <span>Bütün tarixlər</span>
+                            {monthFilter === "all" && <Icon name="check" size={14} />}
+                          </button>
+                          {availableMonths.map((m) => (
+                            <button
+                              key={m}
+                              type="button"
+                              onClick={() => { setMonthFilter(m); setMonthMenuOpen(false); }}
+                              className={`m3-menu-item ${monthFilter === m ? "m3-menu-item-active" : ""}`}
+                            >
+                              <span>{formatMonthLabel(m)}</span>
+                              {monthFilter === m && <Icon name="check" size={14} />}
+                            </button>
+                          ))}
+                        </div>
+                      </>
+                    )}
+                  </div>
+
                   {!isRts ? (
                     <button
                       type="button"
                       onClick={() => { resetForm(); setTab("new"); }}
-                      className="gd-btn-primary"
+                      className="gd-btn-primary !h-9"
                     >
                       <Icon name="plus" size={14} />
                       <span>YENİ DƏRS DİNLƏMƏ</span>
@@ -2329,7 +2426,7 @@
                     <button
                       type="button"
                       onClick={exportRtsSummaryExcel}
-                      className="gd-btn-primary"
+                      className="gd-btn-primary !h-9"
                     >
                       <Icon name="download" size={14} />
                       <span>EXCEL HESABAT</span>
@@ -2338,91 +2435,68 @@
                 </div>
               </div>
 
-              {/* Horizontal Scrollable Pill Filter Chips */}
-              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                <button
-                  type="button"
-                  onClick={() => setMonthFilter("all")}
-                  className={`gd-chip whitespace-nowrap ${monthFilter === "all" ? "gd-chip-active" : ""}`}
-                >
-                  Bütün tarixlər
-                </button>
-                {availableMonths.map((m) => (
-                  <button
-                    key={m}
-                    type="button"
-                    onClick={() => setMonthFilter(m)}
-                    className={`gd-chip whitespace-nowrap ${monthFilter === m ? "gd-chip-active" : ""}`}
-                  >
-                    {formatMonthLabel(m)}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* 3 Compact KPI Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="gd-card gd-card-hover p-4 flex items-center justify-between gap-3">
-                <div>
-                  <div className="gd-overline text-[#A7A7A7]">Dinlənilən Dərslər</div>
-                  <div className="gd-mono text-2xl font-bold text-white leading-tight mt-1">
-                    {dashboardData.totalLessons}
-                  </div>
-                  <div className="text-[11px] text-[#A7A7A7] mt-0.5">
-                    {isRts ? `${dashboardData.activeSchools} məktəbdən daxil olub` : `${schoolTeachers.length} müəllim əhatə olunub`}
-                  </div>
+              {/* KPI Bento Tile 1 (2 cols) */}
+              <div className="col-span-6 sm:col-span-4 lg:col-span-2 gd-card gd-card-hover p-4 flex flex-col justify-between">
+                <div className="flex items-center justify-between">
+                  <span className="gd-overline text-[#A7A7A7]">Dərslər</span>
+                  <span className="w-7 h-7 rounded-full bg-[#1DB954]/15 text-[#1DB954] flex items-center justify-center">
+                    <Icon name="activity" size={14} />
+                  </span>
                 </div>
-                <div className="w-9 h-9 rounded-full bg-[#1DB954] text-white flex items-center justify-center shrink-0">
-                  <Icon name="activity" size={18} />
+                <div className="mt-3">
+                  <div className="gd-mono text-3xl font-bold text-white leading-none">{dashboardData.totalLessons}</div>
+                  <div className="text-[11px] text-[#A7A7A7] mt-1.5 truncate">
+                    {isRts ? `${dashboardData.activeSchools} məktəb` : `${schoolTeachers.length} müəllim`}
+                  </div>
                 </div>
               </div>
 
-              <div className="gd-card gd-card-hover p-4 flex items-center justify-between gap-3">
-                <div>
+              {/* KPI Bento Tile 2 (3 cols) */}
+              <div className="col-span-6 sm:col-span-4 lg:col-span-3 gd-card gd-card-hover p-4 flex items-center justify-between gap-3">
+                <div className="min-w-0">
                   <div className="gd-overline text-[#A7A7A7]">Orta ARTİ Balı</div>
-                  <div className={`gd-mono text-2xl font-bold leading-tight mt-1 ${scoreTextColor(dashboardData.avgAll)}`}>
-                    {dashboardData.avgAll}<span className="text-xs text-[#A7A7A7] font-normal"> / 100</span>
+                  <div className={`gd-mono text-3xl font-bold leading-none mt-2 ${scoreTextColor(dashboardData.avgAll)}`}>
+                    {dashboardData.avgAll}<span className="text-xs text-[#A7A7A7] font-normal">/100</span>
                   </div>
-                  <div className="text-[11px] text-[#A7A7A7] mt-0.5">
-                    {dashboardData.avgAll >= 80 ? "Yüksək keyfiyyət" : dashboardData.avgAll >= 65 ? "Normal diapazon" : dashboardData.avgAll > 0 ? "Dəstək tələb olunur" : "Məlumat yoxdur"}
+                  <div className="text-[11px] text-[#A7A7A7] mt-1.5 truncate">
+                    {dashboardData.avgAll >= 80 ? "Yüksək keyfiyyət" : dashboardData.avgAll >= 65 ? "Normal diapazon" : dashboardData.avgAll > 0 ? "Dəstək lazımdır" : "Məlumat yoxdur"}
                   </div>
                 </div>
-                <ScoreRing score={dashboardData.avgAll} max={100} size={46} />
+                <ScoreRing score={dashboardData.avgAll} max={100} size={50} />
               </div>
 
-              <div className="gd-card gd-card-hover p-4 flex items-center justify-between gap-3">
-                <div>
-                  <div className="gd-overline text-[#A7A7A7]">
-                    {isRts ? "Aktiv Məktəblər" : "Diqqət Tələb Edən"}
-                  </div>
-                  <div className="gd-mono text-2xl font-bold text-white leading-tight mt-1">
+              {/* KPI Bento Tile 3 (2 cols) */}
+              <div className="col-span-12 sm:col-span-4 lg:col-span-2 gd-card gd-card-hover p-4 flex flex-col justify-between">
+                <div className="flex items-center justify-between">
+                  <span className="gd-overline text-[#A7A7A7]">{isRts ? "Aktiv" : "Diqqət"}</span>
+                  <span className={`w-7 h-7 rounded-full flex items-center justify-center ${
+                    (isRts ? dashboardData.inactiveSchools === 0 : dashboardData.lowScoreObs.length === 0)
+                      ? "bg-[#1DB954]/15 text-[#1DB954]"
+                      : "bg-[#E22134]/15 text-[#E22134]"
+                  }`}>
+                    <Icon name={isRts ? "building" : "alert"} size={14} />
+                  </span>
+                </div>
+                <div className="mt-3">
+                  <div className="gd-mono text-3xl font-bold text-white leading-none">
                     {isRts ? (
-                      <>{dashboardData.activeSchools}<span className="text-xs text-[#A7A7A7] font-normal"> / 36</span></>
+                      <>{dashboardData.activeSchools}<span className="text-xs text-[#A7A7A7] font-normal">/36</span></>
                     ) : (
                       <span className={dashboardData.lowScoreObs.length > 0 ? "text-[#E22134]" : "text-[#1DB954]"}>
                         {dashboardData.lowScoreObs.length}
                       </span>
                     )}
                   </div>
-                  <div className="text-[11px] text-[#A7A7A7] mt-0.5">
-                    {isRts
-                      ? `${dashboardData.inactiveSchools} məktəbdə qeyd yoxdur`
-                      : "65 baldan aşağı dərs"}
+                  <div className="text-[11px] text-[#A7A7A7] mt-1.5 truncate">
+                    {isRts ? `${dashboardData.inactiveSchools} gözləyir` : "< 65 bal dərs"}
                   </div>
-                </div>
-                <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${
-                  (isRts ? dashboardData.inactiveSchools === 0 : dashboardData.lowScoreObs.length === 0)
-                    ? "bg-[#282828] text-[#1DB954]"
-                    : "bg-[#E22134]/20 text-[#E22134]"
-                }`}>
-                  <Icon name={isRts ? "building" : "alert"} size={17} />
                 </div>
               </div>
             </div>
 
-            {/* 8-Col Area Chart + 4-Col Alerts Section */}
+            {/* BENTO ROW 2: 8-Col Area Chart + 4-Col Alerts Section */}
             <div className="grid grid-cols-12 gap-4">
-              <div className="col-span-12 lg:col-span-8 gd-card p-4 space-y-3.5">
+              <div className="col-span-12 lg:col-span-8 gd-card p-5 space-y-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h2 className="text-base font-bold text-white">
@@ -2737,7 +2811,7 @@
                       </nav>
                     </div>
 
-                    {/* Right: Search + Install + User + Logout */}
+                    {/* Right: Search + Material 3 Modern Dropdown Menu */}
                     <div className="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
                       <div className="relative flex-1 sm:w-52 lg:w-64">
                         <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#B3B3B3]">
@@ -2761,43 +2835,87 @@
                         )}
                       </div>
 
-                      {installPrompt && (
+                      {/* Material 3 User & Settings Dropdown Menu */}
+                      <div className="relative shrink-0">
                         <button
                           type="button"
-                          onClick={handleInstallApp}
-                          className="gd-btn-secondary !px-3 !h-8 !text-[11px] uppercase tracking-wider shrink-0"
+                          onClick={() => setUserMenuOpen((v) => !v)}
+                          className="gd-btn-secondary !pl-1.5 !pr-3 !h-9 flex items-center gap-2"
                         >
-                          <Icon name="download" size={13} />
-                          <span className="hidden md:inline">Yüklə</span>
+                          <span className="w-6 h-6 rounded-full bg-[#1DB954] text-white text-[11px] font-bold flex items-center justify-center">
+                            {(user.full_name || "İ")[0].toUpperCase()}
+                          </span>
+                          <span className="hidden sm:inline text-xs font-bold">{user.full_name}</span>
+                          <Icon name="chevronDown" size={14} className={userMenuOpen ? "rotate-180 transition" : "transition"} />
                         </button>
-                      )}
 
-                      <div className="hidden lg:flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-[#181818] shrink-0">
-                        <div className="w-6 h-6 rounded-full bg-[#282828] text-white text-[11px] font-bold flex items-center justify-center">
-                          {(user.full_name || "İ")[0].toUpperCase()}
-                        </div>
-                        <div className="text-[11px] font-bold text-white">{user.full_name}</div>
+                        {userMenuOpen && (
+                          <>
+                            <div className="fixed inset-0 z-40" onClick={() => setUserMenuOpen(false)} />
+                            <div className="m3-menu absolute right-0 mt-2 w-60 z-50 space-y-1">
+                              <div className="px-3 py-2.5 border-b border-[#282828] mb-1">
+                                <div className="text-xs font-bold text-white truncate">{user.full_name}</div>
+                                <div className="text-[11px] text-[#A7A7A7] truncate">
+                                  {getRoleLabel(user.role)} {!isRts ? `• ${getSchoolName(user.school_id)}` : ""}
+                                </div>
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={() => { toggleTheme(); setUserMenuOpen(false); }}
+                                className="m3-menu-item"
+                              >
+                                <span className="flex items-center gap-2.5">
+                                  <Icon name={lightMode ? "moon" : "sun"} size={15} />
+                                  <span>{lightMode ? "Qaranlıq rejim" : "İşıqlı rejim"}</span>
+                                </span>
+                                <span className="text-[10px] gd-mono opacity-60">{lightMode ? "DARK" : "LIGHT"}</span>
+                              </button>
+
+                              {installPrompt && (
+                                <button
+                                  type="button"
+                                  onClick={() => { handleInstallApp(); setUserMenuOpen(false); }}
+                                  className="m3-menu-item"
+                                >
+                                  <span className="flex items-center gap-2.5">
+                                    <Icon name="download" size={15} className="text-[#1DB954]" />
+                                    <span>Tətbiqi Yüklə (PWA)</span>
+                                  </span>
+                                </button>
+                              )}
+
+                              <button
+                                type="button"
+                                onClick={() => { isRts ? exportRtsSummaryExcel() : exportArchiveExcel(); setUserMenuOpen(false); }}
+                                className="m3-menu-item"
+                              >
+                                <span className="flex items-center gap-2.5">
+                                  <Icon name="fileText" size={15} />
+                                  <span>Excel Hesabat Yüklə</span>
+                                </span>
+                              </button>
+
+                              <div className="border-t border-[#282828] my-1 pt-1">
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setUserMenuOpen(false);
+                                    if (user.mode === "cloud") getSupabaseClient()?.auth.signOut();
+                                    setUser(null);
+                                  }}
+                                  className="m3-menu-item !text-[#E22134] hover:!bg-[#E22134]/15"
+                                >
+                                  <span className="flex items-center gap-2.5">
+                                    <Icon name="logout" size={15} />
+                                    <span>Hesabdan Çıxış</span>
+                                  </span>
+                                </button>
+                              </div>
+                            </div>
+                          </>
+                        )}
                       </div>
-
-                      <button
-                        type="button"
-                        onClick={toggleTheme}
-                        className="gd-btn-secondary !px-2.5 !h-8 !text-[11px] shrink-0"
-                        title={lightMode ? "Qaranlıq rejimə keç" : "İşıqlı rejimə keç"}
-                      >
-                        <Icon name={lightMode ? "moon" : "sun"} size={14} />
-                      </button>
-
-                      <button
-                        onClick={() => {
-                          if (user.mode === "cloud") getSupabaseClient()?.auth.signOut();
-                          setUser(null);
-                        }}
-                        className="gd-btn-secondary !px-3 !h-8 !text-[11px] shrink-0"
-                      >
-                        <Icon name="logout" size={13} />
-                        <span>Çıxış</span>
-                      </button>
                     </div>
                   </div>
                 </header>
