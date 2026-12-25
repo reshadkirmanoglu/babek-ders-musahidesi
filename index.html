@@ -17,6 +17,7 @@
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <script src="/topics-db.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -1936,6 +1937,7 @@
       const [lightMode, setLightMode] = useState(() => localStorage.getItem("babek_theme") === "light");
       const [userMenuOpen, setUserMenuOpen] = useState(false);
       const [monthMenuOpen, setMonthMenuOpen] = useState(false);
+      const [topicMenuOpen, setTopicMenuOpen] = useState(false);
       const [sessionLoading, setSessionLoading] = useState(() => isSupabaseConfigured());
       const [installPrompt, setInstallPrompt] = useState(null);
       const [observations, setObservations] = useState([]);
@@ -2112,7 +2114,22 @@
       };
 
       const gradeLevel = parseInt(grade, 10) || 5;
-      const suggestedTopics = TOPICS_DB[`${gradeLevel}_${subject}`] || [];
+      const gradeSubjects = (window.SUBJECTS_BY_GRADE && window.SUBJECTS_BY_GRADE[gradeLevel]) || window.ALL_SUBJECTS || SUBJECTS;
+      const allTopicsDb = window.TOPICS_DB || TOPICS_DB;
+      const suggestedTopics = allTopicsDb[`${gradeLevel}_${subject}`] || [];
+      const filteredTopics = useMemo(() => {
+        const q = topic.trim().toLowerCase();
+        if (!q) return suggestedTopics;
+        const matched = suggestedTopics.filter((t) => t.toLowerCase().includes(q));
+        return matched.length ? matched : suggestedTopics;
+      }, [suggestedTopics, topic]);
+
+      useEffect(() => {
+        if (!gradeSubjects.includes(subject)) {
+          setSubject(gradeSubjects[0] || "Azərbaycan dili");
+          setTopic("");
+        }
+      }, [gradeLevel]);
 
       const totalScore = useMemo(() => {
         const raw = Object.values(rubricScores).reduce((sum, item) => sum + (item.score || 0), 0);
@@ -3001,25 +3018,64 @@
                           </select>
                         </div>
                         <div className="col-span-6 sm:col-span-3 lg:col-span-2">
-                          <label className="text-xs font-bold text-white block mb-2">Fənn</label>
-                          <select value={subject} onChange={(e) => setSubject(e.target.value)} className="gd-input">
-                            {SUBJECTS.map((s) => <option key={s} value={s}>{s}</option>)}
+                          <label className="text-xs font-bold text-white block mb-2">Fənn ({gradeSubjects.length})</label>
+                          <select
+                            value={subject}
+                            onChange={(e) => { setSubject(e.target.value); setTopic(""); }}
+                            className="gd-input"
+                          >
+                            {gradeSubjects.map((s) => <option key={s} value={s}>{s}</option>)}
                           </select>
                         </div>
-                        <div className="col-span-12 lg:col-span-4">
-                          <label className="text-xs font-bold text-white block mb-2">Dərsin mövzusu *</label>
-                          <input
-                            type="text"
-                            required
-                            list="topics-datalist"
-                            placeholder="Mövzunu seçin və ya daxil edin"
-                            value={topic}
-                            onChange={(e) => setTopic(e.target.value)}
-                            className="gd-input"
-                          />
-                          <datalist id="topics-datalist">
-                            {suggestedTopics.map((t, i) => <option key={i} value={t} />)}
-                          </datalist>
+                        <div className="col-span-12 lg:col-span-4 relative">
+                          <div className="flex items-center justify-between mb-2">
+                            <label className="text-xs font-bold text-white">Dərsin mövzusu *</label>
+                            <span className="gd-mono text-[11px] text-[#4ADE80] font-semibold">
+                              {suggestedTopics.length} mövzu
+                            </span>
+                          </div>
+                          <div className="relative">
+                            <input
+                              type="text"
+                              required
+                              placeholder="Mövzu seçin və ya axtarın..."
+                              value={topic}
+                              onFocus={() => setTopicMenuOpen(true)}
+                              onClick={() => setTopicMenuOpen(true)}
+                              onChange={(e) => { setTopic(e.target.value); setTopicMenuOpen(true); }}
+                              className="gd-input !pr-9"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => setTopicMenuOpen((v) => !v)}
+                              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#A7A7A7] hover:text-white p-1"
+                              title="Mövzuları göstər"
+                            >
+                              <Icon name="chevronDown" size={15} className={topicMenuOpen ? "rotate-180 transition" : "transition"} />
+                            </button>
+                          </div>
+                          {topicMenuOpen && suggestedTopics.length > 0 && (
+                            <>
+                              <div className="fixed inset-0 z-30" onClick={() => setTopicMenuOpen(false)} />
+                              <div className="m3-menu absolute left-0 right-0 mt-1.5 z-40 max-h-64 overflow-y-auto space-y-0.5">
+                                <div className="px-3 py-1.5 text-[11px] font-bold text-[#A7A7A7] border-b border-[#282828] flex items-center justify-between">
+                                  <span>{gradeLevel}-ci sinif • {subject}</span>
+                                  <button type="button" onClick={() => setTopicMenuOpen(false)} className="text-white">✕</button>
+                                </div>
+                                {filteredTopics.map((t, idx) => (
+                                  <button
+                                    key={idx}
+                                    type="button"
+                                    onClick={() => { setTopic(t); setTopicMenuOpen(false); }}
+                                    className={`m3-menu-item !py-2 !text-xs ${topic === t ? "m3-menu-item-active" : ""}`}
+                                  >
+                                    <span className="leading-snug">{idx + 1}. {t}</span>
+                                    {topic === t && <Icon name="check" size={14} />}
+                                  </button>
+                                ))}
+                              </div>
+                            </>
+                          )}
                         </div>
                         <div className="col-span-6 sm:col-span-6 lg:col-span-3">
                           <label className="text-xs font-bold text-white block mb-2">Tarix</label>
