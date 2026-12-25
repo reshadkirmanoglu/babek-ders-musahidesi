@@ -2117,6 +2117,7 @@
       const gradeSubjects = (window.SUBJECTS_BY_GRADE && window.SUBJECTS_BY_GRADE[gradeLevel]) || window.ALL_SUBJECTS || SUBJECTS;
       const allTopicsDb = window.CURRICULUM_TOPICS_DB || TOPICS_DB;
       const suggestedTopics = allTopicsDb[`${gradeLevel}_${subject}`] || [];
+      const subjectHours = (window.SUBJECT_HOURS && window.SUBJECT_HOURS[`${gradeLevel}_${subject}`]) || null;
       const filteredTopics = useMemo(() => {
         const q = topic.trim().toLowerCase();
         if (!q) return suggestedTopics;
@@ -3031,7 +3032,7 @@
                           <div className="flex items-center justify-between mb-2">
                             <label className="text-xs font-bold text-white">Dərsin mövzusu *</label>
                             <span className="gd-mono text-[11px] text-[#4ADE80] font-semibold">
-                              {suggestedTopics.length} mövzu
+                              {subjectHours ? `${subjectHours.weekly} saat/həftə • ` : ""}{suggestedTopics.length} dərs
                             </span>
                           </div>
                           <div className="relative z-40">
