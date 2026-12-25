@@ -1938,6 +1938,8 @@
       const [userMenuOpen, setUserMenuOpen] = useState(false);
       const [monthMenuOpen, setMonthMenuOpen] = useState(false);
       const [topicMenuOpen, setTopicMenuOpen] = useState(false);
+      const [gradeMenuOpen, setGradeMenuOpen] = useState(false);
+      const [hoveredGradeNum, setHoveredGradeNum] = useState(null);
       const [sessionLoading, setSessionLoading] = useState(() => isSupabaseConfigured());
       const [installPrompt, setInstallPrompt] = useState(null);
       const [observations, setObservations] = useState([]);
@@ -3010,13 +3012,99 @@
                             {schoolTeachers.map((t, i) => <option key={i} value={t} />)}
                           </datalist>
                         </div>
-                        <div className="col-span-6 sm:col-span-3 lg:col-span-2">
+                        <div className="col-span-6 sm:col-span-3 lg:col-span-2 relative">
                           <label className="text-xs font-bold text-white block mb-2">
                             Sinif {currentSchoolObj?.type === "umumi_orta" ? "(1–9)" : "(1–11)"}
                           </label>
-                          <select value={grade} onChange={(e) => setGrade(e.target.value)} className="gd-input gd-mono">
-                            {availableGrades.map((g) => <option key={g} value={g}>{g}</option>)}
-                          </select>
+                          <div className="relative z-40">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setGradeMenuOpen((prev) => {
+                                  const next = !prev;
+                                  if (next) setHoveredGradeNum(gradeLevel);
+                                  return next;
+                                });
+                              }}
+                              className={`gd-input gd-mono flex items-center justify-between text-left font-bold cursor-pointer ${
+                                gradeMenuOpen ? "!border-[#1DB954] ring-1 ring-[#1DB954]/40" : ""
+                              }`}
+                            >
+                              <span>{grade}</span>
+                              <Icon name="chevronDown" size={15} className={`text-[#A7A7A7] transition ${gradeMenuOpen ? "rotate-180 text-[#4ADE80]" : ""}`} />
+                            </button>
+                          </div>
+
+                          {gradeMenuOpen && (() => {
+                            const maxG = currentSchoolObj?.maxGrade || 11;
+                            const gradeNums = Array.from({ length: maxG }, (_, i) => i + 1);
+                            const formatGradeGroup = (n) => {
+                              const suf = { 1: "ci", 2: "ci", 3: "cü", 4: "cü", 5: "ci", 6: "cı", 7: "ci", 8: "ci", 9: "cu", 10: "cu", 11: "ci" };
+                              return `${n}-${suf[n] || "ci"} sinif`;
+                            };
+                            const activeNum = hoveredGradeNum || gradeLevel;
+                            return (
+                              <>
+                                <div className="fixed inset-0 z-30" onMouseDown={() => setGradeMenuOpen(false)} />
+                                <div className="absolute left-0 mt-1.5 z-50 flex items-start gap-1.5">
+                                  {/* Level 1: 1-ci sinif ... 11-ci sinif */}
+                                  <div className="m3-menu w-36 sm:w-40 max-h-72 overflow-y-auto space-y-0.5">
+                                    {gradeNums.map((num) => {
+                                      const isCurrent = gradeLevel === num;
+                                      const isHovered = activeNum === num;
+                                      return (
+                                        <button
+                                          key={num}
+                                          type="button"
+                                          onMouseEnter={() => setHoveredGradeNum(num)}
+                                          onClick={() => setHoveredGradeNum(num)}
+                                          className={`m3-menu-item !py-2 !px-3 !text-xs ${
+                                            isHovered
+                                              ? "m3-menu-item-active"
+                                              : isCurrent
+                                              ? "text-[#4ADE80] font-bold"
+                                              : ""
+                                          }`}
+                                        >
+                                          <span>{formatGradeGroup(num)}</span>
+                                          <span className="text-[11px] opacity-70">›</span>
+                                        </button>
+                                      );
+                                    })}
+                                  </div>
+
+                                  {/* Level 2: A, B, C, D submenu */}
+                                  {activeNum && (
+                                    <div className="m3-menu w-24 sm:w-28 space-y-0.5">
+                                      <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#A7A7A7] border-b border-[#282828] mb-1">
+                                        {activeNum}-ci bölmə
+                                      </div>
+                                      {["A", "B", "C", "D"].map((sec) => {
+                                        const val = `${activeNum}${sec}`;
+                                        const selected = grade === val;
+                                        return (
+                                          <button
+                                            key={val}
+                                            type="button"
+                                            onClick={() => {
+                                              setGrade(val);
+                                              setGradeMenuOpen(false);
+                                            }}
+                                            className={`m3-menu-item !py-2 !px-3 !text-xs gd-mono ${
+                                              selected ? "m3-menu-item-active" : ""
+                                            }`}
+                                          >
+                                            <span className="font-bold">{val}</span>
+                                            {selected && <Icon name="check" size={14} />}
+                                          </button>
+                                        );
+                                      })}
+                                    </div>
+                                  )}
+                                </div>
+                              </>
+                            );
+                          })()}
                         </div>
                         <div className="col-span-6 sm:col-span-3 lg:col-span-2">
                           <label className="text-xs font-bold text-white block mb-2">Fənn ({gradeSubjects.length})</label>
