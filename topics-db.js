@@ -37,7 +37,7 @@ window.ALL_SUBJECTS = [
   "Fiziki tərbiyə"
 ];
 
-window.TOPICS_DB = {
+window.CURRICULUM_TOPICS_DB = {
   // ======================= 1-Cİ SİNİF =======================
   "1_Azərbaycan dili": [
     "Savada hazırlıq: Məktəb, sinif və məktəb ləvazimatları",
