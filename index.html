@@ -3046,9 +3046,9 @@
                             return (
                               <>
                                 <div className="fixed inset-0 z-30" onMouseDown={() => setGradeMenuOpen(false)} />
-                                <div className="absolute left-0 mt-1.5 z-50 flex items-start gap-1.5">
-                                  {/* Level 1: 1-ci sinif ... 11-ci sinif */}
-                                  <div className="m3-menu w-36 sm:w-40 max-h-72 overflow-y-auto space-y-0.5">
+                                <div className="m3-menu absolute left-0 right-0 mt-1.5 z-50 !p-1.5 grid grid-cols-12 gap-1">
+                                  {/* Level 1: 1–11 sinif */}
+                                  <div className="col-span-7 max-h-64 overflow-y-auto space-y-0.5 pr-0.5">
                                     {gradeNums.map((num) => {
                                       const isCurrent = gradeLevel === num;
                                       const isHovered = activeNum === num;
@@ -3058,7 +3058,7 @@
                                           type="button"
                                           onMouseEnter={() => setHoveredGradeNum(num)}
                                           onClick={() => setHoveredGradeNum(num)}
-                                          className={`m3-menu-item !py-2 !px-3 !text-xs ${
+                                          className={`m3-menu-item !py-1.5 !px-2 !text-[11px] !gap-1 ${
                                             isHovered
                                               ? "m3-menu-item-active"
                                               : isCurrent
@@ -3066,41 +3066,36 @@
                                               : ""
                                           }`}
                                         >
-                                          <span>{formatGradeGroup(num)}</span>
-                                          <span className="text-[11px] opacity-70">›</span>
+                                          <span className="truncate">{formatGradeGroup(num)}</span>
+                                          <span className="text-[10px] opacity-60 shrink-0">›</span>
                                         </button>
                                       );
                                     })}
                                   </div>
 
                                   {/* Level 2: A, B, C, D submenu */}
-                                  {activeNum && (
-                                    <div className="m3-menu w-24 sm:w-28 space-y-0.5">
-                                      <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#A7A7A7] border-b border-[#282828] mb-1">
-                                        {activeNum}-ci bölmə
-                                      </div>
-                                      {["A", "B", "C", "D"].map((sec) => {
-                                        const val = `${activeNum}${sec}`;
-                                        const selected = grade === val;
-                                        return (
-                                          <button
-                                            key={val}
-                                            type="button"
-                                            onClick={() => {
-                                              setGrade(val);
-                                              setGradeMenuOpen(false);
-                                            }}
-                                            className={`m3-menu-item !py-2 !px-3 !text-xs gd-mono ${
-                                              selected ? "m3-menu-item-active" : ""
-                                            }`}
-                                          >
-                                            <span className="font-bold">{val}</span>
-                                            {selected && <Icon name="check" size={14} />}
-                                          </button>
-                                        );
-                                      })}
-                                    </div>
-                                  )}
+                                  <div className="col-span-5 border-l border-[#282828] pl-1 space-y-0.5">
+                                    {["A", "B", "C", "D"].map((sec) => {
+                                      const val = `${activeNum}${sec}`;
+                                      const selected = grade === val;
+                                      return (
+                                        <button
+                                          key={val}
+                                          type="button"
+                                          onClick={() => {
+                                            setGrade(val);
+                                            setGradeMenuOpen(false);
+                                          }}
+                                          className={`m3-menu-item !py-1.5 !px-2 !text-[11px] !gap-1 gd-mono justify-center ${
+                                            selected ? "m3-menu-item-active" : ""
+                                          }`}
+                                        >
+                                          <span className="font-bold">{val}</span>
+                                          {selected && <Icon name="check" size={12} />}
+                                        </button>
+                                      );
+                                    })}
+                                  </div>
                                 </div>
                               </>
                             );
