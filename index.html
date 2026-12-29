@@ -17,7 +17,7 @@
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
-  <script src="/topics-db.js?v=2"></script>
+  <script src="/topics-db.js?v=3"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -2428,6 +2428,7 @@
         const core = inner.replace(/\bdili\b/g, "").trim();
         if (core.length >= 4 && s.includes(core)) return true;
         if (inner === "riyaziyyat" && s.includes("riyaz")) return true;
+        if (f.includes("gçqh") && (s.includes("gçqh") || s.includes("gcqh") || s.includes("hərbi") || s.includes("herbi") || s.includes("çağırış") || s.includes("cagiris"))) return true;
         return false;
       };
 
