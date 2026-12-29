@@ -791,7 +791,40 @@
       fill: #263B53;
     }
 
-      @media print {
+      /* TradingView Dual-Axis Chart Styles & Animation */
+    @keyframes tvDraw {
+      from { stroke-dashoffset: 1800; opacity: 0.35; }
+      to { stroke-dashoffset: 0; opacity: 1; }
+    }
+    .tv-line-anim {
+      stroke-dasharray: 1800;
+      stroke-dashoffset: 0;
+      animation: tvDraw 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .tv-chart-canvas {
+      background: rgba(14, 21, 37, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 16px;
+    }
+    html.theme-light .tv-chart-canvas {
+      background: #F4F9FF;
+      border: 1.5px solid #C8DDF0;
+    }
+    .tv-tooltip {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+      border-radius: 12px;
+      color: #F8FAFC;
+    }
+    html.theme-light .tv-tooltip {
+      background: #FFFFFF;
+      border: 1.5px solid #C8DDF0;
+      box-shadow: 0 10px 28px rgba(23, 105, 170, 0.16);
+      color: #263B53;
+    }
+
+    @media print {
       html, body { background: #ffffff !important; color: #000000 !important; }
       .no-print { display: none !important; }
       .print-only { display: block !important; }
@@ -2487,7 +2520,7 @@
       const [yearMenuOpen, setYearMenuOpen] = useState(false);
       const [monthMenuOpen, setMonthMenuOpen] = useState(false);
       const [analysisTab, setAnalysisTab] = useState("teachers"); // teachers | subjects | grades
-      const [monthlyMetric, setMonthlyMetric] = useState("count"); // count | avg
+      const [monthlyMetric, setMonthlyMetric] = useState("both"); // both | count | avg
       const [hoveredMonthIdx, setHoveredMonthIdx] = useState(null);
       const [topicMenuOpen, setTopicMenuOpen] = useState(false);
       const [subjectMenuOpen, setSubjectMenuOpen] = useState(false);
@@ -3558,21 +3591,35 @@
               </div>
             </div>
 
-            {/* ROW 3: INTERACTIVE MONTHLY DYNAMICS CHART */}
+            {/* ROW 3: TRADINGVIEW-STYLE DUAL-AXIS INTERACTIVE MONTHLY DYNAMICS CHART */}
             <div className="gd-card p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="text-base font-bold text-white flex flex-wrap items-center gap-2">
                     <span>Aylıq Dinləmə Dinamikası</span>
-                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#282828] text-[#B3B3B3] gd-mono font-semibold">
+                    <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#282828] text-[#B3B3B3] gd-mono font-semibold">
                       {academicYearFilter === "all" ? "Bütün illər" : `${academicYearFilter} tədris ili`}
                     </span>
                   </h2>
-                  <p className="text-xs text-[#A7A7A7] mt-0.5">
-                    Aya klikləyərək həmin ay üzrə filtr tətbiq edə bilərsiniz (real bazadan hesablanır)
-                  </p>
+                  <div className="flex flex-wrap items-center gap-4 mt-1 text-xs">
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#16A34A]">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#16A34A] inline-block" />
+                      Dərs dinləmə sayı (sol şkala)
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#DC2626]">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626] inline-block" />
+                      Orta ARTİ balı (sağ şkala)
+                    </span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <button
+                    type="button"
+                    onClick={() => setMonthlyMetric("both")}
+                    className={`gd-chip !py-1.5 !px-3 !text-xs ${monthlyMetric === "both" ? "gd-chip-active" : ""}`}
+                  >
+                    Hər ikisi
+                  </button>
                   <button
                     type="button"
                     onClick={() => setMonthlyMetric("count")}
@@ -3591,93 +3638,315 @@
               </div>
 
               {dashboardData.yearScopedObs.length === 0 ? (
-                <div className="py-8 text-center rounded-[12px] bg-[#181818] border border-[#282828]">
+                <div className="py-10 text-center tv-chart-canvas">
                   <div className="text-sm font-semibold text-[#A7A7A7]">
                     {academicYearFilter === "all"
                       ? "Hələ heç bir dərs dinləməsi qeydə alınmayıb."
                       : `${academicYearFilter} tədris ili üzrə aylıq məlumat yoxdur.`}
                   </div>
                 </div>
-              ) : (
-                <div className="space-y-3">
-                  {/* Hover info bar */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-[8px] bg-[#181818] border border-[#282828] text-xs">
-                    {hoveredMonthIdx !== null && dashboardData.monthlyDynamics[hoveredMonthIdx] ? (() => {
-                      const hm = dashboardData.monthlyDynamics[hoveredMonthIdx];
-                      return (
+              ) : (() => {
+                const pts = dashboardData.monthlyDynamics;
+                const W = 920;
+                const H = 265;
+                const padL = 48;
+                const padR = 48;
+                const padT = 24;
+                const padB = 38;
+                const plotW = W - padL - padR;
+                const plotH = H - padT - padB;
+
+                const rawMaxCount = Math.max(1, ...pts.map((m) => m.count));
+                const niceMaxCount = rawMaxCount <= 4 ? 4 : Math.ceil(rawMaxCount / 4) * 4;
+                const countTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => ({
+                  val: Math.round(niceMaxCount * f),
+                  y: padT + plotH - f * plotH
+                }));
+                const avgTicks = [0, 25, 50, 75, 100].map((v) => ({
+                  val: v,
+                  y: padT + plotH - (v / 100) * plotH
+                }));
+
+                const stepX = pts.length > 1 ? plotW / (pts.length - 1) : 0;
+                const coords = pts.map((m, i) => {
+                  const x = pts.length > 1 ? padL + i * stepX : padL + plotW / 2;
+                  const yCount = padT + plotH - (m.count / niceMaxCount) * plotH;
+                  const yAvg = padT + plotH - (m.avg / 100) * plotH;
+                  return { ...m, i, x, yCount, yAvg };
+                });
+
+                const makeSmoothPath = (xyList) => {
+                  if (!xyList.length) return "";
+                  if (xyList.length === 1) return `M ${xyList[0].x} ${xyList[0].y}`;
+                  let d = `M ${xyList[0].x.toFixed(1)} ${xyList[0].y.toFixed(1)}`;
+                  for (let i = 0; i < xyList.length - 1; i++) {
+                    const p0 = xyList[Math.max(0, i - 1)];
+                    const p1 = xyList[i];
+                    const p2 = xyList[i + 1];
+                    const p3 = xyList[Math.min(xyList.length - 1, i + 2)];
+                    const clampY = (val) => Math.max(padT, Math.min(padT + plotH, val));
+                    const cp1x = p1.x + (p2.x - p0.x) / 6;
+                    const cp1y = clampY(p1.y + (p2.y - p0.y) / 6);
+                    const cp2x = p2.x - (p3.x - p1.x) / 6;
+                    const cp2y = clampY(p2.y - (p3.y - p1.y) / 6);
+                    d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+                  }
+                  return d;
+                };
+
+                const countLine = makeSmoothPath(coords.map((c) => ({ x: c.x, y: c.yCount })));
+                const avgLine = makeSmoothPath(coords.map((c) => ({ x: c.x, y: c.yAvg })));
+                const countArea = coords.length > 1
+                  ? `${countLine} L ${coords[coords.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`
+                  : "";
+                const avgArea = coords.length > 1
+                  ? `${avgLine} L ${coords[coords.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`
+                  : "";
+
+                const activeIdx = hoveredMonthIdx !== null
+                  ? hoveredMonthIdx
+                  : coords.findIndex((c) => c.ym === monthFilter);
+                const activePt = activeIdx >= 0 ? coords[activeIdx] : null;
+                const showGreen = monthlyMetric === "both" || monthlyMetric === "count";
+                const showRed = monthlyMetric === "both" || monthlyMetric === "avg";
+
+                return (
+                  <div className="space-y-3">
+                    {/* TradingView Ticker HUD Bar */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-[12px] tv-chart-canvas text-xs">
+                      {activePt ? (
                         <>
-                          <span className="font-bold text-white">{hm.fullLabel}</span>
-                          <div className="flex items-center gap-4 gd-mono">
-                            <span className="text-[#4ADE80]"><b>{hm.count}</b> dərs</span>
-                            <span className="text-[#38BDF8]"><b>{hm.teachersCount}</b> müəllim</span>
-                            <span className={scoreTextColor(hm.avg)}>Orta: <b>{hm.avg}/100</b></span>
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold text-white">{activePt.fullLabel}</span>
+                            {monthFilter === activePt.ym && (
+                              <span className="px-2 py-0.5 rounded-full bg-[#DCEBFA] text-[#1769AA] text-[10px] font-bold">
+                                Seçilmiş ay
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex flex-wrap items-center gap-4 gd-mono">
+                            <span className="inline-flex items-center gap-1.5 text-[#16A34A] font-bold">
+                              <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
+                              Dinləmə: {activePt.count} dərs
+                            </span>
+                            <span className="inline-flex items-center gap-1.5 text-[#DC2626] font-bold">
+                              <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
+                              Orta bal: {activePt.avg}/100
+                            </span>
+                            <span className="text-[#A7A7A7] font-semibold">
+                              Müəllim: {activePt.teachersCount}
+                            </span>
                           </div>
                         </>
-                      );
-                    })() : (
-                      <span className="text-[#A7A7A7]">
-                        Ətraflı göstəricilər üçün ay sütununun üzərinə gəlin və ya filtrləmək üçün klikləyin
-                      </span>
-                    )}
-                  </div>
+                      ) : (
+                        <span className="text-[#A7A7A7]">
+                          Ətraflı məlumat üçün qrafik nöqtələrinin üzərinə gəlin və ya aya klikləyərək filtr tətbiq edin
+                        </span>
+                      )}
+                    </div>
 
-                  {/* Responsive interactive bar chart */}
-                  <div className="grid grid-cols-5 sm:grid-cols-10 gap-2 items-end h-44 pt-5 px-1">
-                    {dashboardData.monthlyDynamics.map((m, idx) => {
-                      const val = monthlyMetric === "count" ? m.count : m.avg;
-                      const maxRef = monthlyMetric === "count" ? maxMonthlyVal : 100;
-                      const pct = val > 0 ? Math.max(10, Math.round((val / maxRef) * 100)) : 3;
-                      const isActive = monthFilter === m.ym;
-                      const isHovered = hoveredMonthIdx === idx;
-                      return (
-                        <button
-                          key={m.ym}
-                          type="button"
-                          onMouseEnter={() => setHoveredMonthIdx(idx)}
-                          onMouseLeave={() => setHoveredMonthIdx(null)}
-                          onClick={() => {
-                            setMonthFilter((prev) => (prev === m.ym ? "all" : m.ym));
-                            setSelectedTeacher(null);
-                          }}
-                          className="flex flex-col items-center justify-end h-full gap-1.5 group focus:outline-none"
-                          title={`${m.fullLabel}: ${m.count} dərs, Orta bal ${m.avg}/100`}
-                        >
-                          <span className={`gd-mono text-[11px] font-bold transition ${
-                            val > 0
-                              ? isActive || isHovered
-                                ? "text-[#4ADE80]"
-                                : "text-white"
-                              : "text-[#535353]"
-                          }`}>
-                            {val > 0 ? val : "0"}
-                          </span>
-                          <div className="w-full max-w-[38px] h-28 rounded-[8px] bg-[#282828]/50 flex items-end overflow-hidden p-0.5">
-                            <div
-                              style={{ height: `${pct}%` }}
-                              className={`w-full rounded-[6px] transition-all duration-300 ${
-                                val === 0
-                                  ? "bg-[#333333]/60"
-                                  : isActive
-                                  ? "bg-[#1DB954] shadow-[0_0_14px_rgba(29,185,84,0.5)]"
-                                  : isHovered
-                                  ? "bg-[#4ADE80]"
-                                  : monthlyMetric === "avg" && m.avg < 65
-                                  ? "bg-[#E22134]/85"
-                                  : "bg-[#1DB954]/70 group-hover:bg-[#4ADE80]"
-                              }`}
+                    {/* Interactive Dual-Axis SVG Chart Canvas */}
+                    <div className="tv-chart-canvas p-2.5 sm:p-3.5 relative overflow-hidden">
+                      <svg
+                        viewBox={`0 0 ${W} ${H}`}
+                        className="w-full h-[230px] sm:h-[265px] select-none overflow-visible"
+                        onMouseLeave={() => setHoveredMonthIdx(null)}
+                      >
+                        <defs>
+                          <linearGradient id="tvGreenArea" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="#16A34A" stopOpacity="0.22" />
+                            <stop offset="100%" stopColor="#16A34A" stopOpacity="0.0" />
+                          </linearGradient>
+                          <linearGradient id="tvRedArea" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="#DC2626" stopOpacity="0.18" />
+                            <stop offset="100%" stopColor="#DC2626" stopOpacity="0.0" />
+                          </linearGradient>
+                        </defs>
+
+                        {/* Horizontal Grid + Left (Green) & Right (Red) Y-Axis Scales */}
+                        {countTicks.map((tk, i) => (
+                          <g key={i}>
+                            <line
+                              x1={padL}
+                              y1={tk.y}
+                              x2={W - padR}
+                              y2={tk.y}
+                              stroke={lightMode ? "#D2E3F4" : "rgba(148,163,184,0.16)"}
+                              strokeDasharray={i === 0 ? "0" : "4 4"}
+                              strokeWidth="1"
                             />
+                            <text
+                              x={padL - 10}
+                              y={tk.y + 4}
+                              textAnchor="end"
+                              fill="#16A34A"
+                              fontSize="11"
+                              fontWeight="600"
+                              className="gd-mono"
+                            >
+                              {tk.val}
+                            </text>
+                            <text
+                              x={W - padR + 10}
+                              y={avgTicks[i].y + 4}
+                              textAnchor="start"
+                              fill="#DC2626"
+                              fontSize="11"
+                              fontWeight="600"
+                              className="gd-mono"
+                            >
+                              {avgTicks[i].val}
+                            </text>
+                          </g>
+                        ))}
+
+                        {/* Vertical TradingView Crosshair on Hover/Active */}
+                        {activePt && (
+                          <line
+                            x1={activePt.x}
+                            y1={padT}
+                            x2={activePt.x}
+                            y2={padT + plotH}
+                            stroke={lightMode ? "#1769AA" : "#60A5FA"}
+                            strokeOpacity="0.55"
+                            strokeDasharray="4 3"
+                            strokeWidth="1.25"
+                          />
+                        )}
+
+                        {/* Soft Area Fills */}
+                        {countArea && (
+                          <path
+                            d={countArea}
+                            fill="url(#tvGreenArea)"
+                            style={{ opacity: showGreen ? 1 : 0.08, transition: "opacity 220ms ease" }}
+                          />
+                        )}
+                        {avgArea && (
+                          <path
+                            d={avgArea}
+                            fill="url(#tvRedArea)"
+                            style={{ opacity: showRed ? 1 : 0.08, transition: "opacity 220ms ease" }}
+                          />
+                        )}
+
+                        {/* Green Smooth Line — Monthly Lesson Count */}
+                        <path
+                          key={`g-${academicYearFilter}-${monthlyMetric}`}
+                          d={countLine}
+                          fill="none"
+                          stroke="#16A34A"
+                          strokeWidth={showGreen ? 2.8 : 1.5}
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="tv-line-anim"
+                          style={{ opacity: showGreen ? 1 : 0.2, transition: "opacity 220ms ease" }}
+                        />
+
+                        {/* Red Smooth Line — Monthly Average Score */}
+                        <path
+                          key={`r-${academicYearFilter}-${monthlyMetric}`}
+                          d={avgLine}
+                          fill="none"
+                          stroke="#DC2626"
+                          strokeWidth={showRed ? 2.8 : 1.5}
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="tv-line-anim"
+                          style={{ opacity: showRed ? 1 : 0.2, transition: "opacity 220ms ease" }}
+                        />
+
+                        {/* Interactive Month Columns, Points & X-Axis Labels */}
+                        {coords.map((pt, idx) => {
+                          const isHovered = hoveredMonthIdx === idx;
+                          const isSelected = monthFilter === pt.ym;
+                          const hitW = pts.length > 1 ? stepX : plotW;
+                          return (
+                            <g
+                              key={pt.ym}
+                              className="cursor-pointer"
+                              onMouseEnter={() => setHoveredMonthIdx(idx)}
+                              onClick={() => {
+                                setMonthFilter((prev) => (prev === pt.ym ? "all" : pt.ym));
+                                setSelectedTeacher(null);
+                              }}
+                            >
+                              {/* Invisible wide hit-column for smooth TradingView crosshair tracking */}
+                              <rect
+                                x={pt.x - hitW / 2}
+                                y={padT - 8}
+                                width={hitW}
+                                height={plotH + padB + 8}
+                                fill="transparent"
+                              />
+
+                              {/* Green Point (Count) */}
+                              <circle
+                                cx={pt.x}
+                                cy={pt.yCount}
+                                r={isHovered || isSelected ? 5.5 : 3.5}
+                                fill={lightMode ? "#FFFFFF" : "#0E1525"}
+                                stroke="#16A34A"
+                                strokeWidth={isHovered || isSelected ? 3 : 2.2}
+                                style={{ opacity: showGreen ? 1 : 0.2, transition: "all 150ms ease" }}
+                              />
+
+                              {/* Red Point (Avg Score) */}
+                              <circle
+                                cx={pt.x}
+                                cy={pt.yAvg}
+                                r={isHovered || isSelected ? 5.5 : 3.5}
+                                fill={lightMode ? "#FFFFFF" : "#0E1525"}
+                                stroke="#DC2626"
+                                strokeWidth={isHovered || isSelected ? 3 : 2.2}
+                                style={{ opacity: showRed ? 1 : 0.2, transition: "all 150ms ease" }}
+                              />
+
+                              {/* X-Axis Month Label */}
+                              <text
+                                x={pt.x}
+                                y={H - 12}
+                                textAnchor="middle"
+                                fill={isSelected || isHovered ? (lightMode ? "#1769AA" : "#60A5FA") : (lightMode ? "#52677D" : "#94A3B8")}
+                                fontSize="11.5"
+                                fontWeight={isSelected || isHovered ? "700" : "500"}
+                              >
+                                {pt.shortLabel}
+                              </text>
+                            </g>
+                          );
+                        })}
+                      </svg>
+
+                      {/* Floating TradingView Tooltip on Hover */}
+                      {hoveredMonthIdx !== null && coords[hoveredMonthIdx] && (() => {
+                        const hp = coords[hoveredMonthIdx];
+                        const leftPct = Math.min(78, Math.max(8, (hp.x / W) * 100));
+                        return (
+                          <div
+                            className="tv-tooltip pointer-events-none absolute top-3 px-3 py-2 text-[11.5px] space-y-1 z-20 min-w-[165px]"
+                            style={{ left: `${leftPct}%`, transform: "translateX(-50%)" }}
+                          >
+                            <div className="font-bold border-b border-current/10 pb-1">{hp.fullLabel}</div>
+                            <div className="flex items-center justify-between gap-3 gd-mono">
+                              <span className="text-[#16A34A] font-semibold">Dinləmə sayı:</span>
+                              <span className="font-bold">{hp.count} dərs</span>
+                            </div>
+                            <div className="flex items-center justify-between gap-3 gd-mono">
+                              <span className="text-[#DC2626] font-semibold">Orta ARTİ balı:</span>
+                              <span className="font-bold">{hp.avg} / 100</span>
+                            </div>
+                            <div className="flex items-center justify-between gap-3 gd-mono opacity-80">
+                              <span>Müəllim sayı:</span>
+                              <span className="font-semibold">{hp.teachersCount}</span>
+                            </div>
                           </div>
-                          <span className={`text-[11px] font-semibold transition ${
-                            isActive ? "text-[#4ADE80] font-bold" : "text-[#A7A7A7] group-hover:text-white"
-                          }`}>
-                            {m.shortLabel}
-                          </span>
-                        </button>
-                      );
-                    })}
+                        );
+                      })()}
+                    </div>
                   </div>
-                </div>
-              )}
+                );
+              })()}
             </div>
 
             {/* BENTO ROW 2: 8-Col Area Chart + 4-Col Alerts Section */}
