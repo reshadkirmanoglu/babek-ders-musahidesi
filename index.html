@@ -2814,27 +2814,26 @@
         () => Math.max(...data.map((d) => d.count), 0),
         [data]
       );
+      const visualMax = Math.max(maxCount, 5);
 
       const enriched = useMemo(() => {
         return data.map((item) => {
           const value = metric === "count" ? item.count : item.count > 0 ? item.avgScore : 0;
           const ratio =
             metric === "count"
-              ? maxCount > 0
-                ? item.count / maxCount
-                : 0
+              ? item.count / visualMax
               : item.count > 0 && maxScore > 0
                 ? Math.min(Math.max(item.avgScore / maxScore, 0), 1)
                 : 0;
           const tone = getMlcTone(value, ratio, metric);
           return { ...item, value, ratio, tone };
         });
-      }, [data, metric, maxCount, maxScore]);
+      }, [data, metric, visualMax, maxScore]);
 
       const fallbackKey = useMemo(() => {
         const withData = enriched.filter((d) => d.count > 0);
         if (withData.length === 0) return enriched[0]?.key ?? null;
-        return withData.reduce((best, curr) => (curr.value > best.value ? curr : best)).key;
+        return withData.reduce((best, curr) => (curr.value >= best.value ? curr : best)).key;
       }, [enriched]);
 
       const activeKey = hoveredMonth ?? selectedMonth ?? fallbackKey;
@@ -2876,7 +2875,7 @@
 
       return (
         <section
-          className={`w-full rounded-3xl p-5 sm:p-6 transition-colors ${
+          className={`w-full overflow-hidden rounded-3xl p-4 sm:p-5 transition-colors ${
             lightMode
               ? "gd-card text-[#263B53]"
               : "border border-white/10 bg-[#09090b] text-zinc-100 shadow-2xl"
@@ -2978,7 +2977,7 @@
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
             {/* Sol Qrafik Sahəsi */}
             <div
-              className={`relative flex flex-col justify-between rounded-2xl p-4 sm:p-5 lg:col-span-8 ${
+              className={`relative flex flex-col justify-between rounded-2xl p-4 min-w-0 lg:col-span-8 ${
                 lightMode
                   ? "border border-[#C8DDF0] bg-[#F7FBFF]"
                   : "border border-white/10 bg-[#111114]"
@@ -3006,8 +3005,8 @@
                 </div>
               ) : view === "matrix" ? (
                 /* 1) SEQMENT MATRİS */
-                <div className="relative pt-2 overflow-x-auto">
-                  <div className="pointer-events-none absolute inset-x-0 bottom-8 top-6 flex flex-col justify-between">
+                <div className="relative overflow-x-auto no-scrollbar">
+                  <div className="pointer-events-none absolute inset-x-0 top-8 bottom-[34px] flex flex-col justify-between">
                     {[0, 1, 2, 3].map((row) => (
                       <div
                         key={row}
@@ -3019,7 +3018,7 @@
                   </div>
 
                   <div
-                    className="relative grid gap-1.5 sm:gap-2.5 min-w-[320px]"
+                    className="relative grid gap-1 sm:gap-1.5 min-w-[300px]"
                     style={{ gridTemplateColumns: `repeat(${enriched.length}, minmax(0, 1fr))` }}
                   >
                     {enriched.map((item) => {
@@ -3038,27 +3037,19 @@
                           onMouseEnter={() => setHoveredMonth(item.key)}
                           onMouseLeave={() => setHoveredMonth(null)}
                           onClick={() => handleToggleMonth(item.key)}
-                          className={`group flex flex-col items-center rounded-xl px-1 py-2 transition-colors focus:outline-none ${
-                            isSelected
-                              ? lightMode
-                                ? "bg-[#DCEBFA] ring-1 ring-[#8CBCE6]"
-                                : "bg-white/[0.06] ring-1 ring-white/15"
-                              : lightMode
-                                ? "hover:bg-[#EAF4FF]"
-                                : "hover:bg-white/[0.03]"
-                          }`}
+                          className="group flex flex-col items-center py-2 px-0.5 transition-colors focus:outline-none"
                         >
                           <span
-                            className="mb-2 text-[11px] font-semibold tabular-nums transition-colors"
+                            className="h-4 leading-4 mb-2 text-[11px] font-semibold tabular-nums transition-colors"
                             style={{ color: item.value > 0 ? toneText : lightMode ? "#94A3B8" : "#52525b" }}
                           >
                             {item.value > 0 ? formatMlcNumber(item.value) : "0"}
                           </span>
 
-                          <div className="flex h-[176px] w-full max-w-[34px] flex-col-reverse items-center justify-start gap-1.5">
+                          <div className="flex h-[176px] w-full max-w-[30px] flex-col-reverse items-center justify-start gap-1.5">
                             {item.value <= 0 ? (
                               <span
-                                className={`mb-0.5 h-1 w-5 rounded-full transition-colors ${
+                                className={`mb-0.5 h-1 w-4 rounded-full transition-colors ${
                                   lightMode
                                     ? "bg-[#CBD5E1] group-hover:bg-[#94A3B8]"
                                     : "bg-white/10 group-hover:bg-white/25"
@@ -3067,7 +3058,7 @@
                             ) : (
                               Array.from({ length: filledCount }).map((_, segIdx) => {
                                 const isTop = segIdx === filledCount - 1;
-                                const segOpacity = 0.55 + (segIdx / Math.max(filledCount, 1)) * 0.45;
+                                const segOpacity = 0.65 + (segIdx / Math.max(filledCount, 1)) * 0.35;
                                 return (
                                   <span
                                     key={segIdx}
@@ -3077,10 +3068,14 @@
                                         ? `linear-gradient(180deg, ${item.tone.bright}, ${item.tone.fill})`
                                         : item.tone.fill,
                                       borderColor: isTop
-                                        ? `${item.tone.bright}99`
-                                        : `${item.tone.bright}40`,
+                                        ? `${item.tone.bright}aa`
+                                        : `${item.tone.bright}45`,
                                       opacity: isActive ? 1 : segOpacity,
-                                      boxShadow: isTop && isActive ? item.tone.glow : "none",
+                                      boxShadow: isTop
+                                        ? isActive
+                                          ? item.tone.glow
+                                          : `0 0 10px ${item.tone.bright}55`
+                                        : "none",
                                     }}
                                   />
                                 );
@@ -3088,19 +3083,33 @@
                             )}
                           </div>
 
-                          <span
-                            className={`mt-2.5 text-[11px] font-medium transition-colors ${
-                              isSelected || isActive
-                                ? lightMode
-                                  ? "text-[#1769AA] font-bold"
-                                  : "text-white"
-                                : lightMode
-                                  ? "text-[#52677D]"
-                                  : "text-zinc-500"
-                            }`}
-                          >
-                            {item.key}
-                          </span>
+                          <div className="mt-2.5 flex flex-col items-center">
+                            <span
+                              className={`h-5 leading-5 inline-flex items-center rounded-full px-2 text-[11px] font-medium transition-all ${
+                                isSelected
+                                  ? lightMode
+                                    ? "bg-[#DCEBFA] text-[#1769AA] font-bold ring-1 ring-[#8CBCE6]"
+                                    : "bg-white/12 text-white font-semibold ring-1 ring-white/20"
+                                  : isActive
+                                    ? lightMode
+                                      ? "bg-[#EAF4FF] text-[#1769AA] font-semibold"
+                                      : "bg-white/[0.07] text-white"
+                                    : lightMode
+                                      ? "text-[#52677D] group-hover:text-[#263B53]"
+                                      : "text-zinc-500 group-hover:text-zinc-200"
+                              }`}
+                            >
+                              {item.key}
+                            </span>
+                            <span
+                              className="mt-1 h-[2px] w-3 rounded-full transition-opacity"
+                              style={{
+                                backgroundColor: item.value > 0 ? item.tone.bright : lightMode ? "#1769AA" : "#60a5fa",
+                                opacity: isSelected ? 1 : 0,
+                                boxShadow: isSelected ? `0 0 6px ${item.value > 0 ? item.tone.bright : "#60a5fa"}` : "none",
+                              }}
+                            />
+                          </div>
                         </button>
                       );
                     })}
@@ -3295,7 +3304,7 @@
 
             {/* Sağ Panel: Canlı Seçilmiş Ay Paneli */}
             <aside
-              className={`flex flex-col justify-between rounded-2xl p-5 lg:col-span-4 ${
+              className={`flex flex-col justify-between rounded-2xl p-4 min-w-0 lg:col-span-4 ${
                 lightMode
                   ? "border border-[#C8DDF0] bg-[#F7FBFF]"
                   : "border border-white/10 bg-[#111114]"
