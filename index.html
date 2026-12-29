@@ -85,12 +85,11 @@
       border-radius: 26px;
     }
     .gd-card-hover {
-      transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
     }
     .gd-card-hover:hover {
       background: rgba(40, 40, 44, 0.78);
       border-color: rgba(255, 255, 255, 0.2);
-      transform: translateY(-1px);
     }
 
     /* Dynamic Island Floating Pill Header */
@@ -2463,7 +2462,7 @@
             {/* BENTO ROW 1: 12-Col Bento Grid (Hero 5 + KPI 2 + KPI 3 + KPI 2) */}
             <div className="grid grid-cols-12 gap-4">
               {/* Hero Bento Tile (5 cols) */}
-              <div className="col-span-12 lg:col-span-5 gd-card p-5 flex flex-col justify-between gap-4">
+              <div className={`col-span-12 lg:col-span-5 gd-card p-5 flex flex-col justify-between gap-4 relative ${monthMenuOpen ? "z-40" : "z-20"}`}>
                 <div>
                   <div className="gd-overline text-[#4ADE80]">
                     {isRts ? "Elm və Təhsil Nazirliyi • Babək RTŞ" : getRoleLabel(user.role)}
@@ -2965,7 +2964,7 @@
               {/* MAIN CONTENT AREA (Clean, compact full-width layout) */}
               <div className="flex-1 pb-12 min-w-0">
                 {/* Dynamic Island Floating Liquid Glass Navigation Bar */}
-                <div className="sticky top-3 z-30 px-3 sm:px-6 pt-3">
+                <div className="sticky top-3 z-50 px-3 sm:px-6 pt-3">
                   <header className="ios-island-nav max-w-[1440px] mx-auto px-4 sm:px-6 py-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                     {/* Left: Brand Logo + Navigation Links */}
@@ -3209,7 +3208,7 @@
                       </div>
 
                       {/* Single-Row Compact Lesson Info: Sinif + Fənn + Mövzu + Dərs saatı */}
-                      <div className="gd-card p-3.5 sm:p-4 grid grid-cols-12 gap-3 items-end">
+                      <div className={`gd-card p-3.5 sm:p-4 grid grid-cols-12 gap-3 items-end relative ${(gradeMenuOpen || topicMenuOpen) ? "z-40" : "z-20"}`}>
                         <div className="col-span-6 sm:col-span-3 lg:col-span-2 relative">
                           <label className="text-xs font-bold text-white block mb-1.5">
                             Sinif {currentSchoolObj?.type === "umumi_orta" ? "(1–9)" : "(1–11)"}
