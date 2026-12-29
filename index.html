@@ -6512,7 +6512,9 @@
                               }}
                               className={`p-3 rounded-[12px] text-left flex items-center justify-between gap-2 transition border ${
                                 isSelected
-                                  ? "bg-[#DCEBFA] border-[#1769AA] text-[#1769AA] font-bold shadow-sm"
+                                  ? lightMode
+                                    ? "bg-[#DCEBFA] border-[#1769AA] text-[#1769AA] font-bold shadow-sm"
+                                    : "bg-[#1769AA]/25 border-[#3B82F6] text-white font-bold shadow-[0_0_14px_rgba(59,130,246,0.28)]"
                                   : "criteria-level-btn"
                               }`}
                             >
