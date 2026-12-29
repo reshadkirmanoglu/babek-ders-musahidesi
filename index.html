@@ -92,14 +92,72 @@
       border-color: rgba(255, 255, 255, 0.2);
     }
 
-    /* Dynamic Island Floating Pill Header */
+    /* Dynamic Island Floating Pill Header — Single-Row Glassmorphism */
     .ios-island-nav {
-      background: rgba(20, 20, 24, 0.76);
+      background: rgba(18, 20, 28, 0.62);
       backdrop-filter: blur(36px) saturate(210%);
       -webkit-backdrop-filter: blur(36px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      border-radius: 9999px;
+    }
+
+    /* Separate Premium Glass Logo Block */
+    .nav-logo-block {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 14px 5px 6px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    /* Translucent Glass Nav Pill Tray & Rounded Buttons */
+    .nav-glass-tray {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-pill svg {
+      stroke-width: 1.65 !important;
+    }
+    .nav-pill:hover {
+      background: rgba(255, 255, 255, 0.10);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+    /* Electric Blue Luminous Glow for Active Section */
+    .nav-pill-active,
+    .nav-pill-active:hover {
+      background: linear-gradient(135deg, #007AFF 0%, #00A3FF 100%) !important;
+      border-color: rgba(120, 200, 255, 0.65) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 0 18px rgba(0, 140, 255, 0.58), 0 4px 12px rgba(0, 110, 255, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
     }
 
     /* iOS 26 Liquid Glass Dropdown Menu */
@@ -335,9 +393,34 @@
       border-color: rgba(0, 122, 255, 0.2);
     }
     html.theme-light .ios-island-nav {
-      background: rgba(255, 255, 255, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1);
+      background: rgba(255, 255, 255, 0.66);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 10px 32px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    html.theme-light .nav-logo-block {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 245, 255, 0.78) 100%);
+      border: 1px solid rgba(0, 122, 255, 0.14);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06), inset 0 1px 0 #FFFFFF;
+    }
+    html.theme-light .nav-glass-tray {
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    html.theme-light .nav-pill {
+      color: #3A3A3C;
+    }
+    html.theme-light .nav-pill:hover {
+      background: rgba(0, 122, 255, 0.08);
+      border-color: rgba(0, 122, 255, 0.14);
+      color: #007AFF;
+    }
+    html.theme-light .nav-pill-active,
+    html.theme-light .nav-pill-active:hover {
+      background: linear-gradient(135deg, #007AFF 0%, #00A3FF 100%) !important;
+      border-color: rgba(120, 200, 255, 0.7) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 0 16px rgba(0, 132, 255, 0.45), 0 4px 12px rgba(0, 122, 255, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
     }
     html.theme-light .gd-input,
     html.theme-light .gd-search {
@@ -2950,16 +3033,7 @@
                   )}
                 </div>
 
-                {!isRts ? (
-                  <button
-                    type="button"
-                    onClick={() => { resetForm(); setTab("new"); }}
-                    className="gd-btn-primary !h-9"
-                  >
-                    <Icon name="plus" size={14} />
-                    <span>YENİ DƏRS DİNLƏMƏ</span>
-                  </button>
-                ) : (
+                {isRts && (
                   <button
                     type="button"
                     onClick={exportRtsSummaryExcel}
@@ -3244,18 +3318,20 @@
                 </div>
               </div>
 
-              {/* Right 4-Col: For School -> Son Dərs Müşahidələri (beside chart for zero-scroll switching); For RTŞ -> Diqqət Mərkəzi */}
+              {/* Right 4-Col: For School -> Sürətli Müəllim Seçimi (beside chart for zero-scroll switching); For RTŞ -> Diqqət Mərkəzi */}
               {!isRts ? (
                 <div className="col-span-12 lg:col-span-4 gd-card p-4 flex flex-col gap-3">
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-base font-bold text-white">Son Dərs Müşahidələri</h2>
-                    <button
-                      type="button"
-                      onClick={() => setTab("list")}
-                      className="gd-btn-ghost text-[11px] font-bold uppercase tracking-wider shrink-0"
-                    >
-                      Hamısı ({visibleObservations.length})
-                    </button>
+                    <h2 className="text-base font-bold text-white">Müəllim üzrə Sürətli Keçid</h2>
+                    {selectedTeacher && (
+                      <button
+                        type="button"
+                        onClick={() => setSelectedTeacher(null)}
+                        className="gd-btn-ghost text-[11px] font-bold uppercase tracking-wider shrink-0"
+                      >
+                        Sıfırla
+                      </button>
+                    )}
                   </div>
 
                   {dashboardData.scopedObs.length === 0 ? (
@@ -3739,188 +3815,186 @@
             <div className="flex flex-1 min-h-0">
               {/* MAIN CONTENT AREA (Clean, compact full-width layout) */}
               <div className="flex-1 pb-12 min-w-0">
-                {/* Dynamic Island Floating Liquid Glass Navigation Bar */}
+                {/* Single-Row Glassmorphism Navigation Bar */}
                 <div className="sticky top-3 z-50 px-3 sm:px-6 pt-3">
-                  <header className="ios-island-nav max-w-[1440px] mx-auto px-4 sm:px-6 py-2.5">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                    {/* Left: Brand Logo + Navigation Links */}
-                    <div className="flex items-center gap-5 flex-wrap">
-                      <div className="flex items-center gap-2.5 shrink-0">
-                        <div className="w-9 h-9 rounded-full bg-[#1DB954] text-white flex items-center justify-center shrink-0">
-                          <Icon name="gauge" size={18} />
+                  <header className="ios-island-nav max-w-[1440px] mx-auto px-2.5 sm:px-3.5 py-2">
+                    <div className="flex items-center justify-between gap-2.5 flex-wrap lg:flex-nowrap">
+                      {/* Left: Separate Premium Glass Logo Block */}
+                      <div className="nav-logo-block shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#007AFF] to-[#00C2FF] text-white flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(0,140,255,0.45)]">
+                          <Icon name="gauge" size={16} />
                         </div>
                         <div className="leading-tight">
-                          <div className="text-sm font-extrabold tracking-tight text-white">Babək RTŞ</div>
-                          <div className="text-[11px] text-[#A7A7A7]">ARTİ Monitorinq</div>
+                          <div className="text-[13px] font-extrabold tracking-tight text-white">Babək RTŞ</div>
+                          <div className="text-[10px] text-[#A7A7A7] font-medium">ARTİ Monitorinq</div>
                         </div>
                       </div>
 
-                      <nav className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                      {/* Center: Translucent Glass Pill Navigation (All in One Row) */}
+                      <nav className="nav-glass-tray overflow-x-auto no-scrollbar max-w-full">
                         {isRts ? (
                           <button
                             onClick={() => setTab("center")}
-                            className={`gd-chip whitespace-nowrap font-bold flex items-center gap-2 ${tab === "center" ? "gd-chip-active" : ""}`}
+                            className={`nav-pill ${tab === "center" && !teachersModalOpen ? "nav-pill-active" : ""}`}
                           >
-                            <Icon name="home" size={16} />
+                            <Icon name="home" size={15} />
                             <span>Rayon İcmalı</span>
                           </button>
                         ) : (
                           <>
                             <button
                               onClick={() => setTab("overview")}
-                              className={`gd-chip whitespace-nowrap font-bold flex items-center gap-2 ${tab === "overview" ? "gd-chip-active" : ""}`}
+                              className={`nav-pill ${tab === "overview" && !teachersModalOpen ? "nav-pill-active" : ""}`}
                             >
-                              <Icon name="home" size={16} />
+                              <Icon name="home" size={15} />
                               <span>Analitika</span>
                             </button>
                             <button
                               onClick={() => { resetForm(); setTab("new"); }}
-                              className={`gd-chip whitespace-nowrap font-bold flex items-center gap-2 ${tab === "new" ? "gd-chip-active" : ""}`}
+                              className={`nav-pill ${tab === "new" && !teachersModalOpen ? "nav-pill-active" : ""}`}
                             >
-                              <Icon name="plus" size={16} />
+                              <Icon name="plus" size={15} />
                               <span>Yeni Dərs Dinləmə</span>
                             </button>
                           </>
                         )}
                         <button
                           onClick={() => setTab("list")}
-                          className={`gd-chip whitespace-nowrap font-bold flex items-center gap-2 ${tab === "list" ? "gd-chip-active" : ""}`}
+                          className={`nav-pill ${tab === "list" && !teachersModalOpen ? "nav-pill-active" : ""}`}
                         >
-                          <Icon name="folder" size={16} />
+                          <Icon name="folder" size={15} />
                           <span>Arxiv</span>
-                          <span className="gd-mono text-xs opacity-75">({visibleObservations.length})</span>
+                          <span className="gd-mono text-[11px] opacity-80">({visibleObservations.length})</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => setTeachersModalOpen(true)}
-                          className={`gd-chip whitespace-nowrap font-bold flex items-center gap-2 ${teachersModalOpen ? "gd-chip-active" : ""}`}
+                          className={`nav-pill ${teachersModalOpen ? "nav-pill-active" : ""}`}
                           title={isRts ? "Bütün məktəblərin müəllim siyahısı" : "Məktəbin müəllim siyahısı (Excel yüklə)"}
                         >
-                          <Icon name="users" size={16} />
+                          <Icon name="users" size={15} />
                           <span>Müəllimlər</span>
-                          <span className="gd-mono text-xs opacity-75">({mySchoolTeachers.length})</span>
+                          <span className="gd-mono text-[11px] opacity-80">({mySchoolTeachers.length})</span>
                         </button>
                       </nav>
-                    </div>
 
-                    {/* Right: Search + Visible Light/Dark Toggle + Material 3 Dropdown Menu */}
-                    <div className="flex items-center gap-2.5 flex-1 sm:flex-initial justify-end">
-                      <div className="relative flex-1 sm:w-60 lg:w-72">
-                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#B3B3B3]">
-                          <Icon name="search" size={15} />
-                        </span>
-                        <input
-                          type="text"
-                          placeholder={isRts ? "Məktəb, müəllim axtar..." : "Müəllim, fənn axtar..."}
-                          value={globalSearch}
-                          onChange={(e) => setGlobalSearch(e.target.value)}
-                          className="gd-search !h-9 !pl-9 !pr-8 !text-sm"
-                        />
-                        {globalSearch && (
-                          <button
-                            type="button"
-                            onClick={() => setGlobalSearch("")}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#B3B3B3] hover:text-white"
-                          >
-                            <Icon name="x" size={14} />
-                          </button>
-                        )}
-                      </div>
+                      {/* Right: Compact Search + Theme Icon + Profile Pill */}
+                      <div className="flex items-center gap-2 shrink-0 ml-auto lg:ml-0">
+                        <div className="relative w-40 sm:w-48 xl:w-56">
+                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#A7A7A7] pointer-events-none">
+                            <Icon name="search" size={14} />
+                          </span>
+                          <input
+                            type="text"
+                            placeholder={isRts ? "Məktəb, müəllim..." : "Müəllim, fənn..."}
+                            value={globalSearch}
+                            onChange={(e) => setGlobalSearch(e.target.value)}
+                            className="gd-search !h-9 !pl-8 !pr-7 !text-xs"
+                          />
+                          {globalSearch && (
+                            <button
+                              type="button"
+                              onClick={() => setGlobalSearch("")}
+                              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#B3B3B3] hover:text-white"
+                            >
+                              <Icon name="x" size={13} />
+                            </button>
+                          )}
+                        </div>
 
-                      {/* Always-Visible Light / Dark Mode Button */}
-                      <button
-                        type="button"
-                        onClick={toggleTheme}
-                        className="gd-btn-secondary !px-3.5 !h-9 shrink-0"
-                        title={lightMode ? "Qaranlıq rejimə keç" : "İşıqlı rejimə keç"}
-                      >
-                        <Icon name={lightMode ? "moon" : "sun"} size={15} />
-                        <span className="hidden md:inline text-xs font-bold">{lightMode ? "Qaranlıq" : "İşıqlı"}</span>
-                      </button>
-
-                      {/* Material 3 User & Settings Dropdown Menu */}
-                      <div className="relative shrink-0">
+                        {/* Compact Circular Glass Theme Toggle */}
                         <button
                           type="button"
-                          onClick={() => setUserMenuOpen((v) => !v)}
-                          className="gd-btn-secondary !pl-2 !pr-3.5 !h-9 flex items-center gap-2"
+                          onClick={toggleTheme}
+                          className="gd-btn-secondary !w-9 !h-9 !p-0 shrink-0"
+                          title={lightMode ? "Qaranlıq rejimə keç" : "İşıqlı rejimə keç"}
                         >
-                          <span className="w-6 h-6 rounded-full bg-[#1DB954] text-white text-xs font-bold flex items-center justify-center">
-                            {(user.full_name || "İ")[0].toUpperCase()}
-                          </span>
-                          <span className="hidden sm:inline text-sm font-bold">{user.full_name}</span>
-                          <Icon name="chevronDown" size={15} className={userMenuOpen ? "rotate-180 transition" : "transition"} />
+                          <Icon name={lightMode ? "moon" : "sun"} size={15} />
                         </button>
 
-                        {userMenuOpen && (
-                          <>
-                            <div className="fixed inset-0 z-40" onClick={() => setUserMenuOpen(false)} />
-                            <div className="m3-menu absolute right-0 mt-2 w-60 z-50 space-y-1">
-                              <div className="px-3 py-2.5 border-b border-[#282828] mb-1">
-                                <div className="text-xs font-bold text-white truncate">{user.full_name}</div>
-                                <div className="text-[11px] text-[#A7A7A7] truncate">
-                                  {getRoleLabel(user.role)} {!isRts ? `• ${getSchoolName(user.school_id)}` : ""}
+                        {/* Compact Glass Profile Pill */}
+                        <div className="relative shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => setUserMenuOpen((v) => !v)}
+                            className="gd-btn-secondary !pl-1.5 !pr-3 !h-9 flex items-center gap-2"
+                          >
+                            <span className="w-6 h-6 rounded-full bg-gradient-to-br from-[#007AFF] to-[#00C2FF] text-white text-[11px] font-bold flex items-center justify-center shrink-0">
+                              {(user.full_name || "İ")[0].toUpperCase()}
+                            </span>
+                            <span className="hidden xl:inline text-xs font-bold max-w-[120px] truncate">{user.full_name}</span>
+                            <Icon name="chevronDown" size={14} className={userMenuOpen ? "rotate-180 transition" : "transition"} />
+                          </button>
+
+                          {userMenuOpen && (
+                            <>
+                              <div className="fixed inset-0 z-40" onClick={() => setUserMenuOpen(false)} />
+                              <div className="m3-menu absolute right-0 mt-2 w-60 z-50 space-y-1">
+                                <div className="px-3 py-2.5 border-b border-[#282828] mb-1">
+                                  <div className="text-xs font-bold text-white truncate">{user.full_name}</div>
+                                  <div className="text-[11px] text-[#A7A7A7] truncate">
+                                    {getRoleLabel(user.role)} {!isRts ? `• ${getSchoolName(user.school_id)}` : ""}
+                                  </div>
                                 </div>
-                              </div>
 
-                              <button
-                                type="button"
-                                onClick={() => { toggleTheme(); setUserMenuOpen(false); }}
-                                className="m3-menu-item"
-                              >
-                                <span className="flex items-center gap-2.5">
-                                  <Icon name={lightMode ? "moon" : "sun"} size={15} />
-                                  <span>{lightMode ? "Qaranlıq rejim" : "İşıqlı rejim"}</span>
-                                </span>
-                                <span className="text-[10px] gd-mono opacity-60">{lightMode ? "DARK" : "LIGHT"}</span>
-                              </button>
-
-                              {installPrompt && (
                                 <button
                                   type="button"
-                                  onClick={() => { handleInstallApp(); setUserMenuOpen(false); }}
+                                  onClick={() => { toggleTheme(); setUserMenuOpen(false); }}
                                   className="m3-menu-item"
                                 >
                                   <span className="flex items-center gap-2.5">
-                                    <Icon name="download" size={15} className="text-[#1DB954]" />
-                                    <span>Tətbiqi Yüklə (PWA)</span>
+                                    <Icon name={lightMode ? "moon" : "sun"} size={15} />
+                                    <span>{lightMode ? "Qaranlıq rejim" : "İşıqlı rejim"}</span>
                                   </span>
+                                  <span className="text-[10px] gd-mono opacity-60">{lightMode ? "DARK" : "LIGHT"}</span>
                                 </button>
-                              )}
 
-                              <button
-                                type="button"
-                                onClick={() => { isRts ? exportRtsSummaryExcel() : exportArchiveExcel(); setUserMenuOpen(false); }}
-                                className="m3-menu-item"
-                              >
-                                <span className="flex items-center gap-2.5">
-                                  <Icon name="fileText" size={15} />
-                                  <span>Excel Hesabat Yüklə</span>
-                                </span>
-                              </button>
+                                {installPrompt && (
+                                  <button
+                                    type="button"
+                                    onClick={() => { handleInstallApp(); setUserMenuOpen(false); }}
+                                    className="m3-menu-item"
+                                  >
+                                    <span className="flex items-center gap-2.5">
+                                      <Icon name="download" size={15} className="text-[#1DB954]" />
+                                      <span>Tətbiqi Yüklə (PWA)</span>
+                                    </span>
+                                  </button>
+                                )}
 
-                              <div className="border-t border-[#282828] my-1 pt-1">
                                 <button
                                   type="button"
-                                  onClick={() => {
-                                    setUserMenuOpen(false);
-                                    if (user.mode === "cloud") getSupabaseClient()?.auth.signOut();
-                                    setUser(null);
-                                  }}
-                                  className="m3-menu-item !text-[#E22134] hover:!bg-[#E22134]/15"
+                                  onClick={() => { isRts ? exportRtsSummaryExcel() : exportArchiveExcel(); setUserMenuOpen(false); }}
+                                  className="m3-menu-item"
                                 >
                                   <span className="flex items-center gap-2.5">
-                                    <Icon name="logout" size={15} />
-                                    <span>Hesabdan Çıxış</span>
+                                    <Icon name="fileText" size={15} />
+                                    <span>Excel Hesabat Yüklə</span>
                                   </span>
                                 </button>
+
+                                <div className="border-t border-[#282828] my-1 pt-1">
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setUserMenuOpen(false);
+                                      if (user.mode === "cloud") getSupabaseClient()?.auth.signOut();
+                                      setUser(null);
+                                    }}
+                                    className="m3-menu-item !text-[#E22134] hover:!bg-[#E22134]/15"
+                                  >
+                                    <span className="flex items-center gap-2.5">
+                                      <Icon name="logout" size={15} />
+                                      <span>Hesabdan Çıxış</span>
+                                    </span>
+                                  </button>
+                                </div>
                               </div>
-                            </div>
-                          </>
-                        )}
+                            </>
+                          )}
+                        </div>
                       </div>
                     </div>
-                  </div>
                   </header>
                 </div>
 
