@@ -1275,6 +1275,10 @@
           return <svg {...p}><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>;
         case "moon":
           return <svg {...p}><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>;
+        case "users":
+          return <svg {...p}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>;
+        case "upload":
+          return <svg {...p}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>;
         default:
           return null;
       }
@@ -1988,6 +1992,13 @@
       const [sessionLoading, setSessionLoading] = useState(() => isSupabaseConfigured());
       const [installPrompt, setInstallPrompt] = useState(null);
       const [observations, setObservations] = useState([]);
+      const [teachers, setTeachers] = useState([]);
+      const [teachersModalOpen, setTeachersModalOpen] = useState(false);
+      const [teacherPickerOpen, setTeacherPickerOpen] = useState(false);
+      const [teacherModalSearch, setTeacherModalSearch] = useState("");
+      const [newTeacherName, setNewTeacherName] = useState("");
+      const [newTeacherSpec, setNewTeacherSpec] = useState("");
+      const [importingTeachers, setImportingTeachers] = useState(false);
       const [tab, setTab] = useState("center"); // center | overview | new | list
       const [chartMode, setChartMode] = useState("criteria"); // criteria | trend
       const [selectedSchoolFilter, setSelectedSchoolFilter] = useState("all");
@@ -2139,7 +2150,224 @@
         const grades = getGradesForSchool(user.school_id);
         if (!grades.includes(grade)) setGrade(grades[0] || "5A");
         loadObservations();
+        loadTeachers();
       }, [user]);
+
+      const loadTeachers = async () => {
+        if (!user) return;
+        if (user?.mode === "cloud") {
+          const sb = getSupabaseClient();
+          let query = sb.from("teachers").select("*").order("full_name", { ascending: true });
+          if (user.role !== "rts_mudir") {
+            query = query.eq("school_id", user.school_id);
+          }
+          const { data, error } = await query;
+          if (!error && data) setTeachers(data);
+        } else {
+          try {
+            const stored = localStorage.getItem("babek_arti_teachers_v1");
+            const list = stored ? JSON.parse(stored) : [];
+            setTeachers(user.role === "rts_mudir" ? list : list.filter((t) => t.school_id === user.school_id));
+          } catch {
+            setTeachers([]);
+          }
+        }
+      };
+
+      const mySchoolTeachers = useMemo(() => {
+        if (!user) return [];
+        if (user.role === "rts_mudir") return teachers;
+        return teachers.filter((t) => t.school_id === user.school_id);
+      }, [teachers, user]);
+
+      const pickerTeachers = useMemo(() => {
+        const list = [...mySchoolTeachers];
+        const existingLower = new Set(list.map((t) => (t.full_name || "").trim().toLowerCase()));
+        schoolTeachers.forEach((name) => {
+          const key = (name || "").trim().toLowerCase();
+          if (key && !existingLower.has(key)) {
+            list.push({ id: "hist-" + key, full_name: name, specialty: "", school_id: user?.school_id });
+          }
+        });
+        const q = teacherName.trim().toLowerCase();
+        const subjLower = (subject || "").trim().toLowerCase();
+        const filtered = q
+          ? list.filter((t) =>
+              (t.full_name || "").toLowerCase().includes(q) ||
+              (t.specialty || "").toLowerCase().includes(q)
+            )
+          : list;
+        return filtered.sort((a, b) => {
+          const aSpec = (a.specialty || "").toLowerCase();
+          const bSpec = (b.specialty || "").toLowerCase();
+          const aMatch = subjLower && aSpec && (aSpec.includes(subjLower) || subjLower.includes(aSpec)) ? 1 : 0;
+          const bMatch = subjLower && bSpec && (bSpec.includes(subjLower) || subjLower.includes(bSpec)) ? 1 : 0;
+          if (aMatch !== bMatch) return bMatch - aMatch;
+          return (a.full_name || "").localeCompare(b.full_name || "", "az");
+        });
+      }, [mySchoolTeachers, schoolTeachers, teacherName, subject, user]);
+
+      const downloadTeacherTemplate = () => {
+        const sample = [
+          { "Soyad": "Məmmədov", "Ad": "Elvin", "Ata adı": "Rəşid oğlu", "İxtisas": "Riyaziyyat" },
+          { "Soyad": "Əliyeva", "Ad": "Aynur", "Ata adı": "Kamal qızı", "İxtisas": "Azərbaycan dili və ədəbiyyat" },
+          { "Soyad": "Həsənov", "Ad": "Tural", "Ata adı": "Vaqif oğlu", "İxtisas": "Fizika" }
+        ];
+        exportToExcel(sample, "Muellimler", "Muellim_Siyahisi_Sablon");
+        showToast("Nümunə Excel faylı yükləndi.");
+      };
+
+      const handleImportTeachersExcel = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        e.target.value = "";
+        if (!window.XLSX) {
+          showToast("Excel oxuyucu yüklənməyib. Səhifəni yeniləyin.");
+          return;
+        }
+        setImportingTeachers(true);
+        try {
+          const buf = await file.arrayBuffer();
+          const wb = window.XLSX.read(buf, { type: "array" });
+          const ws = wb.Sheets[wb.SheetNames[0]];
+          const rawRows = window.XLSX.utils.sheet_to_json(ws, { defval: "" });
+          if (!rawRows.length) {
+            showToast("Excel faylında məlumat tapılmadı.");
+            return;
+          }
+
+          const normKey = (k) => String(k || "").toLowerCase().replace(/[\s._-]+/g, "");
+          const pickVal = (row, patterns) => {
+            for (const key of Object.keys(row)) {
+              const nk = normKey(key);
+              if (patterns.some((p) => nk.includes(p))) {
+                const v = String(row[key] ?? "").trim();
+                if (v) return v;
+              }
+            }
+            return "";
+          };
+
+          const existingNames = new Set(
+            mySchoolTeachers.map((t) => (t.full_name || "").trim().toLowerCase())
+          );
+          const toInsert = [];
+
+          rawRows.forEach((row) => {
+            const fullCombined = pickVal(row, ["adsoyadata", "soyadadata", "saa", "muellim", "müəllim", "fullname", "tamad", "adsoyad"]);
+            const soyad = pickVal(row, ["soyad", "surname", "lastname", "familiya"]);
+            const ata = pickVal(row, ["ata", "father", "patronymic"]);
+            let ad = "";
+            for (const key of Object.keys(row)) {
+              const nk = normKey(key);
+              if (nk === "ad" || nk === "adı" || nk === "adi" || nk === "name" || nk === "firstname") {
+                ad = String(row[key] ?? "").trim();
+                break;
+              }
+            }
+            let fullName = [soyad, ad, ata].filter(Boolean).join(" ").trim();
+            if (!fullName) fullName = fullCombined;
+            if (!fullName) {
+              const vals = Object.values(row).map((v) => String(v ?? "").trim()).filter(Boolean);
+              if (vals.length) fullName = vals[0];
+            }
+            let specialty = pickVal(row, ["ixtisas", "fenn", "fənn", "subject", "specialty", "tedris", "tədris"]);
+            if (!specialty && !soyad && !fullCombined) {
+              const vals = Object.values(row).map((v) => String(v ?? "").trim()).filter(Boolean);
+              if (vals.length >= 2) specialty = vals[1];
+            }
+            fullName = fullName.replace(/\s+/g, " ").trim();
+            specialty = specialty.replace(/\s+/g, " ").trim();
+            if (!fullName) return;
+            const key = fullName.toLowerCase();
+            if (existingNames.has(key)) return;
+            existingNames.add(key);
+            toInsert.push({
+              school_id: user.school_id || "babek_seher",
+              full_name: fullName,
+              specialty,
+              uploaded_by: user.id
+            });
+          });
+
+          if (!toInsert.length) {
+            showToast("Yeni əlavə ediləcək müəllim tapılmadı (siyahı artıq mövcuddur).");
+            return;
+          }
+
+          if (user.mode === "cloud") {
+            const sb = getSupabaseClient();
+            const { error } = await sb.from("teachers").insert(toInsert);
+            if (error) throw error;
+            await loadTeachers();
+          } else {
+            const stored = JSON.parse(localStorage.getItem("babek_arti_teachers_v1") || "[]");
+            const added = toInsert.map((r, i) => ({ id: "loc-t-" + Date.now() + "-" + i, ...r }));
+            const next = [...added, ...stored];
+            localStorage.setItem("babek_arti_teachers_v1", JSON.stringify(next));
+            setTeachers(user.role === "rts_mudir" ? next : next.filter((t) => t.school_id === user.school_id));
+          }
+          showToast(`${toInsert.length} müəllim uğurla əlavə edildi!`);
+        } catch (err) {
+          showToast("Excel yükləmə xətası: " + err.message);
+        } finally {
+          setImportingTeachers(false);
+        }
+      };
+
+      const handleAddManualTeacher = async (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const name = newTeacherName.trim();
+        const spec = newTeacherSpec.trim();
+        if (!name) {
+          showToast("Zəhmət olmasa müəllimin adını daxil edin.");
+          return;
+        }
+        try {
+          const row = {
+            school_id: user.school_id || "babek_seher",
+            full_name: name,
+            specialty: spec,
+            uploaded_by: user.id
+          };
+          if (user.mode === "cloud") {
+            const sb = getSupabaseClient();
+            const { error } = await sb.from("teachers").insert([row]);
+            if (error) throw error;
+            await loadTeachers();
+          } else {
+            const stored = JSON.parse(localStorage.getItem("babek_arti_teachers_v1") || "[]");
+            const next = [{ id: "loc-t-" + Date.now(), ...row }, ...stored];
+            localStorage.setItem("babek_arti_teachers_v1", JSON.stringify(next));
+            setTeachers(user.role === "rts_mudir" ? next : next.filter((t) => t.school_id === user.school_id));
+          }
+          setNewTeacherName("");
+          setNewTeacherSpec("");
+          showToast("Müəllim əlavə edildi.");
+        } catch (err) {
+          showToast("Xəta: " + err.message);
+        }
+      };
+
+      const handleDeleteTeacher = async (t) => {
+        if (!window.confirm(`"${t.full_name}" müəllimini siyahıdan silmək istəyirsiniz?`)) return;
+        try {
+          if (user.mode === "cloud") {
+            const sb = getSupabaseClient();
+            const { error } = await sb.from("teachers").delete().eq("id", t.id);
+            if (error) throw error;
+            await loadTeachers();
+          } else {
+            const stored = JSON.parse(localStorage.getItem("babek_arti_teachers_v1") || "[]");
+            const next = stored.filter((x) => x.id !== t.id);
+            localStorage.setItem("babek_arti_teachers_v1", JSON.stringify(next));
+            setTeachers(user.role === "rts_mudir" ? next : next.filter((x) => x.school_id === user.school_id));
+          }
+          showToast("Müəllim silindi.");
+        } catch (err) {
+          showToast("Silmə xətası: " + err.message);
+        }
+      };
 
       const loadObservations = async () => {
         if (user?.mode === "cloud") {
@@ -3014,6 +3242,16 @@
                           <span>Arxiv</span>
                           <span className="gd-mono text-xs opacity-75">({visibleObservations.length})</span>
                         </button>
+                        <button
+                          type="button"
+                          onClick={() => setTeachersModalOpen(true)}
+                          className={`gd-chip whitespace-nowrap font-bold flex items-center gap-2 ${teachersModalOpen ? "gd-chip-active" : ""}`}
+                          title={isRts ? "Bütün məktəblərin müəllim siyahısı" : "Məktəbin müəllim siyahısı (Excel yüklə)"}
+                        >
+                          <Icon name="users" size={16} />
+                          <span>Müəllimlər</span>
+                          <span className="gd-mono text-xs opacity-75">({mySchoolTeachers.length})</span>
+                        </button>
                       </nav>
                     </div>
 
@@ -3148,7 +3386,7 @@
                   {tab === "new" && (
                     <form onSubmit={handleSave} className="space-y-4">
                       {/* Compact Header: Title + Müəllimin adı + Tarix + 1..11 pills */}
-                      <div className="gd-card p-3.5 sm:p-4 flex flex-wrap xl:flex-nowrap items-center justify-between gap-3.5">
+                      <div className={`gd-card p-3.5 sm:p-4 flex flex-wrap xl:flex-nowrap items-center justify-between gap-3.5 relative ${teacherPickerOpen ? "z-40" : "z-30"}`}>
                         <div className="flex items-center gap-3 shrink-0">
                           <ScoreRing score={totalScore} max={100} size={46} />
                           <div>
@@ -3161,22 +3399,105 @@
                           </div>
                         </div>
 
-                        {/* Middle: Müəllimin adı, soyadı + Tarix */}
+                        {/* Middle: Müəllimin adı, soyadı (Smart Picker) + Tarix */}
                         <div className="flex flex-wrap sm:flex-nowrap items-end gap-2.5 flex-1 min-w-[260px] max-w-2xl">
-                          <div className="flex-1 min-w-[180px]">
-                            <label className="text-[11px] font-bold text-[#A7A7A7] block mb-1">Müəllimin adı, soyadı *</label>
-                            <input
-                              type="text"
-                              required
-                              list="teachers-datalist"
-                              placeholder="Müəllimin adını daxil edin"
-                              value={teacherName}
-                              onChange={(e) => setTeacherName(e.target.value)}
-                              className="gd-input !h-9"
-                            />
-                            <datalist id="teachers-datalist">
-                              {schoolTeachers.map((t, i) => <option key={i} value={t} />)}
-                            </datalist>
+                          <div className="flex-1 min-w-[210px] relative">
+                            <div className="flex items-center justify-between mb-1 gap-2">
+                              <label className="text-[11px] font-bold text-[#A7A7A7]">Müəllimin adı, soyadı *</label>
+                              {!isRts && (
+                                <button
+                                  type="button"
+                                  onClick={() => setTeachersModalOpen(true)}
+                                  className="text-[11px] font-bold text-[#4ADE80] hover:underline flex items-center gap-1"
+                                  title="Excel faylından müəllim siyahısı əlavə et"
+                                >
+                                  <Icon name="upload" size={11} />
+                                  <span>Excel-dən yüklə ({mySchoolTeachers.length})</span>
+                                </button>
+                              )}
+                            </div>
+                            <div className="relative z-40">
+                              <input
+                                type="text"
+                                required
+                                autoComplete="off"
+                                placeholder={mySchoolTeachers.length ? "Müəllim seçin və ya axtarın..." : "Müəllimin adını daxil edin"}
+                                value={teacherName}
+                                onFocus={() => setTeacherPickerOpen(true)}
+                                onClick={() => setTeacherPickerOpen(true)}
+                                onChange={(e) => { setTeacherName(e.target.value); setTeacherPickerOpen(true); }}
+                                className="gd-input !h-9 !pr-8"
+                              />
+                              <button
+                                type="button"
+                                onMouseDown={(e) => e.preventDefault()}
+                                onClick={() => setTeacherPickerOpen((v) => !v)}
+                                className="absolute right-2 top-1/2 -translate-y-1/2 text-[#A7A7A7] hover:text-white p-1"
+                                title="Müəllim siyahısını aç"
+                              >
+                                <Icon name="chevronDown" size={14} className={teacherPickerOpen ? "rotate-180 transition" : "transition"} />
+                              </button>
+                            </div>
+
+                            {teacherPickerOpen && (
+                              <>
+                                <div className="fixed inset-0 z-30" onMouseDown={() => setTeacherPickerOpen(false)} />
+                                <div className="m3-menu absolute left-0 right-0 mt-1.5 z-50 max-h-72 overflow-y-auto space-y-0.5">
+                                  <div className="px-3 py-1.5 text-[11px] font-bold text-[#A7A7A7] border-b border-[#282828] flex items-center justify-between sticky top-0 bg-[#1F232A]">
+                                    <span>Məktəbin müəllimləri ({pickerTeachers.length}) • {subject}</span>
+                                    <button type="button" onClick={() => setTeacherPickerOpen(false)} className="text-white px-1">✕</button>
+                                  </div>
+                                  {pickerTeachers.length === 0 ? (
+                                    <div className="p-3 text-center space-y-2">
+                                      <div className="text-xs text-[#A7A7A7]">
+                                        {mySchoolTeachers.length === 0
+                                          ? "Hələ müəllim siyahısı yüklənməyib."
+                                          : "Axtarışa uyğun müəllim tapılmadı."}
+                                      </div>
+                                      {!isRts && mySchoolTeachers.length === 0 && (
+                                        <button
+                                          type="button"
+                                          onMouseDown={(e) => { e.preventDefault(); setTeacherPickerOpen(false); setTeachersModalOpen(true); }}
+                                          className="gd-btn-primary !h-8 !px-4 !text-xs mx-auto"
+                                        >
+                                          <Icon name="upload" size={13} />
+                                          <span>Excel-dən Müəllim Yüklə</span>
+                                        </button>
+                                      )}
+                                    </div>
+                                  ) : (
+                                    pickerTeachers.map((t) => {
+                                      const specLower = (t.specialty || "").toLowerCase();
+                                      const subjLower = (subject || "").toLowerCase();
+                                      const isMatch = subjLower && specLower && (specLower.includes(subjLower) || subjLower.includes(specLower));
+                                      const isPicked = teacherName.trim().toLowerCase() === (t.full_name || "").trim().toLowerCase();
+                                      return (
+                                        <button
+                                          key={t.id}
+                                          type="button"
+                                          onMouseDown={(e) => {
+                                            e.preventDefault();
+                                            setTeacherName(t.full_name);
+                                            setTeacherPickerOpen(false);
+                                          }}
+                                          className={`m3-menu-item !py-2 !text-xs ${isPicked ? "m3-menu-item-active" : ""}`}
+                                        >
+                                          <div className="min-w-0 text-left">
+                                            <div className="font-bold truncate">{t.full_name}</div>
+                                            {t.specialty && (
+                                              <div className={`text-[11px] truncate ${isMatch ? "text-[#4ADE80] font-semibold" : "text-[#A7A7A7]"}`}>
+                                                {t.specialty}{isMatch ? " • Uyğun fənn" : ""}
+                                              </div>
+                                            )}
+                                          </div>
+                                          {isPicked && <Icon name="check" size={14} />}
+                                        </button>
+                                      );
+                                    })
+                                  )}
+                                </div>
+                              </>
+                            )}
                           </div>
                           <div className="w-full sm:w-40 shrink-0">
                             <label className="text-[11px] font-bold text-[#A7A7A7] block mb-1">Tarix</label>
@@ -3389,10 +3710,10 @@
                             <div id={`crit-${c.id}`} key={c.id} className="gd-card p-4 space-y-3 scroll-mt-20">
                               <div className="flex items-start justify-between gap-3">
                                 <div>
-                                  <h3 className="text-sm sm:text-base font-bold text-white">{c.title}</h3>
-                                  <p className="text-xs text-[#A7A7A7] mt-0.5 leading-relaxed">{c.lookFor}</p>
+                                  <h3 className="text-[15.5px] sm:text-[17.5px] font-bold text-white">{c.title}</h3>
+                                  <p className="text-[13.5px] text-[#A7A7A7] mt-0.5 leading-relaxed">{c.lookFor}</p>
                                 </div>
-                                <span className={`gd-mono px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0 ${
+                                <span className={`gd-mono px-2.5 py-0.5 rounded-full text-[13.5px] font-bold shrink-0 ${
                                   current.score >= 3 ? "bg-[#1DB954] text-white" : current.score > 0 ? "bg-[#F59B23] text-black" : "bg-[#282828] text-[#A7A7A7]"
                                 }`}>
                                   {current.score} / 4
@@ -3408,14 +3729,14 @@
                                       type="button"
                                       key={val}
                                       onClick={() => setRubricScores((prev) => ({ ...prev, [c.id]: { ...prev[c.id], score: val } }))}
-                                      className={`p-3 rounded-[8px] text-left text-xs leading-relaxed transition ${
+                                      className={`p-3 rounded-[8px] text-left text-[13.5px] leading-relaxed transition ${
                                         active
                                           ? "bg-[#282828] ring-2 ring-[#1DB954] text-white"
                                           : "bg-[#121212] hover:bg-[#282828] text-[#B3B3B3] hover:text-white"
                                       }`}
                                     >
                                       <div className="flex items-center gap-2 mb-1">
-                                        <span className={`w-5 h-5 rounded-full gd-mono text-[11px] font-bold flex items-center justify-center ${
+                                        <span className={`w-5 h-5 rounded-full gd-mono text-[12px] font-bold flex items-center justify-center ${
                                           active ? "bg-[#1DB954] text-white" : "bg-[#282828] text-white"
                                         }`}>
                                           {val}
@@ -3433,7 +3754,7 @@
                                   <button
                                     type="button"
                                     onClick={() => setActiveNoteCritId(activeNoteCritId === c.id ? null : c.id)}
-                                    className={`gd-chip font-bold flex items-center gap-1.5 shrink-0 !py-2 ${activeNoteCritId === c.id ? "gd-chip-active" : ""}`}
+                                    className={`gd-chip !text-[13.5px] font-bold flex items-center gap-1.5 shrink-0 !py-2 ${activeNoteCritId === c.id ? "gd-chip-active" : ""}`}
                                   >
                                     <Icon name="fileText" size={14} />
                                     <span>Müşahidə qeydi</span>
@@ -3444,13 +3765,13 @@
                                     placeholder="Müşahidə qeydi / Konkret nümunə..."
                                     value={current.note || ""}
                                     onChange={(e) => setRubricScores((prev) => ({ ...prev, [c.id]: { ...prev[c.id], note: e.target.value } }))}
-                                    className="gd-input flex-1 min-w-[180px]"
+                                    className="gd-input !text-[15.5px] flex-1 min-w-[180px]"
                                   />
                                 </div>
 
                                 {activeNoteCritId === c.id && (
                                   <div className="p-4 rounded-[8px] bg-[#282828] space-y-2.5">
-                                    <div className="flex items-center justify-between text-xs text-[#A7A7A7] pb-1.5 border-b border-[#333333]">
+                                    <div className="flex items-center justify-between text-[13.5px] text-[#A7A7A7] pb-1.5 border-b border-[#333333]">
                                       <span>Kurikulum əsaslı hazır müşahidə qeydləri:</span>
                                       <button type="button" onClick={() => setActiveNoteCritId(null)} className="text-white font-bold">Bağla ✕</button>
                                     </div>
@@ -3470,7 +3791,7 @@
                                                 return { ...prev, [c.id]: { ...prev[c.id], note: nextText } };
                                               });
                                             }}
-                                            className={`w-full p-2.5 rounded-[4px] text-left text-xs flex items-start gap-2.5 transition ${
+                                            className={`w-full p-2.5 rounded-[4px] text-left text-[13.5px] leading-relaxed flex items-start gap-2.5 transition ${
                                               picked ? "bg-[#333333] text-white font-medium" : "bg-[#181818] text-[#B3B3B3] hover:text-white"
                                             }`}
                                           >
@@ -3547,32 +3868,32 @@
                                 }`}
                               >
                                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                                  <div className="text-sm font-bold text-white">{c.title}</div>
+                                  <div className="text-[15.5px] font-bold text-white">{c.title}</div>
                                   <div className="flex items-center gap-2">
                                     {sc > 0 ? (
                                       <>
-                                        <span className={`gd-mono px-2.5 py-0.5 rounded-full text-xs font-bold ${isHigh ? "bg-[#1DB954] text-white" : "bg-[#F59B23] text-black"}`}>
+                                        <span className={`gd-mono px-2.5 py-0.5 rounded-full text-[13.5px] font-bold ${isHigh ? "bg-[#1DB954] text-white" : "bg-[#F59B23] text-black"}`}>
                                           {sc}/4
                                         </span>
-                                        <span className="text-xs text-[#A7A7A7]">
+                                        <span className="text-[13.5px] text-[#A7A7A7]">
                                           {isHigh ? "Güclü tərəf" : "İnkişaf istiqaməti"}
                                         </span>
                                       </>
                                     ) : (
-                                      <span className="text-xs text-[#535353]">Bal seçilməyib</span>
+                                      <span className="text-[13.5px] text-[#535353]">Bal seçilməyib</span>
                                     )}
                                   </div>
                                 </div>
 
                                 {sc === 0 ? (
-                                  <div className="text-xs text-[#535353]">Yuxarıdakı meyardan bal seçdikdə kurikulum rəyləri aktiv olacaq.</div>
+                                  <div className="text-[13.5px] text-[#535353]">Yuxarıdakı meyardan bal seçdikdə kurikulum rəyləri aktiv olacaq.</div>
                                 ) : (
                                   <div className="space-y-2.5">
                                     <div className="flex flex-wrap sm:flex-nowrap gap-2 items-center">
                                       <button
                                         type="button"
                                         onClick={() => setActiveRemarkCritId(isOpen ? null : c.id)}
-                                        className={`gd-chip font-bold shrink-0 !py-2 flex items-center gap-1.5 ${isOpen ? "gd-chip-active" : ""}`}
+                                        className={`gd-chip !text-[13.5px] font-bold shrink-0 !py-2 flex items-center gap-1.5 ${isOpen ? "gd-chip-active" : ""}`}
                                       >
                                         <span>Rəy seç</span>
                                         <Icon name="chevronDown" size={13} />
@@ -3589,7 +3910,7 @@
                                             [c.id]: { ...prev[c.id], summaryRemark: e.target.value, approved: false }
                                           }))
                                         }
-                                        className="gd-input flex-1 min-w-[160px]"
+                                        className="gd-input !text-[15.5px] flex-1 min-w-[160px]"
                                       />
                                       <button
                                         type="button"
@@ -3609,7 +3930,7 @@
 
                                     {isOpen && (
                                       <div className="p-4 rounded-[8px] bg-[#282828] space-y-2">
-                                        <div className="flex items-center justify-between text-xs text-[#A7A7A7] pb-1.5 border-b border-[#333333]">
+                                        <div className="flex items-center justify-between text-[13.5px] text-[#A7A7A7] pb-1.5 border-b border-[#333333]">
                                           <span>Uyğun kurikulum rəyləri:</span>
                                           <button type="button" onClick={() => setActiveRemarkCritId(null)} className="text-white font-bold">Bağla ✕</button>
                                         </div>
@@ -3629,7 +3950,7 @@
                                                     return { ...prev, [c.id]: { ...prev[c.id], summaryRemark: updatedText, approved: false } };
                                                   });
                                                 }}
-                                                className={`w-full p-2.5 rounded-[4px] text-left text-xs flex items-start gap-2.5 transition ${
+                                                className={`w-full p-2.5 rounded-[4px] text-left text-[13.5px] leading-relaxed flex items-start gap-2.5 transition ${
                                                   selected ? "bg-[#333333] text-white font-medium" : "bg-[#181818] text-[#B3B3B3] hover:text-white"
                                                 }`}
                                               >
@@ -3695,11 +4016,11 @@
                             return (
                               <div key={sec.key} className="space-y-2">
                                 <div className="flex items-center justify-between gap-2">
-                                  <label className="text-xs font-bold text-white">{sec.label}</label>
+                                  <label className="text-[13.5px] font-bold text-white">{sec.label}</label>
                                   <button
                                     type="button"
                                     onClick={() => setActiveFinalPicker(isOpen ? null : sec.key)}
-                                    className={`gd-chip !text-xs font-bold flex items-center gap-1.5 ${isOpen ? "gd-chip-active" : ""}`}
+                                    className={`gd-chip !text-[13.5px] font-bold flex items-center gap-1.5 ${isOpen ? "gd-chip-active" : ""}`}
                                   >
                                     <span>Hazır cavab seç (5)</span>
                                     <Icon name="chevronDown" size={12} />
@@ -3710,12 +4031,12 @@
                                   value={sec.value}
                                   onFocus={() => setActiveFinalPicker(sec.key)}
                                   onChange={(e) => sec.setter(e.target.value)}
-                                  className="gd-input !h-auto py-2.5"
+                                  className="gd-input !h-auto !text-[15.5px] py-2.5"
                                   placeholder={sec.placeholder}
                                 />
                                 {isOpen && (
                                   <div className="p-4 rounded-[8px] bg-[#282828] space-y-2">
-                                    <div className="flex items-center justify-between text-xs text-[#A7A7A7] pb-1.5 border-b border-[#333333]">
+                                    <div className="flex items-center justify-between text-[13.5px] text-[#A7A7A7] pb-1.5 border-b border-[#333333]">
                                       <span>Kurikulum əsaslı 5 hazır cavab:</span>
                                       <button type="button" onClick={() => setActiveFinalPicker(null)} className="text-white font-bold">Bağla ✕</button>
                                     </div>
@@ -3733,7 +4054,7 @@
                                                 : cur ? `${cur} ${tpl}` : tpl;
                                               sec.setter(nextText);
                                             }}
-                                            className={`w-full p-2.5 rounded-[4px] text-left text-xs flex items-start gap-2.5 transition ${
+                                            className={`w-full p-2.5 rounded-[4px] text-left text-[13.5px] leading-relaxed flex items-start gap-2.5 transition ${
                                               picked ? "bg-[#333333] text-white font-medium" : "bg-[#181818] text-[#B3B3B3] hover:text-white"
                                             }`}
                                           >
@@ -3964,7 +4285,7 @@
                     })}
                   </div>
 
-                  <div className="p-4 rounded-[8px] bg-[#181818] space-y-2 text-xs leading-relaxed">
+                  <div className="p-4 rounded-[8px] bg-[#181818] space-y-2 text-[13.5px] leading-relaxed">
                     <div><b className="text-[#1DB954]">Güclü tərəflər:</b> <span className="text-white">{viewingObs.strengths || "—"}</span></div>
                     <div><b className="text-[#F59B23]">Tövsiyələr:</b> <span className="text-white">{viewingObs.improvements || "—"}</span></div>
                     <div><b className="text-[#B3B3B3]">Növbəti diqqət nöqtəsi:</b> <span className="text-white">{viewingObs.next_focus || "—"}</span></div>
@@ -3993,6 +4314,175 @@
                 </div>
               </div>
             )}
+
+            {/* =========================================================
+                TEACHERS MANAGEMENT & EXCEL IMPORT MODAL
+               ========================================================= */}
+            {teachersModalOpen && (() => {
+              const q = teacherModalSearch.trim().toLowerCase();
+              const filteredList = q
+                ? mySchoolTeachers.filter((t) =>
+                    (t.full_name || "").toLowerCase().includes(q) ||
+                    (t.specialty || "").toLowerCase().includes(q) ||
+                    (isRts && getSchoolName(t.school_id).toLowerCase().includes(q))
+                  )
+                : mySchoolTeachers;
+
+              return (
+                <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setTeachersModalOpen(false)}>
+                  <div className="gd-card max-w-3xl w-full max-h-[88vh] flex flex-col p-5 sm:p-6 space-y-4" onClick={(e) => e.stopPropagation()}>
+                    <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#282828]">
+                      <div>
+                        <div className="gd-overline text-[#4ADE80]">
+                          {isRts ? "Babək RTŞ • Bütün Məktəblər" : getSchoolName(user.school_id)}
+                        </div>
+                        <h2 className="text-lg sm:text-xl font-bold text-white mt-0.5 flex items-center gap-2">
+                          <Icon name="users" size={20} className="text-[#1DB954]" />
+                          <span>Müəllim Siyahısı ({mySchoolTeachers.length})</span>
+                        </h2>
+                        <p className="text-xs text-[#A7A7A7] mt-1">
+                          {isRts
+                            ? "Admin olaraq bütün məktəblərin yüklədiyi müəllimləri görürsünüz."
+                            : "Yalnız sizin məktəbə aid müəllimlər görünür. Dərs dinləmə zamanı siyahıdan birbaşa seçilə bilər."}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setTeachersModalOpen(false)}
+                        className="gd-btn-ghost !p-2"
+                        title="Bağla"
+                      >
+                        <Icon name="x" size={18} />
+                      </button>
+                    </div>
+
+                    {/* Excel Import + Manual Add (School Staff Only) */}
+                    {!isRts && (
+                      <div className="space-y-3 p-3.5 rounded-[12px] bg-[#181818] border border-[#282828]">
+                        <div className="flex flex-wrap items-center justify-between gap-2.5">
+                          <div className="text-xs text-[#B3B3B3]">
+                            Excel sütunları: <b className="text-white">Soyad</b>, <b className="text-white">Ad</b>, <b className="text-white">Ata adı</b> (və ya tək sütunda tam ad) + <b className="text-white">İxtisas</b>
+                          </div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={downloadTeacherTemplate}
+                              className="gd-btn-secondary !h-8 !px-3.5 !text-xs flex items-center gap-1.5"
+                            >
+                              <Icon name="download" size={13} />
+                              <span>Nümunə Excel</span>
+                            </button>
+                            <label className="gd-btn-primary !h-8 !px-4 !text-xs flex items-center gap-1.5 cursor-pointer">
+                              <Icon name="upload" size={13} />
+                              <span>{importingTeachers ? "Yüklənir..." : "Excel-dən Yüklə (.xlsx)"}</span>
+                              <input
+                                type="file"
+                                accept=".xlsx,.xls,.csv"
+                                onChange={handleImportTeachersExcel}
+                                disabled={importingTeachers}
+                                className="hidden"
+                              />
+                            </label>
+                          </div>
+                        </div>
+
+                        <form onSubmit={handleAddManualTeacher} className="grid grid-cols-12 gap-2 pt-2 border-t border-[#282828]">
+                          <input
+                            type="text"
+                            placeholder="Ad, Soyad, Ata adı..."
+                            value={newTeacherName}
+                            onChange={(e) => setNewTeacherName(e.target.value)}
+                            className="gd-input !h-9 col-span-12 sm:col-span-5"
+                          />
+                          <input
+                            type="text"
+                            placeholder="İxtisas (məs: Riyaziyyat)..."
+                            value={newTeacherSpec}
+                            onChange={(e) => setNewTeacherSpec(e.target.value)}
+                            className="gd-input !h-9 col-span-8 sm:col-span-4"
+                          />
+                          <button type="submit" className="gd-btn-secondary !h-9 !text-xs font-bold col-span-4 sm:col-span-3 flex items-center justify-center gap-1">
+                            <Icon name="plus" size={14} />
+                            <span>Əlavə et</span>
+                          </button>
+                        </form>
+                      </div>
+                    )}
+
+                    {/* Search inside modal */}
+                    <div className="relative">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#B3B3B3]">
+                        <Icon name="search" size={15} />
+                      </span>
+                      <input
+                        type="text"
+                        placeholder={isRts ? "Müəllim, ixtisas və ya məktəb axtar..." : "Müəllim və ya ixtisas üzrə axtar..."}
+                        value={teacherModalSearch}
+                        onChange={(e) => setTeacherModalSearch(e.target.value)}
+                        className="gd-search !h-9 !pl-9 !text-sm w-full"
+                      />
+                    </div>
+
+                    {/* Teacher List */}
+                    <div className="flex-1 overflow-y-auto space-y-1.5 pr-1 min-h-[180px]">
+                      {filteredList.length === 0 ? (
+                        <div className="py-10 text-center text-sm text-[#A7A7A7]">
+                          {mySchoolTeachers.length === 0
+                            ? "Siyahı boşdur. Yuxarıdakı \"Excel-dən Yüklə\" düyməsi ilə müəllimləri əlavə edin."
+                            : "Axtarışa uyğun müəllim tapılmadı."}
+                        </div>
+                      ) : (
+                        filteredList.map((t, idx) => (
+                          <div
+                            key={t.id}
+                            className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-[10px] bg-[#181818] hover:bg-[#222222] transition"
+                          >
+                            <div className="flex items-center gap-3 min-w-0">
+                              <span className="gd-mono text-xs text-[#A7A7A7] w-6 shrink-0">{idx + 1}.</span>
+                              <div className="min-w-0">
+                                <div className="text-sm font-bold text-white truncate">{t.full_name}</div>
+                                <div className="flex flex-wrap items-center gap-2 mt-0.5">
+                                  {t.specialty && (
+                                    <span className="text-xs text-[#4ADE80] font-medium">{t.specialty}</span>
+                                  )}
+                                  {isRts && (
+                                    <span className="text-[11px] text-[#A7A7A7]">• {getSchoolName(t.school_id)}</span>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-2 shrink-0">
+                              {!isRts && tab === "new" && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setTeacherName(t.full_name);
+                                    setTeachersModalOpen(false);
+                                  }}
+                                  className="gd-btn-primary !h-7 !px-3 !text-xs"
+                                >
+                                  Seç
+                                </button>
+                              )}
+                              {!isRts && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleDeleteTeacher(t)}
+                                  className="gd-btn-ghost !p-1.5 text-[#A7A7A7] hover:text-[#E22134]"
+                                  title="Müəllimi sil"
+                                >
+                                  <Icon name="trash" size={14} />
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
           </div>
         </>
       );
