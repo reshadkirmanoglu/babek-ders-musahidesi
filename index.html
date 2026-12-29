@@ -8,8 +8,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ARTİ Müşahidə" />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
-  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2" />
+  <link rel="apple-touch-icon" href="/icon-192.png?v=2" />
   <title>Babək RTŞ • ARTİ Dərs Müşahidəsi Sistemi (37 Məktəb)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -790,27 +791,7 @@
       fill: #263B53;
     }
 
-      /* TradingView Dual-Line Chart Styling & Smooth Draw Animation */
-    @keyframes tvDrawLine {
-      from { stroke-dashoffset: 1600; }
-      to { stroke-dashoffset: 0; }
-    }
-    .tv-line-anim {
-      stroke-dasharray: 1600;
-      stroke-dashoffset: 0;
-      animation: tvDrawLine 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .tv-chart-canvas {
-      background: rgba(15, 23, 42, 0.52);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      border-radius: 16px;
-    }
-    html.theme-light .tv-chart-canvas {
-      background: #F4F9FF;
-      border: 1px solid #C8DDF0;
-    }
-
-    @media print {
+      @media print {
       html, body { background: #ffffff !important; color: #000000 !important; }
       .no-print { display: none !important; }
       .print-only { display: block !important; }
@@ -1972,306 +1953,6 @@
     }
 
     // =========================================================================
-    // TRADINGVIEW-STYLE DUAL-LINE MONTHLY DYNAMICS CHART
-    // Green Line = Monthly Lesson Count (Left Y-Axis)
-    // Red Line   = Monthly Average Score 0–100 (Right Y-Axis)
-    // =========================================================================
-    function TradingViewMonthlyChart({ data, mode = "both", activeMonth, onSelectMonth, lightMode }) {
-      const [hoveredIdx, setHoveredIdx] = useState(null);
-      const [pinnedIdx, setPinnedIdx] = useState(null);
-
-      if (!data || !data.length) return null;
-
-      const W = 860;
-      const H = 248;
-      const padL = 44;
-      const padR = 46;
-      const padT = 20;
-      const padB = 34;
-      const plotW = W - padL - padR;
-      const plotH = H - padT - padB;
-
-      const rawMaxCount = Math.max(1, ...data.map((d) => Number(d.count) || 0));
-      const maxCount = Math.max(4, Math.ceil(rawMaxCount / 4) * 4);
-
-      const countPts = data.map((d, i) => {
-        const x = data.length === 1 ? padL + plotW / 2 : padL + (i / (data.length - 1)) * plotW;
-        const val = Math.max(0, Number(d.count) || 0);
-        const y = padT + plotH - (val / maxCount) * plotH;
-        return { x, y, val, ...d };
-      });
-
-      const avgPts = data.map((d, i) => {
-        const x = data.length === 1 ? padL + plotW / 2 : padL + (i / (data.length - 1)) * plotW;
-        const val = Math.max(0, Math.min(100, Number(d.avg) || 0));
-        const y = padT + plotH - (val / 100) * plotH;
-        return { x, y, val, ...d };
-      });
-
-      const buildSmooth = (pts) => {
-        if (pts.length === 1) return `M ${pts[0].x} ${pts[0].y}`;
-        let d = `M ${pts[0].x} ${pts[0].y}`;
-        for (let i = 0; i < pts.length - 1; i++) {
-          const p0 = pts[i - 1] || pts[i];
-          const p1 = pts[i];
-          const p2 = pts[i + 1];
-          const p3 = pts[i + 2] || p2;
-          const cp1x = p1.x + (p2.x - p0.x) / 6;
-          const cp1y = Math.max(padT, Math.min(padT + plotH, p1.y + (p2.y - p0.y) / 6));
-          const cp2x = p2.x - (p3.x - p1.x) / 6;
-          const cp2y = Math.max(padT, Math.min(padT + plotH, p2.y - (p3.y - p1.y) / 6));
-          d += ` C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${p2.x} ${p2.y}`;
-        }
-        return d;
-      };
-
-      const countLine = buildSmooth(countPts);
-      const avgLine = buildSmooth(avgPts);
-      const countArea = countPts.length > 1
-        ? `${countLine} L ${countPts[countPts.length - 1].x} ${padT + plotH} L ${countPts[0].x} ${padT + plotH} Z`
-        : "";
-      const avgArea = avgPts.length > 1
-        ? `${avgLine} L ${avgPts[avgPts.length - 1].x} ${padT + plotH} L ${avgPts[0].x} ${padT + plotH} Z`
-        : "";
-
-      const gridSteps = [0, 0.25, 0.5, 0.75, 1];
-      const showCount = mode === "both" || mode === "count";
-      const showAvg = mode === "both" || mode === "avg";
-
-      const focusIdx = hoveredIdx !== null ? hoveredIdx : pinnedIdx;
-      const focusItem = focusIdx !== null ? data[focusIdx] : null;
-      const gridColor = lightMode ? "#D5E5F5" : "rgba(148,163,184,0.14)";
-      const axisText = lightMode ? "#52677D" : "#94A3B8";
-      const dotFill = lightMode ? "#FFFFFF" : "#0F172A";
-      const crosshairColor = lightMode ? "#1769AA" : "#60A5FA";
-
-      return (
-        <div className="space-y-3">
-          {/* TradingView Live OHLC-Style Ticker & Legend Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-[12px] tv-chart-canvas text-xs">
-            <div className="flex flex-wrap items-center gap-4">
-              <span className="flex items-center gap-1.5 font-semibold text-[#16A34A]">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#16A34A] inline-block shadow-[0_0_8px_rgba(22,163,74,0.5)]" />
-                <span>Dərs dinləmə sayı (sol şkala)</span>
-              </span>
-              <span className="flex items-center gap-1.5 font-semibold text-[#EF4444]">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#EF4444] inline-block shadow-[0_0_8px_rgba(239,68,68,0.5)]" />
-                <span>Orta ARTİ balı (sağ şkala)</span>
-              </span>
-            </div>
-
-            {focusItem ? (
-              <div className="flex flex-wrap items-center gap-3 gd-mono">
-                <span className="font-bold text-white">{focusItem.fullLabel}</span>
-                <span className="px-2 py-0.5 rounded-full bg-[#16A34A]/15 text-[#16A34A] font-bold">
-                  {focusItem.count} dərs
-                </span>
-                <span className="px-2 py-0.5 rounded-full bg-[#EF4444]/15 text-[#EF4444] font-bold">
-                  {focusItem.avg} / 100 bal
-                </span>
-                <span className="text-[#52677D] font-semibold">{focusItem.teachersCount} müəllim</span>
-              </div>
-            ) : (
-              <span className="text-[#A7A7A7]">
-                Nöqtələrin üzərinə gəlin və ya dəqiq məlumat üçün klikləyin
-              </span>
-            )}
-          </div>
-
-          {/* Interactive SVG Dual-Axis Chart */}
-          <div className="tv-chart-canvas p-2.5 sm:p-3.5 overflow-x-auto">
-            <svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[540px] h-auto block select-none">
-              <defs>
-                <linearGradient id="tvGreenGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#16A34A" stopOpacity={lightMode ? "0.24" : "0.30"} />
-                  <stop offset="100%" stopColor="#16A34A" stopOpacity="0.01" />
-                </linearGradient>
-                <linearGradient id="tvRedGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#EF4444" stopOpacity={lightMode ? "0.18" : "0.24"} />
-                  <stop offset="100%" stopColor="#EF4444" stopOpacity="0.01" />
-                </linearGradient>
-              </defs>
-
-              {/* Horizontal Grid + Left (Green Count) & Right (Red Avg Score) Y-Axis Labels */}
-              {gridSteps.map((st, idx) => {
-                const y = padT + plotH - st * plotH;
-                const countTick = Math.round(st * maxCount);
-                const avgTick = Math.round(st * 100);
-                return (
-                  <g key={idx}>
-                    <line
-                      x1={padL}
-                      y1={y}
-                      x2={W - padR}
-                      y2={y}
-                      stroke={gridColor}
-                      strokeWidth="1"
-                      strokeDasharray={st === 0 ? "0" : "3 3"}
-                    />
-                    <text x={padL - 8} y={y + 4} textAnchor="end" fill="#16A34A" fontSize="11" fontWeight="600" className="gd-mono">
-                      {countTick}
-                    </text>
-                    <text x={W - padR + 8} y={y + 4} textAnchor="start" fill="#EF4444" fontSize="11" fontWeight="600" className="gd-mono">
-                      {avgTick}
-                    </text>
-                  </g>
-                );
-              })}
-
-              {/* Green Area & Smooth Line (Lesson Count) */}
-              <g style={{ opacity: showCount ? 1 : 0.14, transition: "opacity 220ms ease" }}>
-                {countArea && <path d={countArea} fill="url(#tvGreenGrad)" />}
-                <path
-                  key={`c-${mode}-${data.length}-${rawMaxCount}`}
-                  d={countLine}
-                  fill="none"
-                  stroke="#16A34A"
-                  strokeWidth={mode === "count" ? "3" : "2.5"}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="tv-line-anim"
-                />
-              </g>
-
-              {/* Red Area & Smooth Line (Average Score) */}
-              <g style={{ opacity: showAvg ? 1 : 0.14, transition: "opacity 220ms ease" }}>
-                {avgArea && <path d={avgArea} fill="url(#tvRedGrad)" />}
-                <path
-                  key={`a-${mode}-${data.length}`}
-                  d={avgLine}
-                  fill="none"
-                  stroke="#EF4444"
-                  strokeWidth={mode === "avg" ? "3" : "2.5"}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="tv-line-anim"
-                />
-              </g>
-
-              {/* Vertical Crosshair + Interactive Columns & Data Nodes */}
-              {data.map((m, idx) => {
-                const cp = countPts[idx];
-                const ap = avgPts[idx];
-                const isFocus = focusIdx === idx;
-                const isFiltered = activeMonth === m.ym;
-                const colW = data.length > 1 ? plotW / (data.length - 1) : plotW;
-                return (
-                  <g
-                    key={m.ym}
-                    className="cursor-pointer"
-                    onMouseEnter={() => setHoveredIdx(idx)}
-                    onMouseLeave={() => setHoveredIdx(null)}
-                    onClick={() => setPinnedIdx((prev) => (prev === idx ? null : idx))}
-                  >
-                    {/* Invisible wide hover/click column */}
-                    <rect
-                      x={cp.x - colW / 2}
-                      y={padT}
-                      width={colW}
-                      height={plotH + padB}
-                      fill="transparent"
-                    />
-
-                    {/* Crosshair line */}
-                    {(isFocus || isFiltered) && (
-                      <line
-                        x1={cp.x}
-                        y1={padT}
-                        x2={cp.x}
-                        y2={padT + plotH}
-                        stroke={crosshairColor}
-                        strokeWidth={isFocus ? "1.4" : "1"}
-                        strokeDasharray="4 4"
-                        opacity={isFocus ? "0.75" : "0.45"}
-                      />
-                    )}
-
-                    {/* Green Node (Count) */}
-                    <g style={{ opacity: showCount ? 1 : 0.2 }}>
-                      {isFocus && <circle cx={cp.x} cy={cp.y} r="9" fill="#16A34A" opacity="0.20" />}
-                      <circle
-                        cx={cp.x}
-                        cy={cp.y}
-                        r={isFocus || isFiltered ? "5.5" : "3.5"}
-                        fill={dotFill}
-                        stroke="#16A34A"
-                        strokeWidth={isFocus ? "2.8" : "2.2"}
-                      />
-                    </g>
-
-                    {/* Red Node (Avg Score) */}
-                    <g style={{ opacity: showAvg ? 1 : 0.2 }}>
-                      {isFocus && <circle cx={ap.x} cy={ap.y} r="9" fill="#EF4444" opacity="0.20" />}
-                      <circle
-                        cx={ap.x}
-                        cy={ap.y}
-                        r={isFocus || isFiltered ? "5.5" : "3.5"}
-                        fill={dotFill}
-                        stroke="#EF4444"
-                        strokeWidth={isFocus ? "2.8" : "2.2"}
-                      />
-                    </g>
-
-                    {/* X-Axis Month Label */}
-                    <text
-                      x={cp.x}
-                      y={H - 10}
-                      textAnchor="middle"
-                      fill={isFocus || isFiltered ? "#1769AA" : axisText}
-                      fontSize="11.5"
-                      fontWeight={isFocus || isFiltered ? "700" : "500"}
-                    >
-                      {m.shortLabel}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
-          </div>
-
-          {/* Pinned Click Detail Panel */}
-          {pinnedIdx !== null && data[pinnedIdx] && (() => {
-            const pm = data[pinnedIdx];
-            const isFiltered = activeMonth === pm.ym;
-            return (
-              <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-[12px] tv-chart-canvas text-xs">
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="font-bold text-white text-sm">{pm.fullLabel}</span>
-                  <span className="gd-mono px-2.5 py-0.5 rounded-full bg-[#16A34A]/15 text-[#16A34A] font-bold">
-                    Dinləmə sayı: {pm.count}
-                  </span>
-                  <span className="gd-mono px-2.5 py-0.5 rounded-full bg-[#EF4444]/15 text-[#EF4444] font-bold">
-                    Orta bal: {pm.avg} / 100
-                  </span>
-                  <span className="gd-mono text-[#52677D] font-semibold">
-                    Dinlənilən müəllim: {pm.teachersCount}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => onSelectMonth(isFiltered ? "all" : pm.ym)}
-                    className="gd-btn-primary !h-8 !px-3.5 !text-xs"
-                  >
-                    {isFiltered ? "Ay filtrini sıfırla" : "Bu aya görə filtrlə"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPinnedIdx(null)}
-                    className="gd-btn-secondary !h-8 !px-2.5 !text-xs"
-                    title="Bağla"
-                  >
-                    ✕
-                  </button>
-                </div>
-              </div>
-            );
-          })()}
-        </div>
-      );
-    }
-
-    // =========================================================================
     // LOGIN & REGISTRATION SCREEN (Green Deck Dark-First Minimalist Architecture)
     // =========================================================================
     function LoginScreen({ onLogin, isAdminRoute = false, canInstall = false, onInstall, lightMode = false, onToggleTheme }) {
@@ -2455,9 +2136,11 @@
           <div className={`w-full transition-all duration-200 space-y-5 ${authTab === "register" ? "max-w-[780px]" : "max-w-[460px]"}`}>
             {/* Brand Header */}
             <div className="text-center space-y-2">
-              <div className="w-12 h-12 rounded-[14px] bg-gradient-to-br from-[#071A4B] via-[#0E348A] to-[#1D64F2] text-white mx-auto flex items-center justify-center shadow-[0_6px_18px_rgba(29,100,242,0.35)]">
-                <Icon name="eduCap" size={24} />
-              </div>
+              <img
+                src="/logo.png"
+                alt="Babək RTŞ • ARTİ Monitoring"
+                className="h-20 sm:h-24 w-auto mx-auto object-contain drop-shadow-[0_4px_14px_rgba(23,105,170,0.22)]"
+              />
               <div className="gd-overline text-[#B3B3B3]">
                 Babək RTŞ
               </div>
@@ -2804,7 +2487,7 @@
       const [yearMenuOpen, setYearMenuOpen] = useState(false);
       const [monthMenuOpen, setMonthMenuOpen] = useState(false);
       const [analysisTab, setAnalysisTab] = useState("teachers"); // teachers | subjects | grades
-      const [monthlyMetric, setMonthlyMetric] = useState("both"); // both | count | avg
+      const [monthlyMetric, setMonthlyMetric] = useState("count"); // count | avg
       const [hoveredMonthIdx, setHoveredMonthIdx] = useState(null);
       const [topicMenuOpen, setTopicMenuOpen] = useState(false);
       const [subjectMenuOpen, setSubjectMenuOpen] = useState(false);
@@ -3610,9 +3293,7 @@
         return (
           <div className="min-h-screen bg-[#121212] text-white flex items-center justify-center">
             <div className="flex flex-col items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-[#1DB954] text-white flex items-center justify-center">
-                <Icon name="gauge" size={22} />
-              </div>
+              <img src="/logo.png" alt="Babək RTŞ" className="h-14 w-auto object-contain" />
               <div className="text-xs text-[#A7A7A7] font-bold uppercase tracking-widest">Yüklənir...</div>
             </div>
           </div>
@@ -3877,49 +3558,40 @@
               </div>
             </div>
 
-            {/* ROW 3: TRADINGVIEW-STYLE INTERACTIVE DUAL-LINE MONTHLY DYNAMICS CHART */}
+            {/* ROW 3: INTERACTIVE MONTHLY DYNAMICS CHART */}
             <div className="gd-card p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="text-base font-bold text-white flex flex-wrap items-center gap-2">
                     <span>Aylıq Dinləmə Dinamikası</span>
-                    <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#282828] text-[#B3B3B3] gd-mono font-semibold">
+                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#282828] text-[#B3B3B3] gd-mono font-semibold">
                       {academicYearFilter === "all" ? "Bütün illər" : `${academicYearFilter} tədris ili`}
                     </span>
                   </h2>
                   <p className="text-xs text-[#A7A7A7] mt-0.5">
-                    Yaşıl xətt: aylıq dinləmə sayı · Qırmızı xətt: aylıq orta ARTİ balı (real bazadan hesablanır)
+                    Aya klikləyərək həmin ay üzrə filtr tətbiq edə bilərsiniz (real bazadan hesablanır)
                   </p>
                 </div>
-                <div className="flex items-center gap-1.5 flex-wrap">
+                <div className="flex items-center gap-1.5">
                   <button
                     type="button"
-                    onClick={() => setMonthlyMetric("both")}
-                    className={`gd-chip !py-1.5 !px-3 !text-xs ${monthlyMetric === "both" ? "gd-chip-active" : ""}`}
+                    onClick={() => setMonthlyMetric("count")}
+                    className={`gd-chip !py-1.5 !px-3 !text-xs ${monthlyMetric === "count" ? "gd-chip-active" : ""}`}
                   >
-                    Hər ikisi
+                    Dinləmə sayı
                   </button>
                   <button
                     type="button"
-                    onClick={() => setMonthlyMetric((prev) => (prev === "count" ? "both" : "count"))}
-                    className={`gd-chip !py-1.5 !px-3 !text-xs flex items-center gap-1.5 ${monthlyMetric === "count" ? "gd-chip-active" : ""}`}
+                    onClick={() => setMonthlyMetric("avg")}
+                    className={`gd-chip !py-1.5 !px-3 !text-xs ${monthlyMetric === "avg" ? "gd-chip-active" : ""}`}
                   >
-                    <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
-                    <span>Dinləmə sayı</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setMonthlyMetric((prev) => (prev === "avg" ? "both" : "avg"))}
-                    className={`gd-chip !py-1.5 !px-3 !text-xs flex items-center gap-1.5 ${monthlyMetric === "avg" ? "gd-chip-active" : ""}`}
-                  >
-                    <span className="w-2 h-2 rounded-full bg-[#EF4444]" />
-                    <span>Orta bal</span>
+                    Orta bal
                   </button>
                 </div>
               </div>
 
               {dashboardData.yearScopedObs.length === 0 ? (
-                <div className="py-8 text-center rounded-[12px] tv-chart-canvas">
+                <div className="py-8 text-center rounded-[12px] bg-[#181818] border border-[#282828]">
                   <div className="text-sm font-semibold text-[#A7A7A7]">
                     {academicYearFilter === "all"
                       ? "Hələ heç bir dərs dinləməsi qeydə alınmayıb."
@@ -3927,16 +3599,84 @@
                   </div>
                 </div>
               ) : (
-                <TradingViewMonthlyChart
-                  data={dashboardData.monthlyDynamics}
-                  mode={monthlyMetric}
-                  activeMonth={monthFilter}
-                  lightMode={lightMode}
-                  onSelectMonth={(ym) => {
-                    setMonthFilter(ym);
-                    setSelectedTeacher(null);
-                  }}
-                />
+                <div className="space-y-3">
+                  {/* Hover info bar */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-[8px] bg-[#181818] border border-[#282828] text-xs">
+                    {hoveredMonthIdx !== null && dashboardData.monthlyDynamics[hoveredMonthIdx] ? (() => {
+                      const hm = dashboardData.monthlyDynamics[hoveredMonthIdx];
+                      return (
+                        <>
+                          <span className="font-bold text-white">{hm.fullLabel}</span>
+                          <div className="flex items-center gap-4 gd-mono">
+                            <span className="text-[#4ADE80]"><b>{hm.count}</b> dərs</span>
+                            <span className="text-[#38BDF8]"><b>{hm.teachersCount}</b> müəllim</span>
+                            <span className={scoreTextColor(hm.avg)}>Orta: <b>{hm.avg}/100</b></span>
+                          </div>
+                        </>
+                      );
+                    })() : (
+                      <span className="text-[#A7A7A7]">
+                        Ətraflı göstəricilər üçün ay sütununun üzərinə gəlin və ya filtrləmək üçün klikləyin
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Responsive interactive bar chart */}
+                  <div className="grid grid-cols-5 sm:grid-cols-10 gap-2 items-end h-44 pt-5 px-1">
+                    {dashboardData.monthlyDynamics.map((m, idx) => {
+                      const val = monthlyMetric === "count" ? m.count : m.avg;
+                      const maxRef = monthlyMetric === "count" ? maxMonthlyVal : 100;
+                      const pct = val > 0 ? Math.max(10, Math.round((val / maxRef) * 100)) : 3;
+                      const isActive = monthFilter === m.ym;
+                      const isHovered = hoveredMonthIdx === idx;
+                      return (
+                        <button
+                          key={m.ym}
+                          type="button"
+                          onMouseEnter={() => setHoveredMonthIdx(idx)}
+                          onMouseLeave={() => setHoveredMonthIdx(null)}
+                          onClick={() => {
+                            setMonthFilter((prev) => (prev === m.ym ? "all" : m.ym));
+                            setSelectedTeacher(null);
+                          }}
+                          className="flex flex-col items-center justify-end h-full gap-1.5 group focus:outline-none"
+                          title={`${m.fullLabel}: ${m.count} dərs, Orta bal ${m.avg}/100`}
+                        >
+                          <span className={`gd-mono text-[11px] font-bold transition ${
+                            val > 0
+                              ? isActive || isHovered
+                                ? "text-[#4ADE80]"
+                                : "text-white"
+                              : "text-[#535353]"
+                          }`}>
+                            {val > 0 ? val : "0"}
+                          </span>
+                          <div className="w-full max-w-[38px] h-28 rounded-[8px] bg-[#282828]/50 flex items-end overflow-hidden p-0.5">
+                            <div
+                              style={{ height: `${pct}%` }}
+                              className={`w-full rounded-[6px] transition-all duration-300 ${
+                                val === 0
+                                  ? "bg-[#333333]/60"
+                                  : isActive
+                                  ? "bg-[#1DB954] shadow-[0_0_14px_rgba(29,185,84,0.5)]"
+                                  : isHovered
+                                  ? "bg-[#4ADE80]"
+                                  : monthlyMetric === "avg" && m.avg < 65
+                                  ? "bg-[#E22134]/85"
+                                  : "bg-[#1DB954]/70 group-hover:bg-[#4ADE80]"
+                              }`}
+                            />
+                          </div>
+                          <span className={`text-[11px] font-semibold transition ${
+                            isActive ? "text-[#4ADE80] font-bold" : "text-[#A7A7A7] group-hover:text-white"
+                          }`}>
+                            {m.shortLabel}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               )}
             </div>
 
@@ -4522,9 +4262,11 @@
                           </defs>
                           <path d="M0,0 L258,0 C242,18 240,50 222,68 L0,68 Z" fill="url(#artiBrandGrad)" />
                         </svg>
-                        <div className="arti-brand-emblem relative z-10">
-                          <Icon name="eduCap" size={22} />
-                        </div>
+                        <img
+                          src="/logo.png"
+                          alt="Babək RTŞ • ARTİ Monitoring"
+                          className="h-9 sm:h-11 w-auto object-contain shrink-0 relative z-10 drop-shadow-[0_2px_6px_rgba(0,0,0,0.28)]"
+                        />
                         <div className="pr-3 relative z-10">
                           <div className="arti-brand-title">Babək RTŞ</div>
                           <div className="arti-brand-sub">{isRts ? "ARTİ Monitoring • Admin" : "ARTİ Monitoring"}</div>
