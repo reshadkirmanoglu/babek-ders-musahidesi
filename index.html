@@ -4226,12 +4226,12 @@
                                               setTeacherName(t.full_name);
                                               setTeacherPickerOpen(false);
                                             }}
-                                            className={`m3-menu-item !py-2.5 !px-3.5 ${isPicked ? "m3-menu-item-active" : ""}`}
+                                            className={`m3-menu-item !py-2 !px-3 ${isPicked ? "m3-menu-item-active" : ""}`}
                                           >
                                             <div className="min-w-0 text-left">
-                                              <div className="text-[16.4px] leading-snug font-bold truncate">{t.full_name}</div>
+                                              <div className="text-[13.5px] leading-snug font-bold truncate">{t.full_name}</div>
                                               {t.specialty && (
-                                                <div className={`text-[13px] truncate mt-0.5 ${isMatch ? "text-[#1DB954] font-semibold" : "text-[#A7A7A7]"}`}>
+                                                <div className={`text-[11.5px] truncate mt-0.5 ${isMatch ? "text-[#1DB954] font-semibold" : "text-[#A7A7A7]"}`}>
                                                   {t.specialty}{isMatch ? " • Uyğun fənn" : ""}
                                                 </div>
                                               )}
@@ -4384,7 +4384,7 @@
                             onChange={(val) => { setSubject(val); setTopic(""); }}
                             headerTitle={`${gradeLevel}-ci sinif • Fənlər (${gradeSubjects.length})`}
                             options={gradeSubjects}
-                            optionTextClass="!text-[16.4px] !py-2.5 font-medium"
+                            optionTextClass="!text-[13.5px] !py-2 font-medium"
                             onOpenChange={setSubjectMenuOpen}
                           />
                         </div>
