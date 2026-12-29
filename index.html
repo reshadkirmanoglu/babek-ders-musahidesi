@@ -1422,6 +1422,71 @@
     };
 
     // =========================================================================
+    // ROUNDED LIQUID GLASS SELECT DROPDOWN (Replaces all native <select> menus)
+    // =========================================================================
+    function GlassSelect({ value, options, onChange, headerTitle, placeholder = "Seçin...", className = "", menuWidthClass = "left-0 right-0", onOpenChange }) {
+      const [open, setOpen] = useState(false);
+      const toggle = (next) => {
+        setOpen(next);
+        if (onOpenChange) onOpenChange(next);
+      };
+      const normalized = options.map((opt) =>
+        typeof opt === "string" ? { value: opt, label: opt } : opt
+      );
+      const activeOpt = normalized.find((o) => o.value === value);
+
+      return (
+        <div className={`relative ${open ? "z-50" : ""} ${className}`}>
+          <div className="relative z-40">
+            <button
+              type="button"
+              onClick={() => toggle(!open)}
+              className={`gd-input flex items-center justify-between gap-2 text-left cursor-pointer ${
+                open ? "!border-[#0A84FF] ring-2 ring-[#0A84FF]/20" : ""
+              }`}
+            >
+              <span className="truncate">{activeOpt ? activeOpt.label : placeholder}</span>
+              <Icon name="chevronDown" size={15} className={`text-[#A7A7A7] shrink-0 transition ${open ? "rotate-180 text-[#0A84FF]" : ""}`} />
+            </button>
+          </div>
+          {open && (
+            <>
+              <div className="fixed inset-0 z-30" onMouseDown={() => toggle(false)} />
+              <div className={`m3-menu absolute ${menuWidthClass} mt-1.5 z-50 !p-0 overflow-hidden flex flex-col`}>
+                {headerTitle && (
+                  <div className="m3-menu-header shrink-0">
+                    <span className="truncate">{headerTitle}</span>
+                    <button type="button" onClick={() => toggle(false)} className="opacity-75 hover:opacity-100 px-1 font-bold">✕</button>
+                  </div>
+                )}
+                <div className="max-h-64 overflow-y-auto p-1.5 space-y-0.5">
+                  {normalized.map((opt) => {
+                    const selected = opt.value === value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onMouseDown={(e) => {
+                          e.preventDefault();
+                          onChange(opt.value);
+                          toggle(false);
+                        }}
+                        className={`m3-menu-item !py-2 !text-xs ${selected ? "m3-menu-item-active" : ""}`}
+                      >
+                        <span className="truncate leading-snug">{opt.label}</span>
+                        {selected && <Icon name="check" size={14} />}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+      );
+    }
+
+    // =========================================================================
     // CIRCULAR SCORE RING (Green Deck Tokens: #1DB954 / #F59B23 / #E22134)
     // =========================================================================
     function ScoreRing({ score, max = 100, size = 60 }) {
@@ -1941,17 +2006,15 @@
                       </div>
                       <div>
                         <label className="text-xs font-bold text-white block mb-1.5">Məktəbiniz (36 məktəb)</label>
-                        <select
+                        <GlassSelect
                           value={selectedSchool}
-                          onChange={(e) => setSelectedSchool(e.target.value)}
-                          className="gd-input"
-                        >
-                          {filteredSchools.map((s) => (
-                            <option key={s.id} value={s.id}>
-                              {s.name} {s.type === "umumi_orta" ? "(Ümumi orta • 1-9)" : ""}
-                            </option>
-                          ))}
-                        </select>
+                          onChange={(val) => setSelectedSchool(val)}
+                          headerTitle={`Məktəblər (${filteredSchools.length})`}
+                          options={filteredSchools.map((s) => ({
+                            value: s.id,
+                            label: `${s.name}${s.type === "umumi_orta" ? " (Ümumi orta • 1-9)" : ""}`
+                          }))}
+                        />
                       </div>
                     </div>
                   )}
@@ -2134,6 +2197,8 @@
       const [monthlyMetric, setMonthlyMetric] = useState("count"); // count | avg
       const [hoveredMonthIdx, setHoveredMonthIdx] = useState(null);
       const [topicMenuOpen, setTopicMenuOpen] = useState(false);
+      const [subjectMenuOpen, setSubjectMenuOpen] = useState(false);
+      const [hourMenuOpen, setHourMenuOpen] = useState(false);
       const [gradeMenuOpen, setGradeMenuOpen] = useState(false);
       const [hoveredGradeNum, setHoveredGradeNum] = useState(null);
       const [selectedTeacher, setSelectedTeacher] = useState(null);
@@ -4214,7 +4279,7 @@
                       </div>
 
                       {/* Single-Row Compact Lesson Info: Sinif + Fənn + Mövzu + Dərs saatı */}
-                      <div className={`gd-card p-3.5 sm:p-4 grid grid-cols-12 gap-3 items-end relative ${(gradeMenuOpen || topicMenuOpen) ? "z-40" : "z-20"}`}>
+                      <div className={`gd-card p-3.5 sm:p-4 grid grid-cols-12 gap-3 items-end relative ${(gradeMenuOpen || topicMenuOpen || subjectMenuOpen || hourMenuOpen) ? "z-40" : "z-20"}`}>
                         <div className="col-span-6 sm:col-span-3 lg:col-span-2 relative">
                           <label className="text-xs font-bold text-white block mb-1.5">
                             Sinif {currentSchoolObj?.type === "umumi_orta" ? "(1–9)" : "(1–11)"}
@@ -4306,13 +4371,13 @@
                         </div>
                         <div className="col-span-6 sm:col-span-3 lg:col-span-3">
                           <label className="text-xs font-bold text-white block mb-1.5">Fənn ({gradeSubjects.length})</label>
-                          <select
+                          <GlassSelect
                             value={subject}
-                            onChange={(e) => { setSubject(e.target.value); setTopic(""); }}
-                            className="gd-input"
-                          >
-                            {gradeSubjects.map((s) => <option key={s} value={s}>{s}</option>)}
-                          </select>
+                            onChange={(val) => { setSubject(val); setTopic(""); }}
+                            headerTitle={`${gradeLevel}-ci sinif • Fənlər (${gradeSubjects.length})`}
+                            options={gradeSubjects}
+                            onOpenChange={setSubjectMenuOpen}
+                          />
                         </div>
                         <div className="col-span-12 sm:col-span-6 lg:col-span-5 relative">
                           <div className="flex items-center justify-between mb-1.5">
@@ -4370,9 +4435,13 @@
                         </div>
                         <div className="col-span-12 sm:col-span-6 lg:col-span-2">
                           <label className="text-xs font-bold text-white block mb-1.5">Dərs saatı</label>
-                          <select value={lessonHour} onChange={(e) => setLessonHour(e.target.value)} className="gd-input">
-                            {LESSON_HOURS.map((h) => <option key={h} value={h}>{h}</option>)}
-                          </select>
+                          <GlassSelect
+                            value={lessonHour}
+                            onChange={(val) => setLessonHour(val)}
+                            headerTitle="Dərs saatı"
+                            options={LESSON_HOURS}
+                            onOpenChange={setHourMenuOpen}
+                          />
                         </div>
                       </div>
 
@@ -4786,14 +4855,17 @@
                         </div>
                         <div className="flex flex-wrap items-center gap-2.5">
                           {isRts && (
-                            <select
+                            <GlassSelect
                               value={selectedSchoolFilter}
-                              onChange={(e) => setSelectedSchoolFilter(e.target.value)}
-                              className="gd-input !w-auto max-w-[230px]"
-                            >
-                              <option value="all">Bütün məktəblər (36)</option>
-                              {SCHOOLS.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-                            </select>
+                              onChange={(val) => setSelectedSchoolFilter(val)}
+                              headerTitle="Məktəb üzrə filtr (36)"
+                              className="w-56 sm:w-64"
+                              menuWidthClass="right-0 w-72"
+                              options={[
+                                { value: "all", label: "Bütün məktəblər (36)" },
+                                ...SCHOOLS.map((s) => ({ value: s.id, label: s.name }))
+                              ]}
+                            />
                           )}
                           <button type="button" onClick={exportArchiveExcel} className="gd-btn-primary">
                             EXCEL İXRAC
