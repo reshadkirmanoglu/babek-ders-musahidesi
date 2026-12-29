@@ -3161,7 +3161,7 @@
                   )}
                 </div>
 
-                {isRts && (
+                {isRts ? (
                   <button
                     type="button"
                     onClick={exportRtsSummaryExcel}
@@ -3169,6 +3169,16 @@
                   >
                     <Icon name="download" size={14} />
                     <span>EXCEL HESABAT</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setTeachersModalOpen(true)}
+                    className="gd-btn-secondary !h-9 !px-3.5 !text-xs font-bold"
+                    title="Excel faylından müəllim siyahısı əlavə et"
+                  >
+                    <Icon name="upload" size={14} className="text-[#1DB954]" />
+                    <span>Excel-dən yüklə ({mySchoolTeachers.length})</span>
                   </button>
                 )}
               </div>
@@ -4149,23 +4159,10 @@
                           </div>
                         </div>
 
-                        {/* Middle: Müəllimin adı, soyadı (Smart Picker) + Tarix */}
-                        <div className="flex flex-wrap sm:flex-nowrap items-end gap-2.5 flex-1 min-w-[260px] max-w-2xl">
-                          <div className="flex-1 min-w-[210px] relative">
-                            <div className="flex items-center justify-between mb-1 gap-2">
-                              <label className="text-[11px] font-bold text-[#A7A7A7]">Müəllimin adı, soyadı *</label>
-                              {!isRts && (
-                                <button
-                                  type="button"
-                                  onClick={() => setTeachersModalOpen(true)}
-                                  className="text-[11px] font-bold text-[#4ADE80] hover:underline flex items-center gap-1"
-                                  title="Excel faylından müəllim siyahısı əlavə et"
-                                >
-                                  <Icon name="upload" size={11} />
-                                  <span>Excel-dən yüklə ({mySchoolTeachers.length})</span>
-                                </button>
-                              )}
-                            </div>
+                        {/* Middle: Müəllimin adı, soyadı (Smart Picker) + Excel Düyməsi + Tarix */}
+                        <div className="flex flex-wrap sm:flex-nowrap items-end gap-2 flex-1 min-w-[260px] max-w-2xl">
+                          <div className="flex-1 min-w-[190px] relative">
+                            <label className="text-[11px] font-bold text-[#A7A7A7] block mb-1">Müəllimin adı, soyadı *</label>
                             <div className="relative z-40">
                               <input
                                 type="text"
@@ -4249,7 +4246,7 @@
                               </>
                             )}
                           </div>
-                          <div className="w-full sm:w-40 shrink-0">
+                          <div className="w-full sm:w-36 shrink-0">
                             <label className="text-[11px] font-bold text-[#A7A7A7] block mb-1">Tarix</label>
                             <input
                               type="date"
@@ -4258,6 +4255,17 @@
                               className="gd-input gd-mono !h-9"
                             />
                           </div>
+                          {!isRts && (
+                            <button
+                              type="button"
+                              onClick={() => setTeachersModalOpen(true)}
+                              className="gd-btn-secondary !h-9 !px-3.5 !text-xs font-bold shrink-0"
+                              title="Excel faylından müəllim siyahısı yüklə"
+                            >
+                              <Icon name="upload" size={14} className="text-[#1DB954]" />
+                              <span>Excel ({mySchoolTeachers.length})</span>
+                            </button>
+                          )}
                         </div>
 
                         <div className="flex gap-1 flex-wrap shrink-0">
