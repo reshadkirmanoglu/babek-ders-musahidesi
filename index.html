@@ -2274,9 +2274,23 @@
               <div className="text-[11px] text-[#A7A7A7]">
                 Rəsmi Elektron Monitorinq Sistemi • ARTİ Rubrik Standartı
               </div>
+              <SiteFooter compact />
             </div>
           </div>
         </div>
+      );
+    }
+
+    function SiteFooter({ compact = false }) {
+      return (
+        <footer className={`w-full text-center ${compact ? "pt-3 mt-2 border-t border-white/10" : "max-w-[1440px] mx-auto px-4 sm:px-8 mt-10 pt-5 pb-4 border-t border-white/10"}`}>
+          <div className="space-y-0.5 text-[11px] leading-relaxed text-[#8E8E93]">
+            <div className="font-bold text-white/80">Layihənin müəllifi və dizayneri</div>
+            <div className="font-semibold text-white">Rüstəmli Rəşad Kirman oğlu</div>
+            <div>İdeya müəllifi · Tərtibatçı · Saytın dizayneri</div>
+            <div className="gd-mono opacity-80">© 2026</div>
+          </div>
+        </footer>
       );
     }
 
@@ -5276,6 +5290,7 @@
                     </div>
                   )}
                 </main>
+                <SiteFooter />
               </div>
             </div>
 
