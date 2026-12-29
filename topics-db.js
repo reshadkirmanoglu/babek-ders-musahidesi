@@ -207,7 +207,7 @@ window.SUBJECTS_BY_GRADE = {
     "Biologiya",
     "Coğrafiya",
     "Fiziki tərbiyə",
-    "Çağırışaqədərki hazırlıq"
+    "Gənclərin çağırışaqədərki hazırlığı (GÇQH)"
   ],
   "11": [
     "Azərbaycan dili",
@@ -229,7 +229,7 @@ window.SUBJECTS_BY_GRADE = {
     "Biologiya",
     "Coğrafiya",
     "Fiziki tərbiyə",
-    "Çağırışaqədərki hazırlıq"
+    "Gənclərin çağırışaqədərki hazırlığı (GÇQH)"
   ]
 };
 
@@ -261,7 +261,7 @@ window.ALL_SUBJECTS = [
   "Kimya",
   "Biologiya",
   "Zəfər tarixi",
-  "Çağırışaqədərki hazırlıq"
+  "Gənclərin çağırışaqədərki hazırlığı (GÇQH)"
 ];
 
 window.SUBJECT_HOURS = {
@@ -1132,6 +1132,14 @@ window.SUBJECT_HOURS = {
   "11_İkinci xarici dil (Alman dili)": {
     "weekly": 1,
     "annual": 34
+  },
+  "10_Gənclərin çağırışaqədərki hazırlığı (GÇQH)": {
+    "weekly": 2,
+    "annual": 68
+  },
+  "11_Gənclərin çağırışaqədərki hazırlığı (GÇQH)": {
+    "weekly": 2,
+    "annual": 68
   }
 };
 
@@ -13685,6 +13693,58 @@ window.CURRICULUM_TOPICS_DB = {
     "Komplexe Grammatikwiederholung",
     "Komplexe Grammatikwiederholung — Praktik tapşırıqlar",
     "Komplexe Grammatikwiederholung — Yazı və nitq inkişafı",
+    "II Yarımil üzrə ümumiləşdirici dərs",
+    "Böyük Summativ Qiymətləndirmə (BSQ №2)"
+  ],
+  "10_Gənclərin çağırışaqədərki hazırlığı (GÇQH)": [
+    "Azərbaycan Silahlı Qüvvələrinin yaranma tarixi və quruluşu",
+    "Azərbaycan Silahlı Qüvvələrinin yaranma tarixi və quruluşu — Möhkəmləndirmə",
+    "Ümumqoşun nizamnamələri və sıra hazırlığı",
+    "Ümumqoşun nizamnamələri və sıra hazırlığı — Möhkəmləndirmə",
+    "Atəş hazırlığı: Kalaşnikov avtomatının (AK-74) quruluşu və sökülüb-yığılması",
+    "Atəş hazırlığı: Kalaşnikov avtomatının (AK-74) quruluşu və sökülüb-yığılması — Möhkəmləndirmə",
+    "Əl qumbaraları və atəş qaydaları",
+    "Əl qumbaraları və atəş qaydaları — Möhkəmləndirmə",
+    "Ümumiləşdirici təkrar (Bölmə 1)",
+    "Kiçik Summativ Qiymətləndirmə (KSQ №1)",
+    "I Yarımil üzrə ümumiləşdirici dərs",
+    "Böyük Summativ Qiymətləndirmə (BSQ №1)",
+    "Taktiki hazırlıq və hərbi topoqrafiya (xəritə, azimut)",
+    "Taktiki hazırlıq və hərbi topoqrafiya (xəritə, azimut) — Möhkəmləndirmə",
+    "Mülki müdafiə",
+    "Mülki müdafiə — Möhkəmləndirmə",
+    "Kütləvi qırğın silahlarından mühafizə",
+    "Kütləvi qırğın silahlarından mühafizə — Möhkəmləndirmə",
+    "Hərbi-tibbi hazırlıq və döyüş şəraitində ilk yardım",
+    "Hərbi-tibbi hazırlıq və döyüş şəraitində ilk yardım — Möhkəmləndirmə",
+    "Ümumiləşdirici təkrar (Bölmə 2)",
+    "Kiçik Summativ Qiymətləndirmə (KSQ №2)",
+    "II Yarımil üzrə ümumiləşdirici dərs",
+    "Böyük Summativ Qiymətləndirmə (BSQ №2)"
+  ],
+  "11_Gənclərin çağırışaqədərki hazırlığı (GÇQH)": [
+    "Azərbaycan Respublikasının hərbi doktrinası və milli təhlükəsizlik",
+    "Azərbaycan Respublikasının hərbi doktrinası və milli təhlükəsizlik — Möhkəmləndirmə",
+    "Silahlı Qüvvələrin növləri",
+    "Silahlı Qüvvələrin növləri — Möhkəmləndirmə",
+    "Qoşun qolları və hərbi xidmət qaydaları",
+    "Qoşun qolları və hərbi xidmət qaydaları — Möhkəmləndirmə",
+    "Taktiki hazırlıq: manqanın müdafiədə və hücumda fəaliyyəti",
+    "Taktiki hazırlıq: manqanın müdafiədə və hücumda fəaliyyəti — Möhkəmləndirmə",
+    "Ümumiləşdirici təkrar (Bölmə 1)",
+    "Kiçik Summativ Qiymətləndirmə (KSQ №1)",
+    "I Yarımil üzrə ümumiləşdirici dərs",
+    "Böyük Summativ Qiymətləndirmə (BSQ №1)",
+    "Atəş hazırlığı",
+    "Atəş hazırlığı — Möhkəmləndirmə",
+    "Ballistika əsasları və təhlükəsizlik qaydaları",
+    "Ballistika əsasları və təhlükəsizlik qaydaları — Möhkəmləndirmə",
+    "Kütləvi qırğın silahlarından mühafizə və mülki müdafiə",
+    "Kütləvi qırğın silahlarından mühafizə və mülki müdafiə — Möhkəmləndirmə",
+    "Hərbi-tibbi hazırlıq və fövqəladə hallarda təxliyə",
+    "Hərbi-tibbi hazırlıq və fövqəladə hallarda təxliyə — Möhkəmləndirmə",
+    "Ümumiləşdirici təkrar (Bölmə 2)",
+    "Kiçik Summativ Qiymətləndirmə (KSQ №2)",
     "II Yarımil üzrə ümumiləşdirici dərs",
     "Böyük Summativ Qiymətləndirmə (BSQ №2)"
   ]
