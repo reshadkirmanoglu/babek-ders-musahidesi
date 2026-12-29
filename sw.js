@@ -1,5 +1,15 @@
-const CACHE_NAME = "babek-arti-pwa-v2";
-const STATIC_ASSETS = ["/", "/index.html", "/topics-db.js", "/manifest.json", "/icon-192.png", "/icon-512.png"];
+const CACHE_NAME = "ders-dinleme-pwa-v2.6.0";
+const STATIC_ASSETS = [
+  "/",
+  "/index.html",
+  "/topics-db.js",
+  "/manifest.json",
+  "/logo.png",
+  "/favicon.png",
+  "/apple-touch-icon.png",
+  "/icon-192.png",
+  "/icon-512.png"
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -17,15 +27,21 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+self.addEventListener("message", (event) => {
+  if (event.data === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
-  // Never intercept Supabase API calls
-  if (url.hostname.includes("supabase.co")) return;
+  // Never cache Supabase API or version check
+  if (url.hostname.includes("supabase.co") || url.pathname.endsWith("/version.json")) return;
 
-  // Network-first for HTML & app shell so Vercel updates arrive immediately
+  // Network-first for same-origin assets & manifest so updates arrive immediately
   if (req.mode === "navigate" || url.origin === self.location.origin) {
     event.respondWith(
       fetch(req)
