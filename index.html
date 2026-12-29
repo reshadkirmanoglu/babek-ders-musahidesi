@@ -2711,6 +2711,724 @@
     }
 
     // =========================================================================
+    // MONTHLY LISTENING CHART (Seqment Matris + Lollipop Xətti + Seçilmiş Ay Paneli)
+    // =========================================================================
+    const MLC_TONES = {
+      emerald: {
+        key: "emerald",
+        label: "Yüksək",
+        fill: "#065f46",
+        bright: "#10b981",
+        softBg: "rgba(6, 95, 70, 0.24)",
+        softBgLight: "rgba(16, 185, 129, 0.14)",
+        border: "rgba(16, 185, 129, 0.35)",
+        glow: "0 0 18px rgba(16, 185, 129, 0.45)",
+        textColor: "#34d399",
+        textColorLight: "#059669",
+      },
+      blue: {
+        key: "blue",
+        label: "Stabil",
+        fill: "#1e3a8a",
+        bright: "#3b82f6",
+        softBg: "rgba(30, 58, 138, 0.24)",
+        softBgLight: "rgba(59, 130, 246, 0.14)",
+        border: "rgba(59, 130, 246, 0.35)",
+        glow: "0 0 18px rgba(59, 130, 246, 0.45)",
+        textColor: "#60a5fa",
+        textColorLight: "#1769AA",
+      },
+      red: {
+        key: "red",
+        label: "Diqqət",
+        fill: "#7f1d1d",
+        bright: "#ef4444",
+        softBg: "rgba(127, 29, 29, 0.26)",
+        softBgLight: "rgba(239, 68, 68, 0.12)",
+        border: "rgba(239, 68, 68, 0.35)",
+        glow: "0 0 18px rgba(239, 68, 68, 0.45)",
+        textColor: "#f87171",
+        textColorLight: "#dc2626",
+      },
+      empty: {
+        key: "empty",
+        label: "Məlumat yoxdur",
+        fill: "#27272a",
+        bright: "#52525b",
+        softBg: "rgba(255, 255, 255, 0.04)",
+        softBgLight: "rgba(82, 103, 125, 0.08)",
+        border: "rgba(255, 255, 255, 0.09)",
+        glow: "none",
+        textColor: "#71717a",
+        textColorLight: "#52677D",
+      },
+    };
+
+    function getMlcTone(value, ratio, metric) {
+      if (value <= 0) return MLC_TONES.empty;
+      if (metric === "score") {
+        if (ratio >= 0.75) return MLC_TONES.emerald;
+        if (ratio >= 0.5) return MLC_TONES.blue;
+        return MLC_TONES.red;
+      }
+      if (ratio >= 0.7) return MLC_TONES.emerald;
+      if (ratio >= 0.4) return MLC_TONES.blue;
+      return MLC_TONES.red;
+    }
+
+    function formatMlcNumber(n) {
+      return Number.isInteger(n) ? String(n) : n.toFixed(1);
+    }
+
+    function buildMlcSmoothPath(points) {
+      if (points.length === 0) return "";
+      if (points.length === 1) return `M ${points[0].x} ${points[0].y}`;
+      let d = `M ${points[0].x} ${points[0].y}`;
+      for (let i = 1; i < points.length; i++) {
+        const prev = points[i - 1];
+        const curr = points[i];
+        const cpX = (prev.x + curr.x) / 2;
+        d += ` C ${cpX} ${prev.y}, ${cpX} ${curr.y}, ${curr.x} ${curr.y}`;
+      }
+      return d;
+    }
+
+    function MonthlyListeningChart({
+      data,
+      academicYear = "2026 - 2027 tədris ili",
+      maxScore = 100,
+      selectedMonth,
+      onSelectMonth,
+      lightMode = false,
+    }) {
+      const [metric, setMetric] = useState("count");
+      const [view, setView] = useState("matrix");
+      const [hoveredMonth, setHoveredMonth] = useState(null);
+
+      const uid = React.useId().replace(/:/g, "");
+      const lineGradId = `line-grad-${uid}`;
+      const areaGradId = `area-grad-${uid}`;
+      const glowFilterId = `dot-glow-${uid}`;
+
+      const maxCount = useMemo(
+        () => Math.max(...data.map((d) => d.count), 0),
+        [data]
+      );
+
+      const enriched = useMemo(() => {
+        return data.map((item) => {
+          const value = metric === "count" ? item.count : item.count > 0 ? item.avgScore : 0;
+          const ratio =
+            metric === "count"
+              ? maxCount > 0
+                ? item.count / maxCount
+                : 0
+              : item.count > 0 && maxScore > 0
+                ? Math.min(Math.max(item.avgScore / maxScore, 0), 1)
+                : 0;
+          const tone = getMlcTone(value, ratio, metric);
+          return { ...item, value, ratio, tone };
+        });
+      }, [data, metric, maxCount, maxScore]);
+
+      const fallbackKey = useMemo(() => {
+        const withData = enriched.filter((d) => d.count > 0);
+        if (withData.length === 0) return enriched[0]?.key ?? null;
+        return withData.reduce((best, curr) => (curr.value > best.value ? curr : best)).key;
+      }, [enriched]);
+
+      const activeKey = hoveredMonth ?? selectedMonth ?? fallbackKey;
+      const activeItem = enriched.find((d) => d.key === activeKey) ?? null;
+
+      const handleToggleMonth = (key) => {
+        onSelectMonth(selectedMonth === key ? null : key);
+      };
+
+      const svgW = 720;
+      const svgH = 250;
+      const padX = 44;
+      const padTop = 38;
+      const baseY = 204;
+      const usableH = baseY - padTop;
+      const usableW = svgW - padX * 2;
+      const stepX = enriched.length > 1 ? usableW / (enriched.length - 1) : 0;
+
+      const points = enriched.map((item, idx) => ({
+        ...item,
+        x: enriched.length > 1 ? padX + idx * stepX : svgW / 2,
+        y: item.value > 0 ? baseY - item.ratio * usableH : baseY,
+      }));
+
+      const linePath = buildMlcSmoothPath(points);
+      const areaPath =
+        points.length > 1
+          ? `${linePath} L ${points[points.length - 1].x} ${baseY} L ${points[0].x} ${baseY} Z`
+          : "";
+
+      const ringSize = 114;
+      const strokeW = 9;
+      const radius = (ringSize - strokeW) / 2;
+      const circumference = 2 * Math.PI * radius;
+      const ringRatio = activeItem ? activeItem.ratio : 0;
+      const dashOffset = circumference * (1 - ringRatio);
+
+      const TOTAL_SEGMENTS = 10;
+
+      return (
+        <section
+          className={`w-full rounded-3xl p-5 sm:p-6 transition-colors ${
+            lightMode
+              ? "gd-card text-[#263B53]"
+              : "border border-white/10 bg-[#09090b] text-zinc-100 shadow-2xl"
+          }`}
+        >
+          {/* Başlıq və idarəetmə */}
+          <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h2 className="text-lg font-semibold tracking-tight text-white sm:text-xl">
+                  Aylıq Dinləmə Dinamikası
+                </h2>
+                <span
+                  className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                    lightMode
+                      ? "border border-[#C8DDF0] bg-[#EAF4FF] text-[#1769AA]"
+                      : "border border-white/10 bg-white/[0.04] text-zinc-400"
+                  }`}
+                >
+                  {academicYear}
+                </span>
+              </div>
+              <p className={`mt-1 text-xs ${lightMode ? "text-[#52677D]" : "text-zinc-500"}`}>
+                Rənglər nəticəyə görə avtomatik dəyişir — filtrləmək üçün aya klikləyin
+              </p>
+            </div>
+
+            {/* Segmented Controls */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div
+                className={`inline-flex rounded-xl p-1 ${
+                  lightMode
+                    ? "border border-[#C8DDF0] bg-[#EAF4FF]"
+                    : "border border-white/10 bg-white/[0.04]"
+                }`}
+              >
+                {[
+                  { id: "count", label: "Dinləmə sayı" },
+                  { id: "score", label: "Orta bal" },
+                ].map((opt) => {
+                  const isActive = metric === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setMetric(opt.id)}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
+                        isActive
+                          ? lightMode
+                            ? "bg-white text-[#1769AA] font-semibold shadow-sm ring-1 ring-[#C8DDF0]"
+                            : "bg-zinc-800 text-white shadow-sm ring-1 ring-white/10"
+                          : lightMode
+                            ? "text-[#52677D] hover:text-[#263B53]"
+                            : "text-zinc-400 hover:text-zinc-200"
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div
+                className={`inline-flex rounded-xl p-1 ${
+                  lightMode
+                    ? "border border-[#C8DDF0] bg-[#EAF4FF]"
+                    : "border border-white/10 bg-white/[0.04]"
+                }`}
+              >
+                {[
+                  { id: "matrix", label: "Seqment Matris" },
+                  { id: "lollipop", label: "Lollipop Xətti" },
+                ].map((opt) => {
+                  const isActive = view === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setView(opt.id)}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
+                        isActive
+                          ? lightMode
+                            ? "bg-white text-[#1769AA] font-semibold shadow-sm ring-1 ring-[#C8DDF0]"
+                            : "bg-zinc-800 text-white shadow-sm ring-1 ring-white/10"
+                          : lightMode
+                            ? "text-[#52677D] hover:text-[#263B53]"
+                            : "text-zinc-400 hover:text-zinc-200"
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Bento Grid: 70% Qrafik / 30% Seçilmiş Ay Paneli */}
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+            {/* Sol Qrafik Sahəsi */}
+            <div
+              className={`relative flex flex-col justify-between rounded-2xl p-4 sm:p-5 lg:col-span-8 ${
+                lightMode
+                  ? "border border-[#C8DDF0] bg-[#F7FBFF]"
+                  : "border border-white/10 bg-[#111114]"
+              }`}
+            >
+              {/* Rəng izahı */}
+              <div className={`mb-4 flex flex-wrap items-center gap-4 text-[11px] ${lightMode ? "text-[#52677D]" : "text-zinc-400"}`}>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-[#10b981] shadow-[0_0_8px_#10b981]" />
+                  Yüksək
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-[#3b82f6] shadow-[0_0_8px_#3b82f6]" />
+                  Stabil
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-[#ef4444] shadow-[0_0_8px_#ef4444]" />
+                  Diqqət
+                </span>
+              </div>
+
+              {enriched.length === 0 ? (
+                <div className={`flex h-[240px] items-center justify-center text-sm ${lightMode ? "text-[#52677D]" : "text-zinc-500"}`}>
+                  Göstəriləcək aylıq məlumat yoxdur.
+                </div>
+              ) : view === "matrix" ? (
+                /* 1) SEQMENT MATRİS */
+                <div className="relative pt-2 overflow-x-auto">
+                  <div className="pointer-events-none absolute inset-x-0 bottom-8 top-6 flex flex-col justify-between">
+                    {[0, 1, 2, 3].map((row) => (
+                      <div
+                        key={row}
+                        className={`w-full border-t border-dashed ${
+                          lightMode ? "border-[#C8DDF0]" : "border-white/[0.06]"
+                        }`}
+                      />
+                    ))}
+                  </div>
+
+                  <div
+                    className="relative grid gap-1.5 sm:gap-2.5 min-w-[320px]"
+                    style={{ gridTemplateColumns: `repeat(${enriched.length}, minmax(0, 1fr))` }}
+                  >
+                    {enriched.map((item) => {
+                      const isSelected = selectedMonth === item.key;
+                      const isActive = activeKey === item.key;
+                      const filledCount =
+                        item.value > 0
+                          ? Math.max(1, Math.round(item.ratio * TOTAL_SEGMENTS))
+                          : 0;
+                      const toneText = lightMode ? item.tone.textColorLight : item.tone.textColor;
+
+                      return (
+                        <button
+                          key={item.key}
+                          type="button"
+                          onMouseEnter={() => setHoveredMonth(item.key)}
+                          onMouseLeave={() => setHoveredMonth(null)}
+                          onClick={() => handleToggleMonth(item.key)}
+                          className={`group flex flex-col items-center rounded-xl px-1 py-2 transition-colors focus:outline-none ${
+                            isSelected
+                              ? lightMode
+                                ? "bg-[#DCEBFA] ring-1 ring-[#8CBCE6]"
+                                : "bg-white/[0.06] ring-1 ring-white/15"
+                              : lightMode
+                                ? "hover:bg-[#EAF4FF]"
+                                : "hover:bg-white/[0.03]"
+                          }`}
+                        >
+                          <span
+                            className="mb-2 text-[11px] font-semibold tabular-nums transition-colors"
+                            style={{ color: item.value > 0 ? toneText : lightMode ? "#94A3B8" : "#52525b" }}
+                          >
+                            {item.value > 0 ? formatMlcNumber(item.value) : "0"}
+                          </span>
+
+                          <div className="flex h-[176px] w-full max-w-[34px] flex-col-reverse items-center justify-start gap-1.5">
+                            {item.value <= 0 ? (
+                              <span
+                                className={`mb-0.5 h-1 w-5 rounded-full transition-colors ${
+                                  lightMode
+                                    ? "bg-[#CBD5E1] group-hover:bg-[#94A3B8]"
+                                    : "bg-white/10 group-hover:bg-white/25"
+                                }`}
+                              />
+                            ) : (
+                              Array.from({ length: filledCount }).map((_, segIdx) => {
+                                const isTop = segIdx === filledCount - 1;
+                                const segOpacity = 0.55 + (segIdx / Math.max(filledCount, 1)) * 0.45;
+                                return (
+                                  <span
+                                    key={segIdx}
+                                    className="h-3 w-full rounded-full border transition-all duration-300"
+                                    style={{
+                                      background: isTop
+                                        ? `linear-gradient(180deg, ${item.tone.bright}, ${item.tone.fill})`
+                                        : item.tone.fill,
+                                      borderColor: isTop
+                                        ? `${item.tone.bright}99`
+                                        : `${item.tone.bright}40`,
+                                      opacity: isActive ? 1 : segOpacity,
+                                      boxShadow: isTop && isActive ? item.tone.glow : "none",
+                                    }}
+                                  />
+                                );
+                              })
+                            )}
+                          </div>
+
+                          <span
+                            className={`mt-2.5 text-[11px] font-medium transition-colors ${
+                              isSelected || isActive
+                                ? lightMode
+                                  ? "text-[#1769AA] font-bold"
+                                  : "text-white"
+                                : lightMode
+                                  ? "text-[#52677D]"
+                                  : "text-zinc-500"
+                            }`}
+                          >
+                            {item.key}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : (
+                /* 2) LOLLIPOP XƏTTİ */
+                <div className="w-full overflow-x-auto">
+                  <svg
+                    viewBox={`0 0 ${svgW} ${svgH}`}
+                    className="h-auto w-full min-w-[520px] select-none"
+                    onMouseLeave={() => setHoveredMonth(null)}
+                  >
+                    <defs>
+                      <linearGradient
+                        id={lineGradId}
+                        gradientUnits="userSpaceOnUse"
+                        x1="0"
+                        y1={baseY}
+                        x2="0"
+                        y2={padTop}
+                      >
+                        <stop offset="0%" stopColor="#ef4444" stopOpacity="0.65" />
+                        <stop offset="50%" stopColor="#3b82f6" stopOpacity="0.85" />
+                        <stop offset="100%" stopColor="#10b981" stopOpacity="0.95" />
+                      </linearGradient>
+
+                      <linearGradient
+                        id={areaGradId}
+                        gradientUnits="userSpaceOnUse"
+                        x1="0"
+                        y1={padTop}
+                        x2="0"
+                        y2={baseY}
+                      >
+                        <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.18" />
+                        <stop offset="100%" stopColor={lightMode ? "#F7FBFF" : "#09090b"} stopOpacity="0" />
+                      </linearGradient>
+
+                      <filter id={glowFilterId} x="-60%" y="-60%" width="220%" height="220%">
+                        <feGaussianBlur stdDeviation="4" result="blur" />
+                        <feMerge>
+                          <feMergeNode in="blur" />
+                          <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                      </filter>
+                    </defs>
+
+                    {[0, 0.33, 0.66, 1].map((t) => {
+                      const gy = baseY - t * usableH;
+                      return (
+                        <line
+                          key={t}
+                          x1={padX - 14}
+                          y1={gy}
+                          x2={svgW - padX + 14}
+                          y2={gy}
+                          stroke={lightMode ? "#C8DDF0" : "rgba(255,255,255,0.06)"}
+                          strokeDasharray="4 5"
+                          strokeWidth="1"
+                        />
+                      );
+                    })}
+
+                    {areaPath && <path d={areaPath} fill={`url(#${areaGradId})`} />}
+                    {linePath && (
+                      <path
+                        d={linePath}
+                        fill="none"
+                        stroke={`url(#${lineGradId})`}
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                      />
+                    )}
+
+                    {points.map((p) => {
+                      const isSelected = selectedMonth === p.key;
+                      const isActive = activeKey === p.key;
+                      const hitW = enriched.length > 1 ? stepX : 80;
+                      const toneText = lightMode ? p.tone.textColorLight : p.tone.textColor;
+
+                      return (
+                        <g
+                          key={p.key}
+                          className="cursor-pointer"
+                          onMouseEnter={() => setHoveredMonth(p.key)}
+                          onClick={() => handleToggleMonth(p.key)}
+                        >
+                          <rect
+                            x={p.x - hitW / 2}
+                            y={padTop - 24}
+                            width={hitW}
+                            height={svgH - padTop + 20}
+                            rx="10"
+                            fill={
+                              isSelected
+                                ? lightMode
+                                  ? "rgba(23,105,170,0.10)"
+                                  : "rgba(255,255,255,0.045)"
+                                : isActive
+                                  ? lightMode
+                                    ? "rgba(23,105,170,0.05)"
+                                    : "rgba(255,255,255,0.02)"
+                                  : "transparent"
+                            }
+                          />
+
+                          {p.value > 0 && (
+                            <line
+                              x1={p.x}
+                              y1={baseY}
+                              x2={p.x}
+                              y2={p.y}
+                              stroke={p.tone.bright}
+                              strokeOpacity={isActive ? 0.9 : 0.45}
+                              strokeWidth={isActive ? 2.5 : 1.75}
+                              strokeLinecap="round"
+                            />
+                          )}
+
+                          {p.value <= 0 ? (
+                            <circle
+                              cx={p.x}
+                              cy={baseY}
+                              r={isActive ? 4 : 3}
+                              fill={
+                                lightMode
+                                  ? isActive
+                                    ? "#94A3B8"
+                                    : "#CBD5E1"
+                                  : isActive
+                                    ? "rgba(255,255,255,0.4)"
+                                    : "rgba(255,255,255,0.16)"
+                              }
+                            />
+                          ) : (
+                            <>
+                              <circle
+                                cx={p.x}
+                                cy={p.y}
+                                r={isActive ? 11 : 7.5}
+                                fill={p.tone.bright}
+                                fillOpacity={isActive ? 0.28 : 0.16}
+                                filter={isActive ? `url(#${glowFilterId})` : undefined}
+                              />
+                              <circle
+                                cx={p.x}
+                                cy={p.y}
+                                r={isActive ? 5.5 : 4.5}
+                                fill={p.tone.bright}
+                                stroke={lightMode ? "#FFFFFF" : "#09090b"}
+                                strokeWidth="2"
+                              />
+                              <text
+                                x={p.x}
+                                y={p.y - 16}
+                                textAnchor="middle"
+                                fontSize="11"
+                                fontWeight="600"
+                                fill={toneText}
+                              >
+                                {formatMlcNumber(p.value)}
+                              </text>
+                            </>
+                          )}
+
+                          <text
+                            x={p.x}
+                            y={baseY + 26}
+                            textAnchor="middle"
+                            fontSize="11"
+                            fontWeight={isSelected || isActive ? "600" : "500"}
+                            fill={
+                              isSelected || isActive
+                                ? lightMode
+                                  ? "#1769AA"
+                                  : "#ffffff"
+                                : lightMode
+                                  ? "#52677D"
+                                  : "#71717a"
+                            }
+                          >
+                            {p.key}
+                          </text>
+                        </g>
+                      );
+                    })}
+                  </svg>
+                </div>
+              )}
+            </div>
+
+            {/* Sağ Panel: Canlı Seçilmiş Ay Paneli */}
+            <aside
+              className={`flex flex-col justify-between rounded-2xl p-5 lg:col-span-4 ${
+                lightMode
+                  ? "border border-[#C8DDF0] bg-[#F7FBFF]"
+                  : "border border-white/10 bg-[#111114]"
+              }`}
+            >
+              {activeItem ? (
+                <>
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <span className={`text-[11px] font-medium uppercase tracking-wider ${lightMode ? "text-[#52677D]" : "text-zinc-500"}`}>
+                        Seçilmiş Ay Paneli
+                      </span>
+                      <h3 className="mt-1 text-xl font-semibold text-white">{activeItem.label}</h3>
+                    </div>
+                    <span
+                      className="inline-flex shrink-0 items-center rounded-full border px-2.5 py-1 text-[11px] font-medium"
+                      style={{
+                        backgroundColor: lightMode ? activeItem.tone.softBgLight : activeItem.tone.softBg,
+                        borderColor: activeItem.tone.border,
+                        color: lightMode ? activeItem.tone.textColorLight : activeItem.tone.textColor,
+                      }}
+                    >
+                      {activeItem.tone.label}
+                    </span>
+                  </div>
+
+                  {/* Dairəvi SVG progress halqası */}
+                  <div className="my-5 flex items-center justify-center">
+                    <div className="relative flex items-center justify-center">
+                      <svg width={ringSize} height={ringSize} className="-rotate-90">
+                        <circle
+                          cx={ringSize / 2}
+                          cy={ringSize / 2}
+                          r={radius}
+                          fill="none"
+                          stroke={lightMode ? "#DCEBFA" : "rgba(255,255,255,0.07)"}
+                          strokeWidth={strokeW}
+                        />
+                        <circle
+                          cx={ringSize / 2}
+                          cy={ringSize / 2}
+                          r={radius}
+                          fill="none"
+                          stroke={activeItem.tone.bright}
+                          strokeWidth={strokeW}
+                          strokeLinecap="round"
+                          strokeDasharray={circumference}
+                          strokeDashoffset={dashOffset}
+                          className="transition-all duration-500 ease-out"
+                          style={{
+                            filter:
+                              activeItem.value > 0
+                                ? `drop-shadow(0 0 8px ${activeItem.tone.bright})`
+                                : "none",
+                          }}
+                        />
+                      </svg>
+                      <div className="absolute flex flex-col items-center text-center">
+                        <span className="text-2xl font-bold tabular-nums text-white">
+                          {metric === "count"
+                            ? activeItem.count
+                            : activeItem.count > 0
+                              ? formatMlcNumber(activeItem.avgScore)
+                              : "—"}
+                        </span>
+                        <span className={`text-[10px] ${lightMode ? "text-[#52677D]" : "text-zinc-400"}`}>
+                          {metric === "count" ? "Dinləmə" : "Orta bal"}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Metrik kartlar */}
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div
+                      className={`rounded-xl p-3 ${
+                        lightMode
+                          ? "border border-[#C8DDF0] bg-white"
+                          : "border border-white/[0.07] bg-white/[0.03]"
+                      }`}
+                    >
+                      <p className={`text-[11px] ${lightMode ? "text-[#52677D]" : "text-zinc-500"}`}>Dinləmə sayı</p>
+                      <p className="mt-1 text-lg font-semibold tabular-nums text-white">
+                        {activeItem.count}
+                      </p>
+                    </div>
+                    <div
+                      className={`rounded-xl p-3 ${
+                        lightMode
+                          ? "border border-[#C8DDF0] bg-white"
+                          : "border border-white/[0.07] bg-white/[0.03]"
+                      }`}
+                    >
+                      <p className={`text-[11px] ${lightMode ? "text-[#52677D]" : "text-zinc-500"}`}>Orta bal</p>
+                      <p className="mt-1 text-lg font-semibold tabular-nums text-white">
+                        {activeItem.count > 0 ? formatMlcNumber(activeItem.avgScore) : "—"}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Filtr sıfırlama düyməsi */}
+                  <div className="mt-4">
+                    {selectedMonth ? (
+                      <button
+                        type="button"
+                        onClick={() => onSelectMonth(null)}
+                        className={`w-full rounded-xl px-3 py-2 text-xs font-medium transition-colors ${
+                          lightMode
+                            ? "border border-[#C8DDF0] bg-[#DCEBFA] text-[#1769AA] hover:bg-[#C8DDF0]"
+                            : "border border-white/10 bg-white/[0.05] text-zinc-200 hover:bg-white/[0.1]"
+                        }`}
+                      >
+                        Filtri sıfırla ({selectedMonth})
+                      </button>
+                    ) : (
+                      <p className={`text-center text-[11px] ${lightMode ? "text-[#52677D]" : "text-zinc-500"}`}>
+                        Süzgəcdən keçirmək üçün sol tərəfdəki aya klikləyin
+                      </p>
+                    )}
+                  </div>
+                </>
+              ) : (
+                <div className={`flex h-full items-center justify-center text-sm ${lightMode ? "text-[#52677D]" : "text-zinc-500"}`}>
+                  Ay seçilməyib
+                </div>
+              )}
+            </aside>
+          </div>
+        </section>
+      );
+    }
+
+    // =========================================================================
     // MAIN APPLICATION — GREEN DECK SHELL (240px #000 Sidebar + #121212 Canvas + Persistent Bottom Bar)
     // =========================================================================
     function App() {
@@ -3884,127 +4602,34 @@
               </div>
             </div>
 
-            {/* ROW 3: INTERACTIVE MONTHLY DYNAMICS CHART */}
-            <div className="gd-card p-5 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h2 className="text-base font-bold text-white flex flex-wrap items-center gap-2">
-                    <span>Aylıq Dinləmə Dinamikası</span>
-                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#282828] text-[#B3B3B3] gd-mono font-semibold">
-                      {academicYearFilter === "all" ? "Bütün illər" : `${academicYearFilter} tədris ili`}
-                    </span>
-                  </h2>
-                  <p className="text-xs text-[#A7A7A7] mt-0.5">
-                    Aya klikləyərək həmin ay üzrə filtr tətbiq edə bilərsiniz (real bazadan hesablanır)
-                  </p>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setMonthlyMetric("count")}
-                    className={`gd-chip !py-1.5 !px-3 !text-xs ${monthlyMetric === "count" ? "gd-chip-active" : ""}`}
-                  >
-                    Dinləmə sayı
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setMonthlyMetric("avg")}
-                    className={`gd-chip !py-1.5 !px-3 !text-xs ${monthlyMetric === "avg" ? "gd-chip-active" : ""}`}
-                  >
-                    Orta bal
-                  </button>
-                </div>
-              </div>
-
-              {dashboardData.yearScopedObs.length === 0 ? (
-                <div className="py-8 text-center rounded-[12px] bg-[#181818] border border-[#282828]">
-                  <div className="text-sm font-semibold text-[#A7A7A7]">
-                    {academicYearFilter === "all"
-                      ? "Hələ heç bir dərs dinləməsi qeydə alınmayıb."
-                      : `${academicYearFilter} tədris ili üzrə aylıq məlumat yoxdur.`}
-                  </div>
-                </div>
-              ) : (
-                <div className="space-y-3">
-                  {/* Hover info bar */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-[8px] bg-[#181818] border border-[#282828] text-xs">
-                    {hoveredMonthIdx !== null && dashboardData.monthlyDynamics[hoveredMonthIdx] ? (() => {
-                      const hm = dashboardData.monthlyDynamics[hoveredMonthIdx];
-                      return (
-                        <>
-                          <span className="font-bold text-white">{hm.fullLabel}</span>
-                          <div className="flex items-center gap-4 gd-mono">
-                            <span className="text-[#4ADE80]"><b>{hm.count}</b> dərs</span>
-                            <span className="text-[#38BDF8]"><b>{hm.teachersCount}</b> müəllim</span>
-                            <span className={scoreTextColor(hm.avg)}>Orta: <b>{hm.avg}/100</b></span>
-                          </div>
-                        </>
-                      );
-                    })() : (
-                      <span className="text-[#A7A7A7]">
-                        Ətraflı göstəricilər üçün ay sütununun üzərinə gəlin və ya filtrləmək üçün klikləyin
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Responsive interactive bar chart */}
-                  <div className="grid grid-cols-5 sm:grid-cols-10 gap-2 items-end h-44 pt-5 px-1">
-                    {dashboardData.monthlyDynamics.map((m, idx) => {
-                      const val = monthlyMetric === "count" ? m.count : m.avg;
-                      const maxRef = monthlyMetric === "count" ? maxMonthlyVal : 100;
-                      const pct = val > 0 ? Math.max(10, Math.round((val / maxRef) * 100)) : 3;
-                      const isActive = monthFilter === m.ym;
-                      const isHovered = hoveredMonthIdx === idx;
-                      return (
-                        <button
-                          key={m.ym}
-                          type="button"
-                          onMouseEnter={() => setHoveredMonthIdx(idx)}
-                          onMouseLeave={() => setHoveredMonthIdx(null)}
-                          onClick={() => {
-                            setMonthFilter((prev) => (prev === m.ym ? "all" : m.ym));
-                            setSelectedTeacher(null);
-                          }}
-                          className="flex flex-col items-center justify-end h-full gap-1.5 group focus:outline-none"
-                          title={`${m.fullLabel}: ${m.count} dərs, Orta bal ${m.avg}/100`}
-                        >
-                          <span className={`gd-mono text-[11px] font-bold transition ${
-                            val > 0
-                              ? isActive || isHovered
-                                ? "text-[#4ADE80]"
-                                : "text-white"
-                              : "text-[#535353]"
-                          }`}>
-                            {val > 0 ? val : "0"}
-                          </span>
-                          <div className="w-full max-w-[38px] h-28 rounded-[8px] bg-[#282828]/50 flex items-end overflow-hidden p-0.5">
-                            <div
-                              style={{ height: `${pct}%` }}
-                              className={`w-full rounded-[6px] transition-all duration-300 ${
-                                val === 0
-                                  ? "bg-[#333333]/60"
-                                  : isActive
-                                  ? "bg-[#1DB954] shadow-[0_0_14px_rgba(29,185,84,0.5)]"
-                                  : isHovered
-                                  ? "bg-[#4ADE80]"
-                                  : monthlyMetric === "avg" && m.avg < 65
-                                  ? "bg-[#E22134]/85"
-                                  : "bg-[#1DB954]/70 group-hover:bg-[#4ADE80]"
-                              }`}
-                            />
-                          </div>
-                          <span className={`text-[11px] font-semibold transition ${
-                            isActive ? "text-[#4ADE80] font-bold" : "text-[#A7A7A7] group-hover:text-white"
-                          }`}>
-                            {m.shortLabel}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-            </div>
+            {/* ROW 3: MONTHLY LISTENING CHART (Seqment Matris & Lollipop Xətti + Seçilmiş Ay Paneli) */}
+            <MonthlyListeningChart
+              data={dashboardData.monthlyDynamics.map((m) => ({
+                key: m.shortLabel,
+                ym: m.ym,
+                label: m.fullLabel,
+                count: m.count,
+                avgScore: m.avg
+              }))}
+              academicYear={academicYearFilter === "all" ? "Bütün tədris illəri" : `${academicYearFilter} tədris ili`}
+              maxScore={100}
+              selectedMonth={
+                monthFilter === "all"
+                  ? null
+                  : (dashboardData.monthlyDynamics.find((m) => m.ym === monthFilter)?.shortLabel || null)
+              }
+              onSelectMonth={(monthKey) => {
+                if (!monthKey) {
+                  setMonthFilter("all");
+                  setSelectedTeacher(null);
+                  return;
+                }
+                const found = dashboardData.monthlyDynamics.find((m) => m.shortLabel === monthKey);
+                setMonthFilter(found ? found.ym : "all");
+                setSelectedTeacher(null);
+              }}
+              lightMode={lightMode}
+            />
 
             {/* BENTO ROW 2: 8-Col Area Chart + 4-Col Alerts Section */}
             <div className="grid grid-cols-12 gap-4">
