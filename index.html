@@ -1980,11 +1980,22 @@
     // MAIN APPLICATION — GREEN DECK SHELL (240px #000 Sidebar + #121212 Canvas + Persistent Bottom Bar)
     // =========================================================================
     function App() {
+      const getAcademicYearForDate = (dateStr) => {
+        if (!dateStr || dateStr.length < 7) return "2026-2027";
+        const [y, m] = dateStr.split("-").map(Number);
+        if (!y || !m) return "2026-2027";
+        return m >= 9 ? `${y}-${y + 1}` : `${y - 1}-${y}`;
+      };
+
       const isAdminRoute = window.location.pathname.toLowerCase().startsWith("/admin");
       const [user, setUser] = useState(null);
       const [lightMode, setLightMode] = useState(() => localStorage.getItem("babek_theme") === "light");
       const [userMenuOpen, setUserMenuOpen] = useState(false);
+      const [yearMenuOpen, setYearMenuOpen] = useState(false);
       const [monthMenuOpen, setMonthMenuOpen] = useState(false);
+      const [analysisTab, setAnalysisTab] = useState("teachers"); // teachers | subjects | grades
+      const [monthlyMetric, setMonthlyMetric] = useState("count"); // count | avg
+      const [hoveredMonthIdx, setHoveredMonthIdx] = useState(null);
       const [topicMenuOpen, setTopicMenuOpen] = useState(false);
       const [gradeMenuOpen, setGradeMenuOpen] = useState(false);
       const [hoveredGradeNum, setHoveredGradeNum] = useState(null);
@@ -2004,6 +2015,7 @@
       const [selectedSchoolFilter, setSelectedSchoolFilter] = useState("all");
       const [schoolTypeFilter, setSchoolTypeFilter] = useState("all");
       const [globalSearch, setGlobalSearch] = useState("");
+      const [academicYearFilter, setAcademicYearFilter] = useState(() => getAcademicYearForDate(new Date().toISOString().slice(0, 10)));
       const [monthFilter, setMonthFilter] = useState(() => new Date().toISOString().slice(0, 7));
       const [viewingObs, setViewingObs] = useState(null);
       const [activeRemarkCritId, setActiveRemarkCritId] = useState(null);
@@ -2094,16 +2106,41 @@
         return () => { active = false; };
       }, []);
 
-      const availableMonths = useMemo(() => {
+      const availableAcademicYears = useMemo(() => {
         const set = new Set();
-        set.add(new Date().toISOString().slice(0, 7));
+        set.add(getAcademicYearForDate(new Date().toISOString().slice(0, 10)));
         observations.forEach((o) => {
           if (o.lesson_date && o.lesson_date.length >= 7) {
-            set.add(o.lesson_date.slice(0, 7));
+            set.add(getAcademicYearForDate(o.lesson_date));
           }
         });
         return Array.from(set).sort().reverse();
       }, [observations]);
+
+      const availableMonths = useMemo(() => {
+        const set = new Set();
+        const todayYm = new Date().toISOString().slice(0, 7);
+        if (academicYearFilter === "all" || getAcademicYearForDate(todayYm + "-01") === academicYearFilter) {
+          set.add(todayYm);
+        }
+        observations.forEach((o) => {
+          if (o.lesson_date && o.lesson_date.length >= 7) {
+            if (academicYearFilter === "all" || getAcademicYearForDate(o.lesson_date) === academicYearFilter) {
+              set.add(o.lesson_date.slice(0, 7));
+            }
+          }
+        });
+        return Array.from(set).sort().reverse();
+      }, [observations, academicYearFilter]);
+
+      const handleAcademicYearChange = (nextYear) => {
+        setAcademicYearFilter(nextYear);
+        setYearMenuOpen(false);
+        setSelectedTeacher(null);
+        if (nextYear !== "all" && monthFilter !== "all" && getAcademicYearForDate(monthFilter + "-01") !== nextYear) {
+          setMonthFilter("all");
+        }
+      };
 
       const schoolTeachers = useMemo(() => {
         const set = new Set();
@@ -2513,6 +2550,7 @@
         return observations.filter((o) => {
           if (user?.role !== "rts_mudir" && o.school_id !== user?.school_id) return false;
           if (user?.role === "rts_mudir" && selectedSchoolFilter !== "all" && o.school_id !== selectedSchoolFilter) return false;
+          if (academicYearFilter !== "all" && getAcademicYearForDate(o.lesson_date) !== academicYearFilter) return false;
           if (monthFilter !== "all" && !o.lesson_date?.startsWith(monthFilter)) return false;
           if (q) {
             const hay = `${o.teacher_name} ${o.subject} ${o.grade} ${o.topic} ${getSchoolName(o.school_id)}`.toLowerCase();
@@ -2520,11 +2558,16 @@
           }
           return true;
         });
-      }, [observations, user, selectedSchoolFilter, monthFilter, globalSearch]);
+      }, [observations, user, selectedSchoolFilter, academicYearFilter, monthFilter, globalSearch]);
 
       const dashboardData = useMemo(() => {
-        const scopedObs = observations.filter((o) => {
+        const yearScopedObs = observations.filter((o) => {
           if (user?.role !== "rts_mudir" && o.school_id !== user?.school_id) return false;
+          if (academicYearFilter !== "all" && getAcademicYearForDate(o.lesson_date) !== academicYearFilter) return false;
+          return true;
+        });
+
+        const scopedObs = yearScopedObs.filter((o) => {
           if (monthFilter !== "all" && !o.lesson_date?.startsWith(monthFilter)) return false;
           return true;
         });
@@ -2544,6 +2587,9 @@
         });
 
         const totalLessons = scopedObs.length;
+        const uniqueTeachersCount = new Set(
+          scopedObs.map((o) => (o.teacher_name || "").trim()).filter(Boolean)
+        ).size;
         const avgAll = totalLessons ? Math.round(scopedObs.reduce((a, b) => a + b.total_score, 0) / totalLessons) : 0;
         const activeSchools = bySchool.filter((s) => s.total > 0).length;
         const inactiveSchools = 36 - activeSchools;
@@ -2572,20 +2618,129 @@
             value: o.total_score || 0
           }));
 
+        // Monthly dynamics across the selected academic year (real database aggregation)
+        let monthKeys = [];
+        if (academicYearFilter !== "all" && academicYearFilter.includes("-")) {
+          const [sy, ey] = academicYearFilter.split("-").map(Number);
+          monthKeys = [
+            `${sy}-09`, `${sy}-10`, `${sy}-11`, `${sy}-12`,
+            `${ey}-01`, `${ey}-02`, `${ey}-03`, `${ey}-04`, `${ey}-05`, `${ey}-06`
+          ];
+          yearScopedObs.forEach((o) => {
+            const ym = o.lesson_date?.slice(0, 7);
+            if (ym && !monthKeys.includes(ym)) monthKeys.push(ym);
+          });
+          monthKeys.sort();
+        } else {
+          const mSet = new Set(yearScopedObs.map((o) => o.lesson_date?.slice(0, 7)).filter(Boolean));
+          monthKeys = Array.from(mSet).sort().slice(-12);
+        }
+
+        const monthlyDynamics = monthKeys.map((ym) => {
+          const list = yearScopedObs.filter((o) => o.lesson_date?.startsWith(ym));
+          const count = list.length;
+          const avg = count ? Math.round(list.reduce((a, b) => a + (b.total_score || 0), 0) / count) : 0;
+          const teachersCount = new Set(list.map((o) => (o.teacher_name || "").trim()).filter(Boolean)).size;
+          const mNum = ym.split("-")[1];
+          const shortLabel = (AZ_MONTHS[mNum] || mNum).slice(0, 3);
+          return {
+            ym,
+            shortLabel,
+            fullLabel: formatMonthLabel(ym),
+            count,
+            avg,
+            teachersCount
+          };
+        });
+
+        // Statistical breakdown: Teachers, Subjects, Grades (100% real data)
+        const teacherMap = new Map();
+        const subjectMap = new Map();
+        const gradeMap = new Map();
+
+        scopedObs.forEach((o) => {
+          const tName = (o.teacher_name || "").trim() || "Adsız müəllim";
+          if (!teacherMap.has(tName)) teacherMap.set(tName, { name: tName, scores: [], subjects: new Set(), lowCount: 0 });
+          const tRec = teacherMap.get(tName);
+          tRec.scores.push(o.total_score || 0);
+          if (o.subject) tRec.subjects.add(o.subject);
+          if ((o.total_score || 0) < 65) tRec.lowCount += 1;
+
+          const sName = (o.subject || "").trim() || "Digər";
+          if (!subjectMap.has(sName)) subjectMap.set(sName, { name: sName, scores: [], teachers: new Set(), lowCount: 0 });
+          const sRec = subjectMap.get(sName);
+          sRec.scores.push(o.total_score || 0);
+          if (o.teacher_name) sRec.teachers.add(o.teacher_name);
+          if ((o.total_score || 0) < 65) sRec.lowCount += 1;
+
+          const gName = (o.grade || "").trim() || "—";
+          if (!gradeMap.has(gName)) gradeMap.set(gName, { name: gName, scores: [], subjects: new Set(), lowCount: 0 });
+          const gRec = gradeMap.get(gName);
+          gRec.scores.push(o.total_score || 0);
+          if (o.subject) gRec.subjects.add(o.subject);
+          if ((o.total_score || 0) < 65) gRec.lowCount += 1;
+        });
+
+        const byTeacher = Array.from(teacherMap.values())
+          .map((r) => ({
+            name: r.name,
+            count: r.scores.length,
+            avg: Math.round(r.scores.reduce((a, b) => a + b, 0) / r.scores.length),
+            min: Math.min(...r.scores),
+            max: Math.max(...r.scores),
+            lowCount: r.lowCount,
+            meta: Array.from(r.subjects).slice(0, 2).join(", ")
+          }))
+          .sort((a, b) => b.avg - a.avg || b.count - a.count);
+
+        const bySubject = Array.from(subjectMap.values())
+          .map((r) => ({
+            name: r.name,
+            count: r.scores.length,
+            avg: Math.round(r.scores.reduce((a, b) => a + b, 0) / r.scores.length),
+            min: Math.min(...r.scores),
+            max: Math.max(...r.scores),
+            lowCount: r.lowCount,
+            meta: `${r.teachers.size} müəllim`
+          }))
+          .sort((a, b) => b.count - a.count || b.avg - a.avg);
+
+        const byGrade = Array.from(gradeMap.values())
+          .map((r) => ({
+            name: r.name,
+            count: r.scores.length,
+            avg: Math.round(r.scores.reduce((a, b) => a + b, 0) / r.scores.length),
+            min: Math.min(...r.scores),
+            max: Math.max(...r.scores),
+            lowCount: r.lowCount,
+            meta: `${r.subjects.size} fənn`
+          }))
+          .sort((a, b) => {
+            const na = parseInt(a.name, 10) || 99;
+            const nb = parseInt(b.name, 10) || 99;
+            return na - nb || a.name.localeCompare(b.name, "az");
+          });
+
         return {
+          yearScopedObs,
           scopedObs,
           bySchool: filteredSchools,
           allSchoolsStats: bySchool,
           totalLessons,
+          uniqueTeachersCount,
           avgAll,
           activeSchools,
           inactiveSchools,
           lowScoreObs,
           criteriaStats,
           weakCriteria,
-          trendPoints
+          trendPoints,
+          monthlyDynamics,
+          byTeacher,
+          bySubject,
+          byGrade
         };
-      }, [observations, user, monthFilter, schoolTypeFilter, globalSearch]);
+      }, [observations, user, academicYearFilter, monthFilter, schoolTypeFilter, globalSearch]);
 
       const exportArchiveExcel = () => {
         if (!visibleObservations.length) { showToast("İxrac ediləcək qeyd yoxdur."); return; }
@@ -2685,102 +2840,184 @@
               }))
           : dashboardData.trendPoints;
 
+        const maxMonthlyVal = Math.max(
+          1,
+          ...dashboardData.monthlyDynamics.map((m) => (monthlyMetric === "count" ? m.count : m.avg))
+        );
+        const analysisRows =
+          analysisTab === "teachers"
+            ? dashboardData.byTeacher
+            : analysisTab === "subjects"
+            ? dashboardData.bySubject
+            : dashboardData.byGrade;
+
         return (
           <div className="space-y-4">
-            {/* BENTO ROW 1: 12-Col Bento Grid (Hero 5 + KPI 2 + KPI 3 + KPI 2) */}
-            <div className="grid grid-cols-12 gap-4">
-              {/* Hero Bento Tile (5 cols) */}
-              <div className={`col-span-12 lg:col-span-5 gd-card p-5 flex flex-col justify-between gap-4 relative ${monthMenuOpen ? "z-40" : "z-20"}`}>
-                <div>
-                  <div className="gd-overline text-[#4ADE80]">
-                    {isRts ? "Elm və Təhsil Nazirliyi • Babək RTŞ" : getRoleLabel(user.role)}
-                  </div>
-                  <h1 className="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-white mt-1 leading-snug">
-                    {isRts ? "Rayon İcmalı (36 Məktəb)" : getSchoolName(user.school_id)}
-                  </h1>
-                </div>
-
+            {/* ROW 1: COMPACT DASHBOARD HEADER (Məktəb adı + Tədris ili + Ay seçimi + Əsas düymə) */}
+            <div className={`gd-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 relative ${(yearMenuOpen || monthMenuOpen) ? "z-40" : "z-20"}`}>
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  {/* Modern Month Dropdown Menu */}
-                  <div className="relative">
-                    <button
-                      type="button"
-                      onClick={() => setMonthMenuOpen((v) => !v)}
-                      className="gd-btn-secondary !h-9 !px-3.5"
-                    >
-                      <span>{formatMonthLabel(monthFilter)}</span>
-                      <Icon name="chevronDown" size={14} className={monthMenuOpen ? "rotate-180 transition" : "transition"} />
-                    </button>
-                    {monthMenuOpen && (
-                      <>
-                        <div className="fixed inset-0 z-30" onClick={() => setMonthMenuOpen(false)} />
-                        <div className="m3-menu absolute left-0 mt-2 w-48 z-40 max-h-64 overflow-y-auto">
-                          <button
-                            type="button"
-                            onClick={() => { setMonthFilter("all"); setMonthMenuOpen(false); }}
-                            className={`m3-menu-item ${monthFilter === "all" ? "m3-menu-item-active" : ""}`}
-                          >
-                            <span>Bütün tarixlər</span>
-                            {monthFilter === "all" && <Icon name="check" size={14} />}
-                          </button>
-                          {availableMonths.map((m) => (
-                            <button
-                              key={m}
-                              type="button"
-                              onClick={() => { setMonthFilter(m); setMonthMenuOpen(false); }}
-                              className={`m3-menu-item ${monthFilter === m ? "m3-menu-item-active" : ""}`}
-                            >
-                              <span>{formatMonthLabel(m)}</span>
-                              {monthFilter === m && <Icon name="check" size={14} />}
-                            </button>
-                          ))}
-                        </div>
-                      </>
-                    )}
-                  </div>
-
-                  {!isRts ? (
-                    <button
-                      type="button"
-                      onClick={() => { resetForm(); setTab("new"); }}
-                      className="gd-btn-primary !h-9"
-                    >
-                      <Icon name="plus" size={14} />
-                      <span>YENİ DƏRS DİNLƏMƏ</span>
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={exportRtsSummaryExcel}
-                      className="gd-btn-primary !h-9"
-                    >
-                      <Icon name="download" size={14} />
-                      <span>EXCEL HESABAT</span>
-                    </button>
-                  )}
+                  <span className="gd-overline text-[#4ADE80]">
+                    {isRts ? "Elm və Təhsil Nazirliyi • Babək RTŞ" : getRoleLabel(user.role)}
+                  </span>
+                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#282828] text-[#B3B3B3] gd-mono font-semibold">
+                    {academicYearFilter === "all" ? "Bütün tədris illəri" : `${academicYearFilter} tədris ili`} • {formatMonthLabel(monthFilter)}
+                  </span>
                 </div>
+                <h1 className="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-white mt-1 leading-snug truncate">
+                  {isRts ? "Rayon İcmalı (36 Məktəb)" : getSchoolName(user.school_id)}
+                </h1>
               </div>
 
-              {/* KPI Bento Tile 1 (2 cols) */}
-              <div className="col-span-6 sm:col-span-4 lg:col-span-2 gd-card gd-card-hover p-4 flex flex-col justify-between">
-                <div className="flex items-center justify-between">
-                  <span className="gd-overline text-[#A7A7A7]">Dərslər</span>
-                  <span className="w-7 h-7 rounded-full bg-[#1DB954]/15 text-[#1DB954] flex items-center justify-center">
-                    <Icon name="activity" size={14} />
+              <div className="flex flex-wrap items-center gap-2">
+                {/* Academic Year Dropdown */}
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => { setYearMenuOpen((v) => !v); setMonthMenuOpen(false); }}
+                    className="gd-btn-secondary !h-9 !px-3.5 text-xs font-bold"
+                    title="Tədris ili seçimi"
+                  >
+                    <span className="gd-mono">
+                      {academicYearFilter === "all" ? "Bütün illər" : academicYearFilter}
+                    </span>
+                    <Icon name="chevronDown" size={14} className={yearMenuOpen ? "rotate-180 transition" : "transition"} />
+                  </button>
+                  {yearMenuOpen && (
+                    <>
+                      <div className="fixed inset-0 z-30" onMouseDown={() => setYearMenuOpen(false)} />
+                      <div className="m3-menu absolute right-0 sm:left-0 sm:right-auto mt-2 w-48 z-50 max-h-64 overflow-y-auto">
+                        <button
+                          type="button"
+                          onClick={() => handleAcademicYearChange("all")}
+                          className={`m3-menu-item ${academicYearFilter === "all" ? "m3-menu-item-active" : ""}`}
+                        >
+                          <span>Bütün tədris illəri</span>
+                          {academicYearFilter === "all" && <Icon name="check" size={14} />}
+                        </button>
+                        {availableAcademicYears.map((yr) => (
+                          <button
+                            key={yr}
+                            type="button"
+                            onClick={() => handleAcademicYearChange(yr)}
+                            className={`m3-menu-item ${academicYearFilter === yr ? "m3-menu-item-active" : ""}`}
+                          >
+                            <span className="gd-mono">{yr} tədris ili</span>
+                            {academicYearFilter === yr && <Icon name="check" size={14} />}
+                          </button>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                {/* Month Dropdown */}
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => { setMonthMenuOpen((v) => !v); setYearMenuOpen(false); }}
+                    className="gd-btn-secondary !h-9 !px-3.5 text-xs font-bold"
+                    title="Ay seçimi"
+                  >
+                    <span>{formatMonthLabel(monthFilter)}</span>
+                    <Icon name="chevronDown" size={14} className={monthMenuOpen ? "rotate-180 transition" : "transition"} />
+                  </button>
+                  {monthMenuOpen && (
+                    <>
+                      <div className="fixed inset-0 z-30" onMouseDown={() => setMonthMenuOpen(false)} />
+                      <div className="m3-menu absolute right-0 sm:left-0 sm:right-auto mt-2 w-48 z-50 max-h-64 overflow-y-auto">
+                        <button
+                          type="button"
+                          onClick={() => { setMonthFilter("all"); setSelectedTeacher(null); setMonthMenuOpen(false); }}
+                          className={`m3-menu-item ${monthFilter === "all" ? "m3-menu-item-active" : ""}`}
+                        >
+                          <span>Bütün aylar</span>
+                          {monthFilter === "all" && <Icon name="check" size={14} />}
+                        </button>
+                        {availableMonths.map((m) => (
+                          <button
+                            key={m}
+                            type="button"
+                            onClick={() => { setMonthFilter(m); setSelectedTeacher(null); setMonthMenuOpen(false); }}
+                            className={`m3-menu-item ${monthFilter === m ? "m3-menu-item-active" : ""}`}
+                          >
+                            <span>{formatMonthLabel(m)}</span>
+                            {monthFilter === m && <Icon name="check" size={14} />}
+                          </button>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                {!isRts ? (
+                  <button
+                    type="button"
+                    onClick={() => { resetForm(); setTab("new"); }}
+                    className="gd-btn-primary !h-9"
+                  >
+                    <Icon name="plus" size={14} />
+                    <span>YENİ DƏRS DİNLƏMƏ</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={exportRtsSummaryExcel}
+                    className="gd-btn-primary !h-9"
+                  >
+                    <Icon name="download" size={14} />
+                    <span>EXCEL HESABAT</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* ROW 2: 4 REAL KPI STAT CARDS */}
+            <div className="grid grid-cols-12 gap-4">
+              {/* KPI 1: Ümumi dərs dinləmələrinin sayı */}
+              <div className="col-span-6 lg:col-span-3 gd-card gd-card-hover p-4 flex flex-col justify-between">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="gd-overline text-[#A7A7A7]">Ümumi dərs dinləmələri</span>
+                  <span className="w-8 h-8 rounded-full bg-[#1DB954]/15 text-[#1DB954] flex items-center justify-center shrink-0">
+                    <Icon name="activity" size={15} />
                   </span>
                 </div>
                 <div className="mt-3">
                   <div className="gd-mono text-3xl font-bold text-white leading-none">{dashboardData.totalLessons}</div>
                   <div className="text-[11px] text-[#A7A7A7] mt-1.5 truncate">
-                    {isRts ? `${dashboardData.activeSchools} məktəb` : `${schoolTeachers.length} müəllim`}
+                    {isRts
+                      ? `${dashboardData.activeSchools} / 36 aktiv məktəb`
+                      : dashboardData.totalLessons > 0
+                      ? `${formatMonthLabel(monthFilter)} üzrə cəmi`
+                      : "Seçilmiş dövrdə qeyd yoxdur"}
                   </div>
                 </div>
               </div>
 
-              {/* KPI Bento Tile 2 (3 cols) */}
-              <div className="col-span-6 sm:col-span-4 lg:col-span-3 gd-card gd-card-hover p-4 flex items-center justify-between gap-3">
+              {/* KPI 2: Dinlənilən müəllimlərin sayı */}
+              <div className="col-span-6 lg:col-span-3 gd-card gd-card-hover p-4 flex flex-col justify-between">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="gd-overline text-[#A7A7A7]">Dinlənilən müəllimlər</span>
+                  <span className="w-8 h-8 rounded-full bg-[#38BDF8]/15 text-[#38BDF8] flex items-center justify-center shrink-0">
+                    <Icon name="users" size={15} />
+                  </span>
+                </div>
+                <div className="mt-3">
+                  <div className="gd-mono text-3xl font-bold text-white leading-none">{dashboardData.uniqueTeachersCount}</div>
+                  <div className="text-[11px] text-[#A7A7A7] mt-1.5 truncate">
+                    {mySchoolTeachers.length > 0
+                      ? `Ümumi bazada ${mySchoolTeachers.length} müəllim`
+                      : dashboardData.uniqueTeachersCount > 0
+                      ? "Unikal dinlənilən müəllim"
+                      : "Məlumat yoxdur"}
+                  </div>
+                </div>
+              </div>
+
+              {/* KPI 3: Orta ARTİ qiymətləndirmə balı */}
+              <div className="col-span-6 lg:col-span-3 gd-card gd-card-hover p-4 flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="gd-overline text-[#A7A7A7]">Orta ARTİ Balı</div>
+                  <div className="gd-overline text-[#A7A7A7]">Orta ARTİ balı</div>
                   <div className={`gd-mono text-3xl font-bold leading-none mt-2 ${scoreTextColor(dashboardData.avgAll)}`}>
                     {dashboardData.avgAll}<span className="text-xs text-[#A7A7A7] font-normal">/100</span>
                   </div>
@@ -2788,36 +3025,154 @@
                     {dashboardData.avgAll >= 80 ? "Yüksək keyfiyyət" : dashboardData.avgAll >= 65 ? "Normal diapazon" : dashboardData.avgAll > 0 ? "Dəstək lazımdır" : "Məlumat yoxdur"}
                   </div>
                 </div>
-                <ScoreRing score={dashboardData.avgAll} max={100} size={50} />
+                <ScoreRing score={dashboardData.avgAll} max={100} size={48} />
               </div>
 
-              {/* KPI Bento Tile 3 (2 cols) */}
-              <div className="col-span-12 sm:col-span-4 lg:col-span-2 gd-card gd-card-hover p-4 flex flex-col justify-between">
-                <div className="flex items-center justify-between">
-                  <span className="gd-overline text-[#A7A7A7]">{isRts ? "Aktiv" : "Diqqət"}</span>
-                  <span className={`w-7 h-7 rounded-full flex items-center justify-center ${
-                    (isRts ? dashboardData.inactiveSchools === 0 : dashboardData.lowScoreObs.length === 0)
+              {/* KPI 4: 65 baldan aşağı nəticələrin sayı */}
+              <div className="col-span-6 lg:col-span-3 gd-card gd-card-hover p-4 flex flex-col justify-between">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="gd-overline text-[#A7A7A7]">65 baldan aşağı</span>
+                  <span className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
+                    dashboardData.lowScoreObs.length === 0
                       ? "bg-[#1DB954]/15 text-[#1DB954]"
                       : "bg-[#E22134]/15 text-[#E22134]"
                   }`}>
-                    <Icon name={isRts ? "building" : "alert"} size={14} />
+                    <Icon name="alert" size={15} />
                   </span>
                 </div>
                 <div className="mt-3">
-                  <div className="gd-mono text-3xl font-bold text-white leading-none">
-                    {isRts ? (
-                      <>{dashboardData.activeSchools}<span className="text-xs text-[#A7A7A7] font-normal">/36</span></>
-                    ) : (
-                      <span className={dashboardData.lowScoreObs.length > 0 ? "text-[#E22134]" : "text-[#1DB954]"}>
-                        {dashboardData.lowScoreObs.length}
-                      </span>
-                    )}
+                  <div className={`gd-mono text-3xl font-bold leading-none ${
+                    dashboardData.lowScoreObs.length > 0 ? "text-[#E22134]" : "text-[#1DB954]"
+                  }`}>
+                    {dashboardData.lowScoreObs.length}
                   </div>
                   <div className="text-[11px] text-[#A7A7A7] mt-1.5 truncate">
-                    {isRts ? `${dashboardData.inactiveSchools} gözləyir` : "< 65 bal dərs"}
+                    {dashboardData.lowScoreObs.length > 0 ? "Metodiki dəstək tələb edir" : "Aşağı nəticə yoxdur"}
                   </div>
                 </div>
               </div>
+            </div>
+
+            {/* ROW 3: INTERACTIVE MONTHLY DYNAMICS CHART */}
+            <div className="gd-card p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-base font-bold text-white flex flex-wrap items-center gap-2">
+                    <span>Aylıq Dinləmə Dinamikası</span>
+                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#282828] text-[#B3B3B3] gd-mono font-semibold">
+                      {academicYearFilter === "all" ? "Bütün illər" : `${academicYearFilter} tədris ili`}
+                    </span>
+                  </h2>
+                  <p className="text-xs text-[#A7A7A7] mt-0.5">
+                    Aya klikləyərək həmin ay üzrə filtr tətbiq edə bilərsiniz (real bazadan hesablanır)
+                  </p>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setMonthlyMetric("count")}
+                    className={`gd-chip !py-1.5 !px-3 !text-xs ${monthlyMetric === "count" ? "gd-chip-active" : ""}`}
+                  >
+                    Dinləmə sayı
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMonthlyMetric("avg")}
+                    className={`gd-chip !py-1.5 !px-3 !text-xs ${monthlyMetric === "avg" ? "gd-chip-active" : ""}`}
+                  >
+                    Orta bal
+                  </button>
+                </div>
+              </div>
+
+              {dashboardData.yearScopedObs.length === 0 ? (
+                <div className="py-8 text-center rounded-[12px] bg-[#181818] border border-[#282828]">
+                  <div className="text-sm font-semibold text-[#A7A7A7]">
+                    {academicYearFilter === "all"
+                      ? "Hələ heç bir dərs dinləməsi qeydə alınmayıb."
+                      : `${academicYearFilter} tədris ili üzrə aylıq məlumat yoxdur.`}
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {/* Hover info bar */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-[8px] bg-[#181818] border border-[#282828] text-xs">
+                    {hoveredMonthIdx !== null && dashboardData.monthlyDynamics[hoveredMonthIdx] ? (() => {
+                      const hm = dashboardData.monthlyDynamics[hoveredMonthIdx];
+                      return (
+                        <>
+                          <span className="font-bold text-white">{hm.fullLabel}</span>
+                          <div className="flex items-center gap-4 gd-mono">
+                            <span className="text-[#4ADE80]"><b>{hm.count}</b> dərs</span>
+                            <span className="text-[#38BDF8]"><b>{hm.teachersCount}</b> müəllim</span>
+                            <span className={scoreTextColor(hm.avg)}>Orta: <b>{hm.avg}/100</b></span>
+                          </div>
+                        </>
+                      );
+                    })() : (
+                      <span className="text-[#A7A7A7]">
+                        Ətraflı göstəricilər üçün ay sütununun üzərinə gəlin və ya filtrləmək üçün klikləyin
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Responsive interactive bar chart */}
+                  <div className="grid grid-cols-5 sm:grid-cols-10 gap-2 items-end h-44 pt-5 px-1">
+                    {dashboardData.monthlyDynamics.map((m, idx) => {
+                      const val = monthlyMetric === "count" ? m.count : m.avg;
+                      const maxRef = monthlyMetric === "count" ? maxMonthlyVal : 100;
+                      const pct = val > 0 ? Math.max(10, Math.round((val / maxRef) * 100)) : 3;
+                      const isActive = monthFilter === m.ym;
+                      const isHovered = hoveredMonthIdx === idx;
+                      return (
+                        <button
+                          key={m.ym}
+                          type="button"
+                          onMouseEnter={() => setHoveredMonthIdx(idx)}
+                          onMouseLeave={() => setHoveredMonthIdx(null)}
+                          onClick={() => {
+                            setMonthFilter((prev) => (prev === m.ym ? "all" : m.ym));
+                            setSelectedTeacher(null);
+                          }}
+                          className="flex flex-col items-center justify-end h-full gap-1.5 group focus:outline-none"
+                          title={`${m.fullLabel}: ${m.count} dərs, Orta bal ${m.avg}/100`}
+                        >
+                          <span className={`gd-mono text-[11px] font-bold transition ${
+                            val > 0
+                              ? isActive || isHovered
+                                ? "text-[#4ADE80]"
+                                : "text-white"
+                              : "text-[#535353]"
+                          }`}>
+                            {val > 0 ? val : "0"}
+                          </span>
+                          <div className="w-full max-w-[38px] h-28 rounded-[8px] bg-[#282828]/50 flex items-end overflow-hidden p-0.5">
+                            <div
+                              style={{ height: `${pct}%` }}
+                              className={`w-full rounded-[6px] transition-all duration-300 ${
+                                val === 0
+                                  ? "bg-[#333333]/60"
+                                  : isActive
+                                  ? "bg-[#1DB954] shadow-[0_0_14px_rgba(29,185,84,0.5)]"
+                                  : isHovered
+                                  ? "bg-[#4ADE80]"
+                                  : monthlyMetric === "avg" && m.avg < 65
+                                  ? "bg-[#E22134]/85"
+                                  : "bg-[#1DB954]/70 group-hover:bg-[#4ADE80]"
+                              }`}
+                            />
+                          </div>
+                          <span className={`text-[11px] font-semibold transition ${
+                            isActive ? "text-[#4ADE80] font-bold" : "text-[#A7A7A7] group-hover:text-white"
+                          }`}>
+                            {m.shortLabel}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* BENTO ROW 2: 8-Col Area Chart + 4-Col Alerts Section */}
@@ -3169,6 +3524,199 @@
                 )}
               </div>
             )}
+
+            {/* ROW 5: MÜƏLLİMLƏR, FƏNLƏR VƏ SİNİFLƏR ÜZRƏ STATİSTİK TƏHLİL */}
+            <div className="gd-card p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-base font-bold text-white">Statistik Təhlil</h2>
+                  <p className="text-xs text-[#A7A7A7] mt-0.5">
+                    Müəllimlər, fənlər və siniflər üzrə orta ARTİ balı və dinləmə göstəriciləri
+                  </p>
+                </div>
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                  {[
+                    { id: "teachers", label: `Müəllimlər (${dashboardData.byTeacher.length})` },
+                    { id: "subjects", label: `Fənlər (${dashboardData.bySubject.length})` },
+                    { id: "grades", label: `Siniflər (${dashboardData.byGrade.length})` }
+                  ].map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => setAnalysisTab(t.id)}
+                      className={`gd-chip whitespace-nowrap !py-1.5 !px-3 !text-xs ${analysisTab === t.id ? "gd-chip-active" : ""}`}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {analysisRows.length === 0 ? (
+                <div className="py-8 text-center rounded-[12px] bg-[#181818] border border-[#282828] text-xs text-[#A7A7A7]">
+                  Seçilmiş dövr üzrə statistik təhlil üçün məlumat yoxdur.
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {analysisRows.map((item) => {
+                    const isPickedTeacher = analysisTab === "teachers" && selectedTeacher === item.name;
+                    return (
+                      <div
+                        key={item.name}
+                        onClick={() => {
+                          if (analysisTab === "teachers") {
+                            setSelectedTeacher((prev) => (prev === item.name ? null : item.name));
+                          }
+                        }}
+                        className={`p-3.5 rounded-[12px] bg-[#181818] border border-[#282828] space-y-2.5 transition ${
+                          analysisTab === "teachers" ? "cursor-pointer hover:border-[#1DB954]/50" : ""
+                        } ${isPickedTeacher ? "ring-1 ring-[#1DB954] bg-[#1DB954]/10" : ""}`}
+                        title={analysisTab === "teachers" ? "Qrafikdə bu müəllimi göstər" : ""}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <div className={`text-sm font-bold truncate ${isPickedTeacher ? "text-[#4ADE80]" : "text-white"}`}>
+                              {item.name}
+                            </div>
+                            <div className="text-[11px] text-[#A7A7A7] truncate mt-0.5">
+                              {item.meta || "—"} • <span className="gd-mono">{item.count} dərs</span>
+                            </div>
+                          </div>
+                          <span className={`gd-mono text-sm font-bold shrink-0 ${scoreTextColor(item.avg)}`}>
+                            {item.avg}/100
+                          </span>
+                        </div>
+
+                        <div className="w-full h-1.5 rounded-full bg-[#282828] overflow-hidden">
+                          <div
+                            style={{ width: `${Math.min(100, Math.max(4, item.avg))}%` }}
+                            className={`h-full rounded-full transition-all ${
+                              item.avg >= 80 ? "bg-[#1DB954]" : item.avg >= 65 ? "bg-[#F59B23]" : "bg-[#E22134]"
+                            }`}
+                          />
+                        </div>
+
+                        <div className="flex items-center justify-between text-[11px] text-[#A7A7A7] gd-mono">
+                          <span>Min: {item.min} • Maks: {item.max}</span>
+                          {item.lowCount > 0 ? (
+                            <span className="text-[#E22134] font-bold">{item.lowCount} &lt;65</span>
+                          ) : (
+                            <span className="text-[#1DB954]">Normal</span>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* ROW 6: SON DƏRS DİNLƏMƏLƏRİ (CƏDVƏL FORMASINDA) */}
+            <div className="gd-card p-5 space-y-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-base font-bold text-white">Son Dərs Dinləmələri</h2>
+                  <p className="text-xs text-[#A7A7A7] mt-0.5">
+                    Seçilmiş tədris ili və ay üzrə qeydə alınmış son dinləmələrin cədvəli ({dashboardData.scopedObs.length})
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setTab("list")}
+                  className="gd-btn-secondary !h-8 !px-3.5 !text-xs font-bold"
+                >
+                  Tam Arxivə Keç ({visibleObservations.length})
+                </button>
+              </div>
+
+              {dashboardData.scopedObs.length === 0 ? (
+                <div className="py-10 text-center rounded-[12px] bg-[#181818] border border-[#282828] space-y-3">
+                  <div className="text-sm font-semibold text-[#A7A7A7]">
+                    Seçilmiş dövr üzrə heç bir dərs dinləməsi tapılmadı.
+                  </div>
+                  {!isRts && (
+                    <button
+                      type="button"
+                      onClick={() => { resetForm(); setTab("new"); }}
+                      className="gd-btn-primary !h-9 !px-5 !text-xs mx-auto"
+                    >
+                      <Icon name="plus" size={14} />
+                      <span>YENİ DƏRS DİNLƏMƏ ƏLAVƏ ET</span>
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <div className="overflow-x-auto -mx-2 px-2">
+                  <table className="w-full text-left border-collapse min-w-[680px]">
+                    <thead>
+                      <tr className="border-b border-[#282828] text-[11px] uppercase tracking-wider text-[#A7A7A7]">
+                        <th className="py-2.5 px-3 font-bold">Tarix</th>
+                        <th className="py-2.5 px-3 font-bold">Müəllim</th>
+                        {isRts && <th className="py-2.5 px-3 font-bold">Məktəb</th>}
+                        <th className="py-2.5 px-3 font-bold">Sinif</th>
+                        <th className="py-2.5 px-3 font-bold">Fənn</th>
+                        <th className="py-2.5 px-3 font-bold">Mövzu</th>
+                        <th className="py-2.5 px-3 font-bold text-right">ARTİ Balı</th>
+                        <th className="py-2.5 px-3 font-bold text-right">Əməliyyat</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#282828]/70 text-xs">
+                      {dashboardData.scopedObs.slice(0, 15).map((obs) => {
+                        const isPicked = selectedTeacher === obs.teacher_name;
+                        return (
+                          <tr
+                            key={obs.id}
+                            onClick={() => setSelectedTeacher((prev) => (prev === obs.teacher_name ? null : obs.teacher_name))}
+                            className={`transition cursor-pointer hover:bg-[#282828]/60 ${
+                              isPicked ? "bg-[#1DB954]/10" : ""
+                            }`}
+                            title="Sətirə klikləyərək qrafikdə bu müəllimi seçin"
+                          >
+                            <td className="py-3 px-3 gd-mono text-[#B3B3B3] whitespace-nowrap">{obs.lesson_date}</td>
+                            <td className={`py-3 px-3 font-bold whitespace-nowrap ${isPicked ? "text-[#4ADE80]" : "text-white"}`}>
+                              {obs.teacher_name}
+                            </td>
+                            {isRts && (
+                              <td className="py-3 px-3 text-[#B3B3B3] max-w-[180px] truncate">{getSchoolName(obs.school_id)}</td>
+                            )}
+                            <td className="py-3 px-3 whitespace-nowrap">
+                              <span className="px-2 py-0.5 rounded-[6px] bg-[#282828] gd-mono font-bold text-white">
+                                {obs.grade}
+                              </span>
+                            </td>
+                            <td className="py-3 px-3 text-[#E5E5E5] whitespace-nowrap">{obs.subject}</td>
+                            <td className="py-3 px-3 text-[#A7A7A7] max-w-[240px] truncate" title={obs.topic}>
+                              {obs.topic || "—"}
+                            </td>
+                            <td className="py-3 px-3 text-right whitespace-nowrap">
+                              <span className={`gd-mono font-bold px-2 py-0.5 rounded-full ${
+                                obs.total_score >= 80
+                                  ? "bg-[#1DB954]/15 text-[#4ADE80]"
+                                  : obs.total_score >= 65
+                                  ? "bg-[#F59B23]/15 text-[#F59B23]"
+                                  : "bg-[#E22134]/15 text-[#E22134]"
+                              }`}>
+                                {obs.total_score} / 100
+                              </span>
+                            </td>
+                            <td className="py-3 px-3 text-right whitespace-nowrap">
+                              <button
+                                type="button"
+                                onClick={(e) => { e.stopPropagation(); setViewingObs(obs); }}
+                                className="gd-btn-secondary !h-7 !px-2.5 !text-[11px] inline-flex items-center gap-1"
+                              >
+                                <Icon name="eye" size={12} />
+                                <span>Bax</span>
+                              </button>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
           </div>
         );
       };
