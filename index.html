@@ -3481,6 +3481,8 @@
       const [tab, setTab] = useState("center"); // center | overview | new | list
       const [chartMode, setChartMode] = useState("criteria"); // criteria | trend
       const [selectedSchoolFilter, setSelectedSchoolFilter] = useState("all");
+      const [adminSchoolModalOpen, setAdminSchoolModalOpen] = useState(false);
+      const [adminSchoolSearch, setAdminSchoolSearch] = useState("");
       const [schoolTypeFilter, setSchoolTypeFilter] = useState("all");
       const [globalSearch, setGlobalSearch] = useState("");
       const [academicYearFilter, setAcademicYearFilter] = useState(() => getAcademicYearForDate(new Date().toISOString().slice(0, 10)));
@@ -4097,6 +4099,7 @@
       const dashboardData = useMemo(() => {
         const yearScopedObs = observations.filter((o) => {
           if (user?.role !== "rts_mudir" && o.school_id !== user?.school_id) return false;
+          if (user?.role === "rts_mudir" && selectedSchoolFilter !== "all" && o.school_id !== selectedSchoolFilter) return false;
           if (academicYearFilter !== "all" && getAcademicYearForDate(o.lesson_date) !== academicYearFilter) return false;
           return true;
         });
@@ -4115,6 +4118,7 @@
         });
 
         const filteredSchools = bySchool.filter((s) => {
+          if (user?.role === "rts_mudir" && selectedSchoolFilter !== "all" && s.id !== selectedSchoolFilter) return false;
           if (schoolTypeFilter !== "all" && s.type !== schoolTypeFilter) return false;
           if (globalSearch.trim() && !s.name.toLowerCase().includes(globalSearch.toLowerCase())) return false;
           return true;
@@ -4274,7 +4278,7 @@
           bySubject,
           byGrade
         };
-      }, [observations, user, academicYearFilter, monthFilter, schoolTypeFilter, globalSearch]);
+      }, [observations, user, selectedSchoolFilter, academicYearFilter, monthFilter, schoolTypeFilter, globalSearch]);
 
       const exportArchiveExcel = () => {
         if (!visibleObservations.length) { showToast("İxrac ediləcək qeyd yoxdur."); return; }
@@ -4424,11 +4428,33 @@
                   </span>
                 </div>
                 <h1 className="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-white mt-1 leading-snug truncate">
-                  {isRts ? `Rayon İcmalı (${SCHOOLS.length} Məktəb)` : getSchoolName(user.school_id)}
+                  {isRts
+                    ? selectedSchoolFilter !== "all"
+                      ? getSchoolName(selectedSchoolFilter)
+                      : `Rayon İcmalı (${SCHOOLS.length} Məktəb)`
+                    : getSchoolName(user.school_id)}
                 </h1>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
+                {isRts && (
+                  <button
+                    type="button"
+                    onClick={() => { setAdminSchoolSearch(""); setAdminSchoolModalOpen(true); }}
+                    className={`gd-btn-secondary !h-9 !px-3.5 text-xs font-bold max-w-[240px] ${
+                      selectedSchoolFilter !== "all" ? "!border-[#1769AA] !text-[#1769AA]" : ""
+                    }`}
+                    title="Bütün məktəblər siyahısından seç"
+                  >
+                    <Icon name="building" size={14} />
+                    <span className="truncate">
+                      {selectedSchoolFilter === "all"
+                        ? `Bütün məktəblər (${SCHOOLS.length})`
+                        : getSchoolName(selectedSchoolFilter)}
+                    </span>
+                    <Icon name="chevronDown" size={13} />
+                  </button>
+                )}
                 {/* Academic Year Dropdown */}
                 <div className="relative">
                   <button
@@ -6186,17 +6212,20 @@
                         </div>
                         <div className="flex flex-wrap items-center gap-2.5">
                           {isRts && (
-                            <GlassSelect
-                              value={selectedSchoolFilter}
-                              onChange={(val) => setSelectedSchoolFilter(val)}
-                              headerTitle={`Məktəb üzrə filtr (${SCHOOLS.length})`}
-                              className="w-full sm:w-64"
-                              menuWidthClass="left-0 right-0 sm:left-auto sm:right-0 sm:w-72"
-                              options={[
-                                { value: "all", label: `Bütün məktəblər (${SCHOOLS.length})` },
-                                ...SCHOOLS.map((s) => ({ value: s.id, label: s.name }))
-                              ]}
-                            />
+                            <button
+                              type="button"
+                              onClick={() => { setAdminSchoolSearch(""); setAdminSchoolModalOpen(true); }}
+                              className="gd-btn-secondary !h-10 !px-4 !text-xs font-bold w-full sm:w-auto max-w-[280px]"
+                              title="Bütün məktəblər siyahısından seç"
+                            >
+                              <Icon name="building" size={14} />
+                              <span className="truncate">
+                                {selectedSchoolFilter === "all"
+                                  ? `Bütün məktəblər (${SCHOOLS.length})`
+                                  : getSchoolName(selectedSchoolFilter)}
+                              </span>
+                              <Icon name="chevronDown" size={14} />
+                            </button>
                           )}
                           <button type="button" onClick={exportArchiveExcel} className="gd-btn-primary">
                             EXCEL İXRAC
@@ -6402,6 +6431,107 @@
                 </div>
               </div>
             )}
+
+            {/* =========================================================
+                ADMIN ALL-37-SCHOOLS GRID PICKER MODAL
+               ========================================================= */}
+            {isRts && adminSchoolModalOpen && (() => {
+              const q = adminSchoolSearch.trim().toLowerCase();
+              const matchedSchools = q
+                ? SCHOOLS.filter((s) => s.name.toLowerCase().includes(q))
+                : SCHOOLS;
+
+              return (
+                <div
+                  className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-5"
+                  onClick={() => setAdminSchoolModalOpen(false)}
+                >
+                  <div
+                    className="gd-card max-w-5xl w-full max-h-[90vh] flex flex-col p-4 sm:p-6 space-y-4"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#282828]">
+                      <div>
+                        <div className="gd-overline text-[#4ADE80]">Babək RTŞ • Admin Paneli</div>
+                        <h2 className="text-lg sm:text-xl font-bold text-white mt-0.5 flex items-center gap-2">
+                          <Icon name="building" size={19} className="text-[#1769AA]" />
+                          <span>Məktəb seçimi ({SCHOOLS.length} məktəb)</span>
+                        </h2>
+                      </div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedSchoolFilter("all");
+                            setSelectedTeacher(null);
+                            setAdminSchoolModalOpen(false);
+                          }}
+                          className={`gd-chip !py-1.5 !px-3.5 !text-xs font-bold ${
+                            selectedSchoolFilter === "all" ? "gd-chip-active" : ""
+                          }`}
+                        >
+                          Bütün məktəblər ({SCHOOLS.length})
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setAdminSchoolModalOpen(false)}
+                          className="gd-btn-ghost !p-2"
+                          title="Bağla"
+                        >
+                          <Icon name="x" size={18} />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="relative">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#A7A7A7]">
+                        <Icon name="search" size={15} />
+                      </span>
+                      <input
+                        type="text"
+                        autoFocus
+                        placeholder="Məktəb adı üzrə sürətli axtar..."
+                        value={adminSchoolSearch}
+                        onChange={(e) => setAdminSchoolSearch(e.target.value)}
+                        className="gd-search !h-9 !pl-9 !text-sm w-full"
+                      />
+                    </div>
+
+                    <div className="flex-1 overflow-y-auto pr-1">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                        {matchedSchools.map((s, idx) => {
+                          const isSelected = selectedSchoolFilter === s.id;
+                          return (
+                            <button
+                              key={s.id}
+                              type="button"
+                              onClick={() => {
+                                setSelectedSchoolFilter(s.id);
+                                setSelectedTeacher(null);
+                                setAdminSchoolModalOpen(false);
+                              }}
+                              className={`p-3 rounded-[12px] text-left flex items-center justify-between gap-2 transition border ${
+                                isSelected
+                                  ? "bg-[#DCEBFA] border-[#1769AA] text-[#1769AA] font-bold shadow-sm"
+                                  : "criteria-level-btn"
+                              }`}
+                            >
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                <span className="gd-mono text-[11px] opacity-65 w-5 shrink-0">{idx + 1}.</span>
+                                <span className="text-xs sm:text-[13px] leading-snug truncate font-semibold">
+                                  {s.name}
+                                </span>
+                              </div>
+                              {isSelected && <Icon name="check" size={15} className="shrink-0" />}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* =========================================================
                 TEACHERS MANAGEMENT & EXCEL IMPORT MODAL
