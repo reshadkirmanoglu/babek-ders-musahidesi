@@ -4134,8 +4134,8 @@
                         </div>
                       </div>
 
-                      {/* CENTER BLOCK: Desktop & Tablet Navigation Menu (Single Row) */}
-                      <nav className="hidden lg:flex items-center gap-1 px-2 xl:px-3 min-w-0">
+                      {/* CENTER BLOCK: Desktop & Tablet Navigation Menu (Neatly aligned after brand wing) */}
+                      <nav className="hidden lg:flex flex-1 items-center justify-start gap-1.5 xl:gap-2 pl-3 xl:pl-5 pr-3 min-w-0">
                         {isRts ? (
                           <button
                             onClick={() => setTab("center")}
@@ -4186,7 +4186,7 @@
 
                       {/* RIGHT BLOCK: Light-Blue Capsule Search + Divider + Separate Round Theme & Profile Pills */}
                       <div className="flex items-center gap-2.5 pr-3 sm:pr-4 py-2.5 shrink-0 ml-auto lg:ml-0">
-                        <div className="hidden md:block relative w-36 lg:w-44 xl:w-52">
+                        <div className={`hidden md:block relative ${isRts ? "w-48 lg:w-64 xl:w-72" : "w-36 lg:w-44 xl:w-52"}`}>
                           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#2563EB] pointer-events-none">
                             <Icon name="search" size={14} />
                           </span>
