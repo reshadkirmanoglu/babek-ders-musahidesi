@@ -790,12 +790,83 @@
       fill: #263B53;
     }
 
-    @media print {
+      @media print {
       html, body { background: #ffffff !important; color: #000000 !important; }
       .no-print { display: none !important; }
       .print-only { display: block !important; }
       .print-break-inside { break-inside: avoid; }
       @page { margin: 12mm; size: A4; }
+    }
+
+    /* =====================================================================
+       RESPONSIVE POLISH — MOBILE (<640px) & TABLET / COMPACT DESKTOP (1024–1279px)
+       ===================================================================== */
+    .m3-menu {
+      max-width: calc(100vw - 24px);
+    }
+    @media (max-width: 639px) {
+      .arti-navbar {
+        border-radius: 18px;
+      }
+      .arti-brand-wing {
+        padding: 8px 26px 8px 12px;
+        gap: 8px;
+        border-radius: 17px 0 0 17px;
+      }
+      .arti-brand-emblem {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+      }
+      .arti-brand-title {
+        font-size: 13.5px;
+      }
+      .arti-brand-sub {
+        font-size: 10px;
+      }
+      .arti-nav-icon-btn {
+        width: 36px;
+        height: 36px;
+      }
+      .arti-profile-btn {
+        height: 36px;
+        padding: 0 8px 0 4px;
+        gap: 5px;
+      }
+      .arti-avatar {
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
+      }
+      .gd-card {
+        border-radius: 20px;
+      }
+    }
+    @media (min-width: 1024px) and (max-width: 1279px) {
+      .arti-brand-wing {
+        padding: 10px 30px 10px 14px;
+        gap: 9px;
+      }
+      .arti-brand-emblem {
+        width: 36px;
+        height: 36px;
+      }
+      .arti-brand-title {
+        font-size: 14px;
+      }
+      .arti-brand-sub {
+        font-size: 10.5px;
+      }
+      .arti-nav-pill {
+        padding: 0 10px;
+        font-size: 12.5px;
+        gap: 5px;
+        height: 36px;
+      }
+      .arti-profile-btn {
+        padding: 0 10px 0 5px;
+        font-size: 12px;
+      }
     }
     .print-only { display: none; }
   </style>
@@ -4160,7 +4231,7 @@
         <>
           <PrintReport obs={printObs} />
 
-          <div className="no-print min-h-screen text-white flex flex-col">
+          <div className="no-print min-h-screen text-white flex flex-col" style={{ overflowX: "clip" }}>
             {/* Toast */}
             {toast && (
               <div className={`fixed top-5 right-5 z-50 px-5 py-3 rounded-full text-white text-xs font-bold uppercase tracking-wider shadow-2xl flex items-center gap-2 ${
@@ -4177,7 +4248,7 @@
                 {/* ARTİ MONITORING — NEW-GEN PREMIUM SAAS HEADER / NAVBAR */}
                 <div className="sticky top-3 z-50 px-3 sm:px-6 pt-3">
                   <header className="arti-navbar max-w-[1440px] mx-auto relative">
-                    <div className="flex items-stretch justify-between min-h-[68px]">
+                    <div className="flex items-stretch justify-between min-h-[54px] sm:min-h-[68px]">
                       {/* LEFT BLOCK: Seamless Curved Navy-Blue Gradient Brand Wing (Zero Seam) */}
                       <div className="arti-brand-wing">
                         <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 260 68" preserveAspectRatio="none" aria-hidden="true">
@@ -4469,8 +4540,8 @@
                         </div>
 
                         {/* Middle: Müəllimin adı, soyadı (Smart Picker) + Excel Düyməsi + Tarix */}
-                        <div className="flex flex-wrap sm:flex-nowrap items-end gap-2 flex-1 min-w-[260px] max-w-2xl">
-                          <div className="flex-1 min-w-[190px] relative">
+                        <div className="flex flex-wrap sm:flex-nowrap items-end gap-2 w-full xl:w-auto xl:flex-1 min-w-0 max-w-2xl">
+                          <div className="w-full sm:flex-1 sm:min-w-[190px] relative">
                             <label className="text-[11px] font-bold text-[#A7A7A7] block mb-1">Müəllimin adı, soyadı *</label>
                             <div className="relative z-40">
                               <input
@@ -4555,7 +4626,7 @@
                               </>
                             )}
                           </div>
-                          <div className="w-full sm:w-36 shrink-0">
+                          <div className="flex-1 sm:flex-none sm:w-36 shrink-0">
                             <label className="text-[11px] font-bold text-[#A7A7A7] block mb-1">Tarix</label>
                             <input
                               type="date"
@@ -5177,8 +5248,8 @@
                               value={selectedSchoolFilter}
                               onChange={(val) => setSelectedSchoolFilter(val)}
                               headerTitle={`Məktəb üzrə filtr (${SCHOOLS.length})`}
-                              className="w-56 sm:w-64"
-                              menuWidthClass="right-0 w-72"
+                              className="w-full sm:w-64"
+                              menuWidthClass="left-0 right-0 sm:left-auto sm:right-0 sm:w-72"
                               options={[
                                 { value: "all", label: `Bütün məktəblər (${SCHOOLS.length})` },
                                 ...SCHOOLS.map((s) => ({ value: s.id, label: s.name }))
