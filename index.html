@@ -7,11 +7,11 @@
   <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="ARTİ Müşahidə" />
-  <link rel="manifest" href="/manifest.json?v=3" />
-  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=3" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
+  <meta name="apple-mobile-web-app-title" content="Dərs Dinləmə" />
+  <link rel="manifest" href="/manifest.json?v=4" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=4" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=4" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
   <title>Babək RTŞ • ARTİ Dərs Müşahidəsi Sistemi (37 Məktəb)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -2738,7 +2738,11 @@
       const [hoveredGradeNum, setHoveredGradeNum] = useState(null);
       const [selectedTeacher, setSelectedTeacher] = useState(null);
       const [sessionLoading, setSessionLoading] = useState(() => isSupabaseConfigured());
+      const APP_VERSION = "2.6.0";
       const [installPrompt, setInstallPrompt] = useState(null);
+      const [updateAvailable, setUpdateAvailable] = useState(false);
+      const [updatingApp, setUpdatingApp] = useState(false);
+      const [waitingSw, setWaitingSw] = useState(null);
       const [observations, setObservations] = useState([]);
       const [teachers, setTeachers] = useState([]);
       const [teachersModalOpen, setTeachersModalOpen] = useState(false);
@@ -2794,9 +2798,46 @@
       const toggleTheme = () => setLightMode((prev) => !prev);
 
       useEffect(() => {
+        let swReg = null;
+        const checkLatestVersion = async () => {
+          try {
+            if (swReg) swReg.update().catch(() => {});
+            const res = await fetch(`/version.json?t=${Date.now()}`, { cache: "no-store" });
+            if (res.ok) {
+              const info = await res.json();
+              if (info?.version && info.version !== APP_VERSION) {
+                setUpdateAvailable(true);
+              }
+            }
+          } catch {}
+        };
+
         if ("serviceWorker" in navigator) {
-          navigator.serviceWorker.register("/sw.js").catch(() => { });
+          navigator.serviceWorker.register(`/sw.js?v=${APP_VERSION}`).then((reg) => {
+            swReg = reg;
+            if (reg.waiting) {
+              setWaitingSw(reg.waiting);
+              setUpdateAvailable(true);
+            }
+            reg.addEventListener("updatefound", () => {
+              const installing = reg.installing;
+              if (!installing) return;
+              installing.addEventListener("statechange", () => {
+                if (installing.state === "installed" && navigator.serviceWorker.controller) {
+                  setWaitingSw(installing);
+                  setUpdateAvailable(true);
+                }
+              });
+            });
+          }).catch(() => {});
         }
+
+        const onVisibility = () => {
+          if (document.visibilityState === "visible") checkLatestVersion();
+        };
+        const interval = setInterval(checkLatestVersion, 180000);
+        checkLatestVersion();
+
         const onBeforeInstall = (e) => {
           e.preventDefault();
           setInstallPrompt(e);
@@ -2804,11 +2845,29 @@
         const onInstalled = () => setInstallPrompt(null);
         window.addEventListener("beforeinstallprompt", onBeforeInstall);
         window.addEventListener("appinstalled", onInstalled);
+        document.addEventListener("visibilitychange", onVisibility);
         return () => {
+          clearInterval(interval);
           window.removeEventListener("beforeinstallprompt", onBeforeInstall);
           window.removeEventListener("appinstalled", onInstalled);
+          document.removeEventListener("visibilitychange", onVisibility);
         };
       }, []);
+
+      const handleApplyUpdate = async () => {
+        setUpdatingApp(true);
+        try {
+          if (waitingSw) {
+            waitingSw.postMessage("SKIP_WAITING");
+          }
+          if ("caches" in window) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map((k) => caches.delete(k)));
+          }
+          await fetch(`/manifest.json?v=${Date.now()}`, { cache: "no-store" }).catch(() => {});
+        } catch {}
+        window.location.reload();
+      };
 
       const handleInstallApp = async () => {
         if (!installPrompt) return;
@@ -3542,8 +3601,35 @@
         );
       }
 
+      const updateBannerEl = updateAvailable ? (
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[100] w-[calc(100%-24px)] max-w-lg gd-card px-4 py-3 flex items-center justify-between gap-3 shadow-2xl border-[#1769AA]/40">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <img src="/favicon.png?v=4" alt="Dərs Dinləmə" className="w-8 h-8 rounded-lg shrink-0" />
+            <div className="min-w-0">
+              <div className="text-xs sm:text-sm font-bold text-white leading-tight">Yeni versiya mövcuddur!</div>
+              <div className="text-[11px] text-[#A7A7A7] truncate">
+                Proqramı və qısayol ikonunu yeniləmək üçün klikləyin.
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            disabled={updatingApp}
+            onClick={handleApplyUpdate}
+            className="gd-btn-primary !h-8 !px-4 !text-xs shrink-0"
+          >
+            {updatingApp ? "YENİLƏNİR..." : "YENİLƏ"}
+          </button>
+        </div>
+      ) : null;
+
       if (!user) {
-        return <LoginScreen onLogin={setUser} isAdminRoute={isAdminRoute} canInstall={!!installPrompt} onInstall={handleInstallApp} lightMode={lightMode} onToggleTheme={toggleTheme} />;
+        return (
+          <>
+            <LoginScreen onLogin={setUser} isAdminRoute={isAdminRoute} canInstall={!!installPrompt} onInstall={handleInstallApp} lightMode={lightMode} onToggleTheme={toggleTheme} />
+            {updateBannerEl}
+          </>
+        );
       }
 
       const currentSchoolObj = getSchoolObj(user.school_id);
@@ -4463,6 +4549,7 @@
           <PrintReport obs={printObs} />
 
           <div className="no-print min-h-screen text-white flex flex-col" style={{ overflowX: "clip" }}>
+            {updateBannerEl}
             {/* Toast */}
             {toast && (
               <div className={`fixed top-5 right-5 z-50 px-5 py-3 rounded-full text-white text-xs font-bold uppercase tracking-wider shadow-2xl flex items-center gap-2 ${toast.toLowerCase().includes("xəta") ? "bg-[#E22134]" : "bg-[#1DB954]"
