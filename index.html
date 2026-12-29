@@ -17,7 +17,7 @@
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
-  <script src="/topics-db.js?v=3"></script>
+  <script src="/topics-db.js?v=4"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -2793,23 +2793,24 @@
       };
 
       const gradeLevel = parseInt(grade, 10) || 5;
-      const gradeSubjects = (window.SUBJECTS_BY_GRADE && window.SUBJECTS_BY_GRADE[gradeLevel]) || window.ALL_SUBJECTS || SUBJECTS;
+      const gradeSubjects = window.ALL_SUBJECTS || SUBJECTS;
       const allTopicsDb = window.CURRICULUM_TOPICS_DB || TOPICS_DB;
-      const suggestedTopics = allTopicsDb[`${gradeLevel}_${subject}`] || [];
-      const subjectHours = (window.SUBJECT_HOURS && window.SUBJECT_HOURS[`${gradeLevel}_${subject}`]) || null;
+      const resolvedTopicGrade = useMemo(() => {
+        if (allTopicsDb[`${gradeLevel}_${subject}`]?.length) return gradeLevel;
+        for (let d = 1; d <= 10; d++) {
+          if (gradeLevel + d <= 11 && allTopicsDb[`${gradeLevel + d}_${subject}`]?.length) return gradeLevel + d;
+          if (gradeLevel - d >= 1 && allTopicsDb[`${gradeLevel - d}_${subject}`]?.length) return gradeLevel - d;
+        }
+        return gradeLevel;
+      }, [allTopicsDb, gradeLevel, subject]);
+      const suggestedTopics = allTopicsDb[`${resolvedTopicGrade}_${subject}`] || [];
+      const subjectHours = (window.SUBJECT_HOURS && window.SUBJECT_HOURS[`${resolvedTopicGrade}_${subject}`]) || null;
       const filteredTopics = useMemo(() => {
         const q = topic.trim().toLowerCase();
         if (!q) return suggestedTopics;
         const matched = suggestedTopics.filter((t) => t.toLowerCase().includes(q));
         return matched.length ? matched : suggestedTopics;
       }, [suggestedTopics, topic]);
-
-      useEffect(() => {
-        if (!gradeSubjects.includes(subject)) {
-          setSubject(gradeSubjects[0] || "Azərbaycan dili");
-          setTopic("");
-        }
-      }, [gradeLevel]);
 
       const totalScore = useMemo(() => {
         const raw = Object.values(rubricScores).reduce((sum, item) => sum + (item.score || 0), 0);
@@ -4626,7 +4627,7 @@
                           <GlassSelect
                             value={subject}
                             onChange={(val) => { setSubject(val); setTopic(""); }}
-                            headerTitle={`${gradeLevel}-ci sinif • Fənlər (${gradeSubjects.length})`}
+                            headerTitle={`Bütün fənlər (${gradeSubjects.length})`}
                             options={gradeSubjects}
                             optionTextClass="!text-[13.5px] !py-2 font-medium"
                             onOpenChange={setSubjectMenuOpen}
