@@ -17,7 +17,7 @@
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
-  <script src="/topics-db.js"></script>
+  <script src="/topics-db.js?v=2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -2354,6 +2354,18 @@
         return teachers.filter((t) => t.school_id === user.school_id);
       }, [teachers, user]);
 
+      const matchesSubjectSpecialty = (spec, subj) => {
+        const s = (spec || "").trim().toLowerCase();
+        const f = (subj || "").trim().toLowerCase();
+        if (!s || !f) return false;
+        const inner = (f.match(/\(([^)]+)\)/)?.[1] || f).trim();
+        if (s.includes(inner) || inner.includes(s)) return true;
+        const core = inner.replace(/\bdili\b/g, "").trim();
+        if (core.length >= 4 && s.includes(core)) return true;
+        if (inner === "riyaziyyat" && s.includes("riyaz")) return true;
+        return false;
+      };
+
       const pickerTeachers = useMemo(() => {
         const list = [...mySchoolTeachers];
         const existingLower = new Set(list.map((t) => (t.full_name || "").trim().toLowerCase()));
@@ -2364,7 +2376,6 @@
           }
         });
         const q = teacherName.trim().toLowerCase();
-        const subjLower = (subject || "").trim().toLowerCase();
         const filtered = q
           ? list.filter((t) =>
               (t.full_name || "").toLowerCase().includes(q) ||
@@ -2372,10 +2383,8 @@
             )
           : list;
         return filtered.sort((a, b) => {
-          const aSpec = (a.specialty || "").toLowerCase();
-          const bSpec = (b.specialty || "").toLowerCase();
-          const aMatch = subjLower && aSpec && (aSpec.includes(subjLower) || subjLower.includes(aSpec)) ? 1 : 0;
-          const bMatch = subjLower && bSpec && (bSpec.includes(subjLower) || subjLower.includes(bSpec)) ? 1 : 0;
+          const aMatch = matchesSubjectSpecialty(a.specialty, subject) ? 1 : 0;
+          const bMatch = matchesSubjectSpecialty(b.specialty, subject) ? 1 : 0;
           if (aMatch !== bMatch) return bMatch - aMatch;
           return (a.full_name || "").localeCompare(b.full_name || "", "az");
         });
@@ -4144,9 +4153,7 @@
                                       </div>
                                     ) : (
                                       pickerTeachers.map((t) => {
-                                        const specLower = (t.specialty || "").toLowerCase();
-                                        const subjLower = (subject || "").toLowerCase();
-                                        const isMatch = subjLower && specLower && (specLower.includes(subjLower) || subjLower.includes(specLower));
+                                        const isMatch = matchesSubjectSpecialty(t.specialty, subject);
                                         const isPicked = teacherName.trim().toLowerCase() === (t.full_name || "").trim().toLowerCase();
                                         return (
                                           <button
