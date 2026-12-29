@@ -161,8 +161,8 @@
       position: relative;
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 10px 44px 10px 20px;
+      gap: 10px;
+      padding: 8px 34px 8px 14px;
       border-radius: 23px 0 0 23px;
       overflow: hidden;
       flex-shrink: 0;
@@ -219,14 +219,14 @@
     .arti-nav-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      height: 40px;
-      padding: 0 14px;
+      gap: 5.5px;
+      height: 38px;
+      padding: 0 11px;
       border-radius: 9999px;
       background: transparent;
       border: 1px solid transparent;
       color: #CBD5E1;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       white-space: nowrap;
       transition: all 160ms ease;
@@ -4494,16 +4494,16 @@
                         <img
                           src="/logo.png"
                           alt="Babək RTŞ • ARTİ Monitoring"
-                          className="h-11 sm:h-14 w-auto object-contain shrink-0 relative z-10 drop-shadow-[0_2px_8px_rgba(0,0,0,0.32)]"
+                          className="h-10 sm:h-12 w-auto object-contain shrink-0 relative z-10 drop-shadow-[0_2px_8px_rgba(0,0,0,0.32)]"
                         />
-                        <div className="pr-3 relative z-10">
+                        <div className="pr-2 relative z-10">
                           <div className="arti-brand-title">Babək RTŞ</div>
                           <div className="arti-brand-sub">{isRts ? "ARTİ Monitoring • Admin" : "ARTİ Monitoring"}</div>
                         </div>
                       </div>
 
-                      {/* CENTER BLOCK: Desktop & Tablet Navigation Menu (Neatly aligned after brand wing) */}
-                      <nav className="hidden lg:flex flex-1 items-center justify-start gap-1.5 xl:gap-2 pl-3 xl:pl-5 pr-3 min-w-0">
+                      {/* CENTER BLOCK: Desktop & Tablet Navigation Menu (Neatly aligned after brand wing, zero overlap) */}
+                      <nav className="hidden lg:flex flex-1 items-center justify-start gap-1 xl:gap-1.5 pl-2 xl:pl-3 pr-2 min-w-0 overflow-x-auto no-scrollbar">
                         {isRts ? (
                           <button
                             onClick={() => setTab("center")}
@@ -4553,8 +4553,8 @@
                       </nav>
 
                       {/* RIGHT BLOCK: Light-Blue Capsule Search + Divider + Separate Round Theme & Profile Pills */}
-                      <div className="flex items-center gap-2.5 pr-3 sm:pr-4 py-2.5 shrink-0 ml-auto lg:ml-0">
-                        <div className={`hidden md:block relative ${isRts ? "w-48 lg:w-64 xl:w-72" : "w-36 lg:w-44 xl:w-52"}`}>
+                      <div className="flex items-center gap-2 pr-2.5 sm:pr-3.5 py-2.5 shrink-0 ml-auto lg:ml-0">
+                        <div className={`hidden md:block relative ${isRts ? "w-48 lg:w-64 xl:w-72" : "w-32 lg:w-36 xl:w-44 2xl:w-52"}`}>
                           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#2563EB] pointer-events-none">
                             <Icon name="search" size={14} />
                           </span>
