@@ -92,72 +92,177 @@
       border-color: rgba(255, 255, 255, 0.2);
     }
 
-    /* Dynamic Island Floating Pill Header — Single-Row Glassmorphism */
-    .ios-island-nav {
-      background: rgba(18, 20, 28, 0.62);
-      backdrop-filter: blur(36px) saturate(210%);
-      -webkit-backdrop-filter: blur(36px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-      border-radius: 9999px;
+    /* =====================================================================
+       ARTİ MONITORING — NEW-GEN PREMIUM SAAS NAVBAR (Navy / Blue / White)
+       ===================================================================== */
+    .arti-navbar {
+      background: rgba(13, 20, 36, 0.92);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
     }
-
-    /* Separate Premium Glass Logo Block */
-    .nav-logo-block {
-      display: inline-flex;
+    .arti-brand-wing {
+      position: relative;
+      display: flex;
       align-items: center;
       gap: 10px;
-      padding: 5px 14px 5px 6px;
-      border-radius: 9999px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      padding: 8px 26px 8px 14px;
+      border-radius: 17px 0 0 17px;
+      background: linear-gradient(135deg, #091B47 0%, #12368A 58%, #1E5EFF 100%);
+      flex-shrink: 0;
     }
-
-    /* Translucent Glass Nav Pill Tray & Rounded Buttons */
-    .nav-glass-tray {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+    .arti-brand-title {
+      color: #FFFFFF !important;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
     }
-    .nav-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
+    .arti-brand-sub {
+      color: #BFD7FF !important;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+    .arti-brand-emblem {
+      width: 34px;
       height: 34px;
-      padding: 0 14px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF !important;
+      flex-shrink: 0;
+    }
+    .arti-brand-emblem svg {
+      color: #FFFFFF !important;
+      stroke: #FFFFFF !important;
+    }
+    .arti-brand-curve {
+      position: absolute;
+      top: 0;
+      right: -1px;
+      height: 100%;
+      width: 26px;
+      pointer-events: none;
+    }
+    .arti-brand-curve-fill {
+      fill: #0D1424;
+    }
+    .arti-nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
       border-radius: 9999px;
       background: transparent;
       border: 1px solid transparent;
-      color: rgba(255, 255, 255, 0.78);
+      color: #CBD5E1;
       font-size: 13px;
       font-weight: 600;
       white-space: nowrap;
-      transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 160ms ease;
     }
-    .nav-pill svg {
-      stroke-width: 1.65 !important;
+    .arti-nav-pill svg {
+      stroke-width: 1.75 !important;
     }
-    .nav-pill:hover {
-      background: rgba(255, 255, 255, 0.10);
-      border-color: rgba(255, 255, 255, 0.12);
+    .arti-nav-pill:hover {
+      background: rgba(255, 255, 255, 0.08);
       color: #FFFFFF;
     }
-    /* Electric Blue Luminous Glow for Active Section */
-    .nav-pill-active,
-    .nav-pill-active:hover {
-      background: linear-gradient(135deg, #007AFF 0%, #00A3FF 100%) !important;
-      border-color: rgba(120, 200, 255, 0.65) !important;
+    .arti-nav-pill-active,
+    .arti-nav-pill-active:hover {
+      background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%) !important;
+      border-color: rgba(147, 197, 253, 0.8) !important;
+      color: #0F2B6D !important;
+      box-shadow: 0 2px 12px rgba(59, 130, 246, 0.28) !important;
+      font-weight: 700;
+    }
+    .arti-nav-pill-active svg {
+      color: #1D4ED8 !important;
+    }
+    .arti-nav-divider {
+      width: 1px;
+      height: 20px;
+      background: rgba(148, 163, 184, 0.2);
+      flex-shrink: 0;
+    }
+    .arti-nav-search {
+      width: 100%;
+      height: 34px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 0 28px 0 32px;
+      font-size: 12.5px;
+      color: #F8FAFC;
+      outline: none;
+      transition: all 160ms ease;
+    }
+    .arti-nav-search::placeholder {
+      color: #94A3B8;
+    }
+    .arti-nav-search:focus {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #3B82F6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+    .arti-nav-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: #E2E8F0;
+      transition: all 150ms ease;
+      flex-shrink: 0;
+    }
+    .arti-nav-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(148, 163, 184, 0.35);
+      color: #FFFFFF;
+    }
+    .arti-profile-btn {
+      height: 34px;
+      padding: 0 10px 0 5px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: #F8FAFC;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 150ms ease;
+      flex-shrink: 0;
+    }
+    .arti-profile-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+    .arti-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #0E2B6B 0%, #2563EB 100%);
       color: #FFFFFF !important;
-      box-shadow: 0 0 18px rgba(0, 140, 255, 0.58), 0 4px 12px rgba(0, 110, 255, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     /* iOS 26 Liquid Glass Dropdown Menu */
@@ -424,35 +529,55 @@
       background: rgba(255, 255, 255, 0.94);
       border-color: rgba(0, 122, 255, 0.2);
     }
-    html.theme-light .ios-island-nav {
-      background: rgba(255, 255, 255, 0.66);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 10px 32px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1);
+    html.theme-light .arti-navbar {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08), inset 0 1px 0 #FFFFFF;
     }
-    html.theme-light .nav-logo-block {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 245, 255, 0.78) 100%);
-      border: 1px solid rgba(0, 122, 255, 0.14);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06), inset 0 1px 0 #FFFFFF;
+    html.theme-light .arti-brand-curve-fill {
+      fill: #FFFFFF;
     }
-    html.theme-light .nav-glass-tray {
-      background: rgba(255, 255, 255, 0.52);
-      border: 1px solid rgba(0, 0, 0, 0.07);
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+    html.theme-light .arti-nav-pill {
+      color: #475569;
     }
-    html.theme-light .nav-pill {
-      color: #3A3A3C;
+    html.theme-light .arti-nav-pill:hover {
+      background: #F1F5F9;
+      color: #0F172A;
     }
-    html.theme-light .nav-pill:hover {
-      background: rgba(0, 122, 255, 0.08);
-      border-color: rgba(0, 122, 255, 0.14);
-      color: #007AFF;
+    html.theme-light .arti-nav-pill-active,
+    html.theme-light .arti-nav-pill-active:hover {
+      background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%) !important;
+      border-color: #93C5FD !important;
+      color: #1D4ED8 !important;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.14) !important;
     }
-    html.theme-light .nav-pill-active,
-    html.theme-light .nav-pill-active:hover {
-      background: linear-gradient(135deg, #007AFF 0%, #00A3FF 100%) !important;
-      border-color: rgba(120, 200, 255, 0.7) !important;
-      color: #FFFFFF !important;
-      box-shadow: 0 0 16px rgba(0, 132, 255, 0.45), 0 4px 12px rgba(0, 122, 255, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+    html.theme-light .arti-nav-divider {
+      background: #E2E8F0;
+    }
+    html.theme-light .arti-nav-search {
+      background: #F8FAFC;
+      border-color: #CBD5E1;
+      color: #0F172A;
+    }
+    html.theme-light .arti-nav-search::placeholder {
+      color: #64748B;
+    }
+    html.theme-light .arti-nav-search:focus {
+      background: #FFFFFF;
+      border-color: #2563EB;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+    html.theme-light .arti-nav-icon-btn,
+    html.theme-light .arti-profile-btn {
+      background: #F8FAFC;
+      border-color: #CBD5E1;
+      color: #1E293B;
+    }
+    html.theme-light .arti-nav-icon-btn:hover,
+    html.theme-light .arti-profile-btn:hover {
+      background: #F1F5F9;
+      border-color: #94A3B8;
+      color: #0F172A;
     }
     html.theme-light .gd-input,
     html.theme-light .gd-search {
@@ -1416,6 +1541,17 @@
           return <svg {...p}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>;
         case "upload":
           return <svg {...p}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>;
+        case "eduCap":
+          return (
+            <svg {...p} strokeWidth={1.75}>
+              <path d="M22 8.5 12 4 2 8.5l10 4.5 10-4.5Z" />
+              <path d="M6 10.5v4.5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4.5" />
+              <path d="M2 18.5c2.8-1 6.2-1 10 0 3.8-1 7.2-1 10 0" />
+              <path d="M22 8.5v5" />
+            </svg>
+          );
+        case "menu":
+          return <svg {...p}><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>;
         default:
           return null;
       }
@@ -2191,6 +2327,7 @@
       const [user, setUser] = useState(null);
       const [lightMode, setLightMode] = useState(() => localStorage.getItem("babek_theme") === "light");
       const [userMenuOpen, setUserMenuOpen] = useState(false);
+      const [mobileNavOpen, setMobileNavOpen] = useState(false);
       const [yearMenuOpen, setYearMenuOpen] = useState(false);
       const [monthMenuOpen, setMonthMenuOpen] = useState(false);
       const [analysisTab, setAnalysisTab] = useState("teachers"); // teachers | subjects | grades
@@ -3954,27 +4091,30 @@
             <div className="flex flex-1 min-h-0">
               {/* MAIN CONTENT AREA (Clean, compact full-width layout) */}
               <div className="flex-1 pb-12 min-w-0">
-                {/* Single-Row Glassmorphism Navigation Bar */}
+                {/* ARTİ MONITORING — NEW-GEN PREMIUM SAAS HEADER / NAVBAR */}
                 <div className="sticky top-3 z-50 px-3 sm:px-6 pt-3">
-                  <header className="ios-island-nav max-w-[1440px] mx-auto px-2.5 sm:px-3.5 py-2">
-                    <div className="flex items-center justify-between gap-2.5 flex-wrap lg:flex-nowrap">
-                      {/* Left: Separate Premium Glass Logo Block */}
-                      <div className="nav-logo-block shrink-0">
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#007AFF] to-[#00C2FF] text-white flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(0,140,255,0.45)]">
-                          <Icon name="gauge" size={16} />
+                  <header className="arti-navbar max-w-[1440px] mx-auto relative">
+                    <div className="flex items-stretch justify-between min-h-[54px]">
+                      {/* LEFT BLOCK: Deep Navy & Blue Gradient Brand Wing with Soft Curved Transition */}
+                      <div className="arti-brand-wing">
+                        <div className="arti-brand-emblem">
+                          <Icon name="eduCap" size={19} />
                         </div>
-                        <div className="leading-tight">
-                          <div className="text-[13px] font-extrabold tracking-tight text-white">Babək RTŞ</div>
-                          <div className="text-[10px] text-[#A7A7A7] font-medium">ARTİ Monitorinq</div>
+                        <div className="pr-2">
+                          <div className="arti-brand-title">Babək RTŞ</div>
+                          <div className="arti-brand-sub">ARTİ Monitoring</div>
                         </div>
+                        <svg className="arti-brand-curve" viewBox="0 0 28 56" preserveAspectRatio="none" aria-hidden="true">
+                          <path d="M28,0 L28,56 L0,56 C16,44 16,12 28,0 Z" className="arti-brand-curve-fill" />
+                        </svg>
                       </div>
 
-                      {/* Center: Translucent Glass Pill Navigation (All in One Row) */}
-                      <nav className="nav-glass-tray overflow-x-auto no-scrollbar max-w-full">
+                      {/* CENTER BLOCK: Desktop & Tablet Navigation Menu (Single Row) */}
+                      <nav className="hidden lg:flex items-center gap-1 px-2 xl:px-3 min-w-0">
                         {isRts ? (
                           <button
                             onClick={() => setTab("center")}
-                            className={`nav-pill ${tab === "center" && !teachersModalOpen ? "nav-pill-active" : ""}`}
+                            className={`arti-nav-pill ${tab === "center" && !teachersModalOpen ? "arti-nav-pill-active" : ""}`}
                           >
                             <Icon name="home" size={15} />
                             <span>Rayon İcmalı</span>
@@ -3983,14 +4123,14 @@
                           <>
                             <button
                               onClick={() => setTab("overview")}
-                              className={`nav-pill ${tab === "overview" && !teachersModalOpen ? "nav-pill-active" : ""}`}
+                              className={`arti-nav-pill ${tab === "overview" && !teachersModalOpen ? "arti-nav-pill-active" : ""}`}
                             >
                               <Icon name="home" size={15} />
                               <span>Analitika</span>
                             </button>
                             <button
                               onClick={() => { resetForm(); setTab("new"); }}
-                              className={`nav-pill ${tab === "new" && !teachersModalOpen ? "nav-pill-active" : ""}`}
+                              className={`arti-nav-pill ${tab === "new" && !teachersModalOpen ? "arti-nav-pill-active" : ""}`}
                             >
                               <Icon name="plus" size={15} />
                               <span>Yeni Dərs Dinləmə</span>
@@ -3999,28 +4139,28 @@
                         )}
                         <button
                           onClick={() => setTab("list")}
-                          className={`nav-pill ${tab === "list" && !teachersModalOpen ? "nav-pill-active" : ""}`}
+                          className={`arti-nav-pill ${tab === "list" && !teachersModalOpen ? "arti-nav-pill-active" : ""}`}
                         >
                           <Icon name="folder" size={15} />
                           <span>Arxiv</span>
-                          <span className="gd-mono text-[11px] opacity-80">({visibleObservations.length})</span>
+                          <span className="gd-mono text-[11px] opacity-75">({visibleObservations.length})</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => setTeachersModalOpen(true)}
-                          className={`nav-pill ${teachersModalOpen ? "nav-pill-active" : ""}`}
+                          className={`arti-nav-pill ${teachersModalOpen ? "arti-nav-pill-active" : ""}`}
                           title={isRts ? "Bütün məktəblərin müəllim siyahısı" : "Məktəbin müəllim siyahısı (Excel yüklə)"}
                         >
                           <Icon name="users" size={15} />
                           <span>Müəllimlər</span>
-                          <span className="gd-mono text-[11px] opacity-80">({mySchoolTeachers.length})</span>
+                          <span className="gd-mono text-[11px] opacity-75">({mySchoolTeachers.length})</span>
                         </button>
                       </nav>
 
-                      {/* Right: Compact Search + Theme Icon + Profile Pill */}
-                      <div className="flex items-center gap-2 shrink-0 ml-auto lg:ml-0">
-                        <div className="relative w-40 sm:w-48 xl:w-56">
-                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#A7A7A7] pointer-events-none">
+                      {/* RIGHT BLOCK: Search + Divider + Theme Toggle + Profile Pill + Mobile Hamburger */}
+                      <div className="flex items-center gap-2 pr-2.5 sm:pr-3.5 py-2 shrink-0 ml-auto lg:ml-0">
+                        <div className="hidden md:block relative w-36 lg:w-44 xl:w-52">
+                          <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#94A3B8] pointer-events-none">
                             <Icon name="search" size={14} />
                           </span>
                           <input
@@ -4028,41 +4168,43 @@
                             placeholder={isRts ? "Məktəb, müəllim..." : "Müəllim, fənn..."}
                             value={globalSearch}
                             onChange={(e) => setGlobalSearch(e.target.value)}
-                            className="gd-search !h-9 !pl-8 !pr-7 !text-xs"
+                            className="arti-nav-search"
                           />
                           {globalSearch && (
                             <button
                               type="button"
                               onClick={() => setGlobalSearch("")}
-                              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#B3B3B3] hover:text-white"
+                              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-white"
                             >
                               <Icon name="x" size={13} />
                             </button>
                           )}
                         </div>
 
-                        {/* Compact Circular Glass Theme Toggle */}
+                        <div className="hidden md:block arti-nav-divider" />
+
+                        {/* Light / Dark Mode Toggle */}
                         <button
                           type="button"
                           onClick={toggleTheme}
-                          className="gd-btn-secondary !w-9 !h-9 !p-0 shrink-0"
+                          className="arti-nav-icon-btn"
                           title={lightMode ? "Qaranlıq rejimə keç" : "İşıqlı rejimə keç"}
                         >
                           <Icon name={lightMode ? "moon" : "sun"} size={15} />
                         </button>
 
-                        {/* Compact Glass Profile Pill */}
+                        {/* User Profile Dropdown */}
                         <div className="relative shrink-0">
                           <button
                             type="button"
-                            onClick={() => setUserMenuOpen((v) => !v)}
-                            className="gd-btn-secondary !pl-1.5 !pr-3 !h-9 flex items-center gap-2"
+                            onClick={() => { setUserMenuOpen((v) => !v); setMobileNavOpen(false); }}
+                            className="arti-profile-btn"
                           >
-                            <span className="w-6 h-6 rounded-full bg-gradient-to-br from-[#007AFF] to-[#00C2FF] text-white text-[11px] font-bold flex items-center justify-center shrink-0">
+                            <span className="arti-avatar">
                               {(user.full_name || "İ")[0].toUpperCase()}
                             </span>
-                            <span className="hidden xl:inline text-xs font-bold max-w-[120px] truncate">{user.full_name}</span>
-                            <Icon name="chevronDown" size={14} className={userMenuOpen ? "rotate-180 transition" : "transition"} />
+                            <span className="hidden sm:inline max-w-[125px] truncate">{user.full_name}</span>
+                            <Icon name="chevronDown" size={13} className={userMenuOpen ? "rotate-180 transition" : "transition"} />
                           </button>
 
                           {userMenuOpen && (
@@ -4132,8 +4274,80 @@
                             </>
                           )}
                         </div>
+
+                        {/* Mobile & Tablet Menu Button (< lg) */}
+                        <button
+                          type="button"
+                          onClick={() => { setMobileNavOpen((v) => !v); setUserMenuOpen(false); }}
+                          className="lg:hidden arti-nav-icon-btn"
+                          title="Menyu"
+                          aria-label="Menyu"
+                        >
+                          <Icon name={mobileNavOpen ? "x" : "menu"} size={16} />
+                        </button>
                       </div>
                     </div>
+
+                    {/* MOBILE DROPDOWN MENU (< lg) */}
+                    {mobileNavOpen && (
+                      <>
+                        <div className="fixed inset-0 z-30 lg:hidden" onMouseDown={() => setMobileNavOpen(false)} />
+                        <div className="m3-menu lg:hidden absolute left-0 right-0 mt-2 z-50 p-3 space-y-2">
+                          <div className="md:hidden relative">
+                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#94A3B8] pointer-events-none">
+                              <Icon name="search" size={14} />
+                            </span>
+                            <input
+                              type="text"
+                              placeholder={isRts ? "Məktəb, müəllim axtar..." : "Müəllim, fənn axtar..."}
+                              value={globalSearch}
+                              onChange={(e) => setGlobalSearch(e.target.value)}
+                              className="arti-nav-search !h-9"
+                            />
+                          </div>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                            {isRts ? (
+                              <button
+                                onClick={() => { setTab("center"); setMobileNavOpen(false); }}
+                                className={`m3-menu-item ${tab === "center" && !teachersModalOpen ? "m3-menu-item-active" : ""}`}
+                              >
+                                <span className="flex items-center gap-2.5"><Icon name="home" size={15} /><span>Rayon İcmalı</span></span>
+                              </button>
+                            ) : (
+                              <>
+                                <button
+                                  onClick={() => { setTab("overview"); setMobileNavOpen(false); }}
+                                  className={`m3-menu-item ${tab === "overview" && !teachersModalOpen ? "m3-menu-item-active" : ""}`}
+                                >
+                                  <span className="flex items-center gap-2.5"><Icon name="home" size={15} /><span>Analitika</span></span>
+                                </button>
+                                <button
+                                  onClick={() => { resetForm(); setTab("new"); setMobileNavOpen(false); }}
+                                  className={`m3-menu-item ${tab === "new" && !teachersModalOpen ? "m3-menu-item-active" : ""}`}
+                                >
+                                  <span className="flex items-center gap-2.5"><Icon name="plus" size={15} /><span>Yeni Dərs Dinləmə</span></span>
+                                </button>
+                              </>
+                            )}
+                            <button
+                              onClick={() => { setTab("list"); setMobileNavOpen(false); }}
+                              className={`m3-menu-item ${tab === "list" && !teachersModalOpen ? "m3-menu-item-active" : ""}`}
+                            >
+                              <span className="flex items-center gap-2.5"><Icon name="folder" size={15} /><span>Arxiv</span></span>
+                              <span className="gd-mono text-xs opacity-75">({visibleObservations.length})</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => { setTeachersModalOpen(true); setMobileNavOpen(false); }}
+                              className={`m3-menu-item ${teachersModalOpen ? "m3-menu-item-active" : ""}`}
+                            >
+                              <span className="flex items-center gap-2.5"><Icon name="users" size={15} /><span>Müəllimlər</span></span>
+                              <span className="gd-mono text-xs opacity-75">({mySchoolTeachers.length})</span>
+                            </button>
+                          </div>
+                        </div>
+                      </>
+                    )}
                   </header>
                 </div>
 
