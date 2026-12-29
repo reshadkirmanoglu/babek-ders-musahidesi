@@ -10,7 +10,7 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
-  <title>Babək RTŞ • ARTİ Dərs Müşahidəsi Sistemi (36 Məktəb)</title>
+  <title>Babək RTŞ • ARTİ Dərs Müşahidəsi Sistemi (37 Məktəb)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
@@ -786,11 +786,12 @@
     };
 
     // =========================================================================
-    // BABƏK RAYONU — 36 ÜMUMTƏHSİL MƏKTƏBİ (34 Tam Orta + 2 Ümumi Orta)
+    // BABƏK RAYONU — 37 ÜMUMTƏHSİL MƏKTƏBİ (35 Tam Orta + 2 Ümumi Orta)
     // =========================================================================
     const SCHOOLS = [
-      // 34 Tam Orta Məktəb (1–11-ci siniflər)
-      { id: "babek_seher", name: "Babək şəhər tam orta məktəbi", type: "tam_orta", maxGrade: 11 },
+      // 35 Tam Orta Məktəb (1–11-ci siniflər)
+      { id: "babek_seher_1", name: "Babək şəhər 1 nömrəli tam orta məktəb", type: "tam_orta", maxGrade: 11 },
+      { id: "babek_seher_2", name: "Babək şəhər 2 nömrəli tam orta məktəb", type: "tam_orta", maxGrade: 11 },
       { id: "cehri_1", name: "Cəhri qəsəbə 1 nömrəli tam orta məktəb", type: "tam_orta", maxGrade: 11 },
       { id: "cehri_2", name: "Cəhri qəsəbə 2 nömrəli tam orta məktəb", type: "tam_orta", maxGrade: 11 },
       { id: "nehrem_1", name: "Nehrəm qəsəbə 1 nömrəli tam orta məktəb", type: "tam_orta", maxGrade: 11 },
@@ -1362,7 +1363,7 @@
       }
     ];
 
-    const getSchoolObj = (id) => SCHOOLS.find((s) => s.id === id);
+    const getSchoolObj = (id) => SCHOOLS.find((s) => s.id === id) || (id === "babek_seher" ? SCHOOLS.find((s) => s.id === "babek_seher_1") : undefined);
     const getSchoolName = (id) => getSchoolObj(id)?.name || id;
     const getRoleLabel = (role) => {
       if (role === "rts_mudir") return "Babək RTŞ (Mərkəz)";
@@ -1836,7 +1837,10 @@
       const configured = isSupabaseConfigured();
       const [authTab, setAuthTab] = useState("login"); // login | register
       const [selectedRole, setSelectedRole] = useState(isAdminRoute ? "rts_mudir" : "direktor");
-      const [selectedSchool, setSelectedSchool] = useState(() => localStorage.getItem("babek_last_school") || "babek_seher");
+      const [selectedSchool, setSelectedSchool] = useState(() => {
+        const saved = localStorage.getItem("babek_last_school");
+        return saved && SCHOOLS.some((s) => s.id === saved) ? saved : "babek_seher_1";
+      });
       const [schoolSearch, setSchoolSearch] = useState("");
 
       const [phone, setPhone] = useState("");
@@ -2067,7 +2071,7 @@
               <p className="text-xs sm:text-sm text-[#A7A7A7]">
                 {isAdminRoute
                   ? "Mərkəzi rayon monitorinq və hesabatlılıq paneli"
-                  : "36 ümumtəhsil məktəbi üzrə elektron dərs dinləmə sistemi"}
+                  : "37 ümumtəhsil məktəbi üzrə elektron dərs dinləmə sistemi"}
               </p>
             </div>
 
@@ -2200,7 +2204,7 @@
                         </div>
                       </div>
                       <div>
-                        <label className="text-xs font-bold text-white block mb-1.5">Məktəbiniz (36 məktəb)</label>
+                        <label className="text-xs font-bold text-white block mb-1.5">Məktəbiniz ({SCHOOLS.length} məktəb)</label>
                         <GlassSelect
                           value={selectedSchool}
                           onChange={(val) => setSelectedSchool(val)}
@@ -2729,7 +2733,7 @@
             if (existingNames.has(key)) return;
             existingNames.add(key);
             toInsert.push({
-              school_id: user.school_id || "babek_seher",
+              school_id: user.school_id || "babek_seher_1",
               full_name: fullName,
               specialty,
               uploaded_by: user.id
@@ -2771,7 +2775,7 @@
         }
         try {
           const row = {
-            school_id: user.school_id || "babek_seher",
+            school_id: user.school_id || "babek_seher_1",
             full_name: name,
             specialty: spec,
             uploaded_by: user.id
@@ -2886,7 +2890,7 @@
         }
         setSaving(true);
         const payload = {
-          school_id: user.school_id || "babek_seher",
+          school_id: user.school_id || "babek_seher_1",
           observer_name: user.full_name,
           observer_role: user.role,
           teacher_name: teacherName.trim(),
@@ -3001,7 +3005,7 @@
         ).size;
         const avgAll = totalLessons ? Math.round(scopedObs.reduce((a, b) => a + b.total_score, 0) / totalLessons) : 0;
         const activeSchools = bySchool.filter((s) => s.total > 0).length;
-        const inactiveSchools = 36 - activeSchools;
+        const inactiveSchools = SCHOOLS.length - activeSchools;
         const lowScoreObs = scopedObs.filter((o) => o.total_score < 65);
 
         const criteriaStats = ARTI_CRITERIA.map((c) => {
@@ -3274,7 +3278,7 @@
                   </span>
                 </div>
                 <h1 className="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-white mt-1 leading-snug truncate">
-                  {isRts ? "Rayon İcmalı (36 Məktəb)" : getSchoolName(user.school_id)}
+                  {isRts ? `Rayon İcmalı (${SCHOOLS.length} Məktəb)` : getSchoolName(user.school_id)}
                 </h1>
               </div>
 
@@ -3396,7 +3400,7 @@
                   <div className="gd-mono text-3xl font-bold text-white leading-none">{dashboardData.totalLessons}</div>
                   <div className="text-[11px] text-[#A7A7A7] mt-1.5 truncate">
                     {isRts
-                      ? `${dashboardData.activeSchools} / 36 aktiv məktəb`
+                      ? `${dashboardData.activeSchools} / ${SCHOOLS.length} aktiv məktəb`
                       : dashboardData.totalLessons > 0
                       ? `${formatMonthLabel(monthFilter)} üzrə cəmi`
                       : "Seçilmiş dövrdə qeyd yoxdur"}
@@ -3767,7 +3771,7 @@
                           <div className="p-3.5 rounded-[8px] bg-[#282828] border-l-4 border-[#F59B23] space-y-1">
                             <div className="flex items-center justify-between text-xs font-bold text-white">
                               <span>Müşahidə daxil etməyən məktəb</span>
-                              <span className="gd-mono text-[#F59B23]">{dashboardData.inactiveSchools} / 36</span>
+                              <span className="gd-mono text-[#F59B23]">{dashboardData.inactiveSchools} / {SCHOOLS.length}</span>
                             </div>
                             <div className="text-xs text-[#A7A7A7]">
                               {formatMonthLabel(monthFilter)} üzrə hələ qeyd yoxdur.
@@ -3814,8 +3818,8 @@
                   </h2>
                   <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
                     {[
-                      { id: "all", label: "Hamısı (36)" },
-                      { id: "tam_orta", label: "Tam orta (34)" },
+                      { id: "all", label: `Hamısı (${SCHOOLS.length})` },
+                      { id: "tam_orta", label: "Tam orta (35)" },
                       { id: "umumi_orta", label: "Ümumi orta (2)" }
                     ].map((f) => (
                       <button
@@ -5149,11 +5153,11 @@
                             <GlassSelect
                               value={selectedSchoolFilter}
                               onChange={(val) => setSelectedSchoolFilter(val)}
-                              headerTitle="Məktəb üzrə filtr (36)"
+                              headerTitle={`Məktəb üzrə filtr (${SCHOOLS.length})`}
                               className="w-56 sm:w-64"
                               menuWidthClass="right-0 w-72"
                               options={[
-                                { value: "all", label: "Bütün məktəblər (36)" },
+                                { value: "all", label: `Bütün məktəblər (${SCHOOLS.length})` },
                                 ...SCHOOLS.map((s) => ({ value: s.id, label: s.name }))
                               ]}
                             />
