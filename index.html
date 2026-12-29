@@ -4216,16 +4216,18 @@
                           <span>Arxiv</span>
                           <span className="gd-mono text-[11px] opacity-75">({visibleObservations.length})</span>
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => setTeachersModalOpen(true)}
-                          className={`arti-nav-pill ${teachersModalOpen ? "arti-nav-pill-active" : ""}`}
-                          title={isRts ? "Bütün məktəblərin müəllim siyahısı" : "Məktəbin müəllim siyahısı (Excel yüklə)"}
-                        >
-                          <Icon name="users" size={15} />
-                          <span>Müəllimlər</span>
-                          <span className="gd-mono text-[11px] opacity-75">({mySchoolTeachers.length})</span>
-                        </button>
+                        {!isRts && (
+                          <button
+                            type="button"
+                            onClick={() => setTeachersModalOpen(true)}
+                            className={`arti-nav-pill ${teachersModalOpen ? "arti-nav-pill-active" : ""}`}
+                            title="Məktəbin müəllim siyahısı (Excel yüklə)"
+                          >
+                            <Icon name="users" size={15} />
+                            <span>Müəllimlər</span>
+                            <span className="gd-mono text-[11px] opacity-75">({mySchoolTeachers.length})</span>
+                          </button>
+                        )}
                       </nav>
 
                       {/* RIGHT BLOCK: Light-Blue Capsule Search + Divider + Separate Round Theme & Profile Pills */}
@@ -4407,14 +4409,16 @@
                               <span className="flex items-center gap-2.5"><Icon name="folder" size={15} /><span>Arxiv</span></span>
                               <span className="gd-mono text-xs opacity-75">({visibleObservations.length})</span>
                             </button>
-                            <button
-                              type="button"
-                              onClick={() => { setTeachersModalOpen(true); setMobileNavOpen(false); }}
-                              className={`m3-menu-item ${teachersModalOpen ? "m3-menu-item-active" : ""}`}
-                            >
-                              <span className="flex items-center gap-2.5"><Icon name="users" size={15} /><span>Müəllimlər</span></span>
-                              <span className="gd-mono text-xs opacity-75">({mySchoolTeachers.length})</span>
-                            </button>
+                            {!isRts && (
+                              <button
+                                type="button"
+                                onClick={() => { setTeachersModalOpen(true); setMobileNavOpen(false); }}
+                                className={`m3-menu-item ${teachersModalOpen ? "m3-menu-item-active" : ""}`}
+                              >
+                                <span className="flex items-center gap-2.5"><Icon name="users" size={15} /><span>Müəllimlər</span></span>
+                                <span className="gd-mono text-xs opacity-75">({mySchoolTeachers.length})</span>
+                              </button>
+                            )}
                           </div>
                         </div>
                       </>
