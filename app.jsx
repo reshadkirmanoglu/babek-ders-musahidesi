@@ -4142,8 +4142,14 @@ const { useState, useEffect, useMemo } = React;
                               <stop offset="52%" stopColor="#0B39A2" />
                               <stop offset="100%" stopColor="#186DF7" />
                             </linearGradient>
+                            <linearGradient id="artiBrandGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+                              <stop offset="0%" stopColor="#BAE6FD" stopOpacity="0.34" />
+                              <stop offset="42%" stopColor="#FFFFFF" stopOpacity="0" />
+                              <stop offset="100%" stopColor="#020B26" stopOpacity="0.38" />
+                            </linearGradient>
                           </defs>
                           <path d="M0,0 L276,0 C248,0 242,72 214,72 L0,72 Z" fill="url(#artiBrandGrad)" />
+                          <path d="M0,0 L276,0 C248,0 242,72 214,72 L0,72 Z" fill="url(#artiBrandGloss)" />
                           <path d="M276,0 C248,0 242,72 214,72" fill="none" stroke="rgba(125,211,252,0.65)" strokeWidth="2" />
                         </svg>
                         <img
@@ -4224,8 +4230,14 @@ const { useState, useEffect, useMemo } = React;
                                 <stop offset="48%" stopColor="#0B39A2" />
                                 <stop offset="100%" stopColor="#041545" />
                               </linearGradient>
+                              <linearGradient id="artiProfileGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stopColor="#BAE6FD" stopOpacity="0.34" />
+                                <stop offset="42%" stopColor="#FFFFFF" stopOpacity="0" />
+                                <stop offset="100%" stopColor="#020B26" stopOpacity="0.38" />
+                              </linearGradient>
                             </defs>
                             <path d="M4,0 L260,0 L260,72 L48,72 C22,72 18,0 4,0 Z" fill="url(#artiProfileGrad)" />
+                            <path d="M4,0 L260,0 L260,72 L48,72 C22,72 18,0 4,0 Z" fill="url(#artiProfileGloss)" />
                             <path d="M4,0 C18,0 22,72 48,72" fill="none" stroke="rgba(125,211,252,0.65)" strokeWidth="2" />
                           </svg>
                         </div>
