@@ -4126,26 +4126,27 @@ const { useState, useEffect, useMemo } = React;
             <div className="flex flex-1 min-h-0">
               {/* MAIN CONTENT AREA (Clean, compact full-width layout) */}
               <div className="flex-1 pb-12 min-w-0">
-                {/* ARTİ MONITORING — NEW-GEN PREMIUM SAAS HEADER / NAVBAR */}
+                {/* ARTİ MONITORING — SYMMETRIC DUAL-WING FUTURISTIC NAVBAR */}
                 <div className="sticky top-3 z-50 px-3 sm:px-6 pt-3">
                   <header className="arti-navbar max-w-[1440px] mx-auto relative">
-                    <div className="flex items-stretch justify-between min-h-[54px] sm:min-h-[68px]">
-                      {/* LEFT BLOCK: Seamless Curved Navy-Blue Gradient Brand Wing (Zero Seam) */}
+                    <div className="flex items-stretch justify-between min-h-[54px] sm:min-h-[64px]">
+                      {/* LEFT WING: Deep Royal-Navy to Electric-Blue S-Curved Brand Wing */}
                       <div className="arti-brand-wing">
-                        <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 260 68" preserveAspectRatio="none" aria-hidden="true">
+                        <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 280 68" preserveAspectRatio="none" aria-hidden="true">
                           <defs>
                             <linearGradient id="artiBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                              <stop offset="0%" stopColor="#071A4B" />
-                              <stop offset="55%" stopColor="#0E348A" />
-                              <stop offset="100%" stopColor="#1D64F2" />
+                              <stop offset="0%" stopColor="#051748" />
+                              <stop offset="55%" stopColor="#0B3698" />
+                              <stop offset="100%" stopColor="#1463F3" />
                             </linearGradient>
                           </defs>
-                          <path d="M0,0 L258,0 C242,18 240,50 222,68 L0,68 Z" fill="url(#artiBrandGrad)" />
+                          <path d="M0,0 L276,0 C250,0 244,68 216,68 L0,68 Z" fill="url(#artiBrandGrad)" />
+                          <path d="M276,0 C250,0 244,68 216,68" fill="none" stroke="rgba(125,211,252,0.45)" strokeWidth="1.5" />
                         </svg>
                         <img
                           src="/logo.png"
                           alt="Babək RTŞ • ARTİ Monitoring"
-                          className="h-10 sm:h-12 w-auto object-contain shrink-0 relative z-10 drop-shadow-[0_2px_8px_rgba(0,0,0,0.32)]"
+                          className="h-9 sm:h-11 w-auto object-contain shrink-0 relative z-10 drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]"
                         />
                         <div className="pr-2 relative z-10">
                           <div className="arti-brand-title">Babək RTŞ</div>
@@ -4153,8 +4154,8 @@ const { useState, useEffect, useMemo } = React;
                         </div>
                       </div>
 
-                      {/* CENTER BLOCK: Desktop & Tablet Navigation Menu (Neatly aligned after brand wing, zero overlap) */}
-                      <nav className="hidden lg:flex flex-1 items-center justify-start gap-1 xl:gap-1.5 pl-2 xl:pl-3 pr-2 min-w-0 overflow-x-auto no-scrollbar">
+                      {/* CENTER BAR: Navigation Pills with Subtle Hairline Dividers */}
+                      <nav className="hidden lg:flex flex-1 items-center justify-start gap-1 pl-1.5 xl:pl-3 pr-2 min-w-0 overflow-x-auto no-scrollbar">
                         {isRts ? (
                           <button
                             onClick={() => setTab("center")}
@@ -4172,6 +4173,7 @@ const { useState, useEffect, useMemo } = React;
                               <Icon name="home" size={15} />
                               <span>Analitika</span>
                             </button>
+                            <span className="arti-menu-sep" aria-hidden="true" />
                             <button
                               onClick={() => { resetForm(); setTab("new"); }}
                               className={`arti-nav-pill ${tab === "new" && !teachersModalOpen ? "arti-nav-pill-active" : ""}`}
@@ -4181,37 +4183,41 @@ const { useState, useEffect, useMemo } = React;
                             </button>
                           </>
                         )}
+                        <span className="arti-menu-sep" aria-hidden="true" />
                         <button
                           onClick={() => setTab("list")}
                           className={`arti-nav-pill ${tab === "list" && !teachersModalOpen ? "arti-nav-pill-active" : ""}`}
                         >
                           <Icon name="folder" size={15} />
                           <span>Arxiv</span>
-                          <span className="gd-mono text-[11px] opacity-75">({visibleObservations.length})</span>
+                          <span className="gd-mono text-[11px] opacity-80">({visibleObservations.length})</span>
                         </button>
                         {!isRts && (
-                          <button
-                            type="button"
-                            onClick={() => setTeachersModalOpen(true)}
-                            className={`arti-nav-pill ${teachersModalOpen ? "arti-nav-pill-active" : ""}`}
-                            title="Məktəbin müəllim siyahısı (Excel yüklə)"
-                          >
-                            <Icon name="users" size={15} />
-                            <span>Müəllimlər</span>
-                            <span className="gd-mono text-[11px] opacity-75">({mySchoolTeachers.length})</span>
-                          </button>
+                          <>
+                            <span className="arti-menu-sep" aria-hidden="true" />
+                            <button
+                              type="button"
+                              onClick={() => setTeachersModalOpen(true)}
+                              className={`arti-nav-pill ${teachersModalOpen ? "arti-nav-pill-active" : ""}`}
+                              title="Məktəbin müəllim siyahısı (Excel yüklə)"
+                            >
+                              <Icon name="users" size={15} />
+                              <span>Müəllimlər</span>
+                              <span className="gd-mono text-[11px] opacity-80">({mySchoolTeachers.length})</span>
+                            </button>
+                          </>
                         )}
                       </nav>
 
-                      {/* RIGHT BLOCK: Light-Blue Capsule Search + Divider + Separate Round Theme & Profile Pills */}
-                      <div className="flex items-center gap-2 pr-2.5 sm:pr-3.5 py-2.5 shrink-0 ml-auto lg:ml-0">
-                        <div className={`hidden md:block relative ${isRts ? "w-48 lg:w-64 xl:w-72" : "w-32 lg:w-36 xl:w-44 2xl:w-52"}`}>
-                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#2563EB] pointer-events-none">
+                      {/* CENTER-RIGHT UTILITIES: Search Pill + Golden Sun / Moon Theme Pill */}
+                      <div className="flex items-center gap-2 pr-1 sm:pr-2 py-2 shrink-0 ml-auto lg:ml-0">
+                        <div className={`hidden md:block relative ${isRts ? "w-44 lg:w-60 xl:w-68" : "w-32 lg:w-36 xl:w-44 2xl:w-48"}`}>
+                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#1E6CEB] pointer-events-none">
                             <Icon name="search" size={14} />
                           </span>
                           <input
                             type="text"
-                            placeholder={isRts ? "Məktəb, müəllim..." : "Müəllim, fənn..."}
+                            placeholder={isRts ? "Məktəb, müəllim..." : "Axtarış..."}
                             value={globalSearch}
                             onChange={(e) => setGlobalSearch(e.target.value)}
                             className="arti-nav-search"
@@ -4220,14 +4226,12 @@ const { useState, useEffect, useMemo } = React;
                             <button
                               type="button"
                               onClick={() => setGlobalSearch("")}
-                              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#2563EB] hover:text-[#0F2B6D]"
+                              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#1E6CEB] hover:text-[#0F2B6D]"
                             >
                               <Icon name="x" size={13} />
                             </button>
                           )}
                         </div>
-
-                        <div className="hidden md:block arti-nav-divider" />
 
                         {/* Light / Dark Mode Toggle */}
                         <button
@@ -4236,11 +4240,28 @@ const { useState, useEffect, useMemo } = React;
                           className="arti-nav-icon-btn"
                           title={lightMode ? "Qaranlıq rejimə keç" : "İşıqlı rejimə keç"}
                         >
-                          <Icon name={lightMode ? "moon" : "sun"} size={15} />
+                          <Icon name={lightMode ? "sun" : "moon"} size={16} />
                         </button>
+                      </div>
+
+                      {/* RIGHT WING: Symmetric Mirrored Deep-Blue S-Curved Profile Wing */}
+                      <div className="arti-profile-wing">
+                        <div className="absolute inset-0 overflow-hidden rounded-r-full pointer-events-none">
+                          <svg className="w-full h-full" viewBox="0 0 260 68" preserveAspectRatio="none" aria-hidden="true">
+                            <defs>
+                              <linearGradient id="artiProfileGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stopColor="#1463F3" />
+                                <stop offset="45%" stopColor="#0B3698" />
+                                <stop offset="100%" stopColor="#051748" />
+                              </linearGradient>
+                            </defs>
+                            <path d="M4,0 L260,0 L260,68 L48,68 C22,68 18,0 4,0 Z" fill="url(#artiProfileGrad)" />
+                            <path d="M4,0 C18,0 22,68 48,68" fill="none" stroke="rgba(125,211,252,0.45)" strokeWidth="1.5" />
+                          </svg>
+                        </div>
 
                         {/* User Profile Dropdown */}
-                        <div className="relative shrink-0">
+                        <div className="relative z-10 shrink-0">
                           <button
                             type="button"
                             onClick={() => { setUserMenuOpen((v) => !v); setMobileNavOpen(false); }}
@@ -4256,24 +4277,35 @@ const { useState, useEffect, useMemo } = React;
                           {userMenuOpen && (
                             <>
                               <div className="fixed inset-0 z-40" onClick={() => setUserMenuOpen(false)} />
-                              <div className="m3-menu absolute right-0 mt-2 w-60 z-50 space-y-1">
-                                <div className="px-3 py-2.5 border-b border-[#282828] mb-1">
-                                  <div className="text-xs font-bold text-white truncate">{user.full_name}</div>
-                                  <div className="text-[11px] text-[#A7A7A7] truncate">
-                                    {getRoleLabel(user.role)} {!isRts ? `• ${getSchoolName(user.school_id)}` : ""}
+                              <div className="m3-menu absolute right-0 mt-3 w-64 z-50 space-y-1 p-2">
+                                <div className="flex items-center gap-3 px-2.5 py-2.5 border-b border-[#282828] mb-1">
+                                  <span className="arti-avatar !w-9 !h-9 !text-sm">
+                                    {(user.full_name || "İ")[0].toUpperCase()}
+                                  </span>
+                                  <div className="min-w-0">
+                                    <div className="text-sm font-bold text-white truncate">{user.full_name}</div>
+                                    <div className="text-[11px] text-[#A7A7A7] truncate">
+                                      {getRoleLabel(user.role)} {!isRts ? `• ${getSchoolName(user.school_id)}` : ""}
+                                    </div>
                                   </div>
                                 </div>
 
                                 <button
                                   type="button"
-                                  onClick={() => { toggleTheme(); setUserMenuOpen(false); }}
+                                  onClick={() => toggleTheme()}
                                   className="m3-menu-item"
                                 >
                                   <span className="flex items-center gap-2.5">
-                                    <Icon name={lightMode ? "moon" : "sun"} size={15} />
-                                    <span>{lightMode ? "Qaranlıq rejim" : "İşıqlı rejim"}</span>
+                                    <Icon name={lightMode ? "sun" : "moon"} size={15} className="text-[#1E82FF]" />
+                                    <span className="text-[13px] font-medium">İşıq / Qaranlıq rejim</span>
                                   </span>
-                                  <span className="text-[10px] gd-mono opacity-60">{lightMode ? "DARK" : "LIGHT"}</span>
+                                  <span
+                                    className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${lightMode ? "bg-[#1E82FF]" : "bg-[#334155]"}`}
+                                  >
+                                    <span
+                                      className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform ${lightMode ? "translate-x-[18px]" : "translate-x-[3px]"}`}
+                                    />
+                                  </span>
                                 </button>
 
                                 {installPrompt && (
@@ -4284,7 +4316,7 @@ const { useState, useEffect, useMemo } = React;
                                   >
                                     <span className="flex items-center gap-2.5">
                                       <Icon name="download" size={15} className="text-[#1DB954]" />
-                                      <span>Tətbiqi Yüklə (PWA)</span>
+                                      <span className="text-[13px]">Tətbiqi Yüklə (PWA)</span>
                                     </span>
                                   </button>
                                 )}
@@ -4295,8 +4327,8 @@ const { useState, useEffect, useMemo } = React;
                                   className="m3-menu-item"
                                 >
                                   <span className="flex items-center gap-2.5">
-                                    <Icon name="fileText" size={15} />
-                                    <span>Excel Hesabat Yüklə</span>
+                                    <Icon name="fileText" size={15} className="text-[#1E82FF]" />
+                                    <span className="text-[13px]">Excel Hesabat Yüklə</span>
                                   </span>
                                 </button>
 
@@ -4312,7 +4344,7 @@ const { useState, useEffect, useMemo } = React;
                                   >
                                     <span className="flex items-center gap-2.5">
                                       <Icon name="logout" size={15} />
-                                      <span>Hesabdan Çıxış</span>
+                                      <span className="text-[13px] font-semibold">Çıxış</span>
                                     </span>
                                   </button>
                                 </div>
@@ -4325,7 +4357,7 @@ const { useState, useEffect, useMemo } = React;
                         <button
                           type="button"
                           onClick={() => { setMobileNavOpen((v) => !v); setUserMenuOpen(false); }}
-                          className="lg:hidden arti-nav-icon-btn"
+                          className="lg:hidden relative z-10 arti-wing-icon-btn"
                           title="Menyu"
                           aria-label="Menyu"
                         >
