@@ -1,7 +1,8 @@
-const CACHE_NAME = "ders-dinleme-pwa-v2.6.0";
+const CACHE_NAME = "ders-dinleme-pwa-v2.7.0";
 const STATIC_ASSETS = [
   "/",
   "/index.html",
+  "/app.js",
   "/topics-db.js",
   "/manifest.json",
   "/logo.png",
