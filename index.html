@@ -186,35 +186,52 @@
         0 1px 0 rgba(125, 211, 252, 0.28);
     }
 
+    .arti-navbar button,
+    .arti-navbar button:focus,
+    .arti-navbar button:focus-visible,
+    .m3-menu button,
+    .m3-menu button:focus,
+    .m3-menu button:focus-visible {
+      outline: none !important;
+      -webkit-tap-highlight-color: transparent !important;
+    }
+
     .arti-brand-wing {
       position: relative;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 8px 38px 8px 18px;
-      border-radius: 9999px 0 0 9999px;
-      overflow: hidden;
       flex-shrink: 0;
-      filter: drop-shadow(3px 4px 10px rgba(4, 18, 56, 0.48));
+      filter: drop-shadow(3px 4px 10px rgba(4, 18, 56, 0.45));
+    }
+
+    .arti-brand-wing-body {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 100%;
+      padding: 8px 10px 8px 16px;
+      border-radius: 9999px 0 0 9999px;
+      background: linear-gradient(90deg, #041545 0%, #0B39A2 100%);
+      box-shadow: inset 0 1.5px 2px rgba(186, 230, 253, 0.35), inset 0 -2px 5px rgba(2, 11, 38, 0.45);
     }
 
     .arti-profile-wing {
       position: relative;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 14px 8px 36px;
-      border-radius: 0 9999px 9999px 0;
       flex-shrink: 0;
-      filter: drop-shadow(-3px 4px 10px rgba(4, 18, 56, 0.48));
+      filter: drop-shadow(-3px 4px 10px rgba(4, 18, 56, 0.45));
     }
 
-    .arti-profile-wing-bg {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
+    .arti-profile-wing-body {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 100%;
+      padding: 8px 14px 8px 10px;
       border-radius: 0 9999px 9999px 0;
-      pointer-events: none;
+      background: linear-gradient(90deg, #0B39A2 0%, #041545 100%);
+      box-shadow: inset 0 1.5px 2px rgba(186, 230, 253, 0.35), inset 0 -2px 5px rgba(2, 11, 38, 0.45);
     }
 
     .arti-brand-title {
@@ -1121,32 +1138,19 @@
       max-width: calc(100vw - 24px);
     }
 
-    @media (max-width: 767px) {
+    @media (max-width: 1023px) {
       .arti-navbar {
         border-radius: 9999px;
       }
 
-      .arti-brand-wing {
-        padding: 6px 24px 6px 10px;
+      .arti-brand-wing-body {
+        padding: 6px 8px 6px 10px;
         gap: 7px;
-        border-radius: 9999px 0 0 9999px;
-        max-width: 62%;
       }
 
-      .arti-profile-wing {
-        padding: 6px 10px 6px 20px;
+      .arti-profile-wing-body {
+        padding: 6px 10px 6px 8px;
         gap: 6px;
-        border-radius: 0 9999px 9999px 0;
-      }
-
-      .arti-profile-wing-bg {
-        border-radius: 0 9999px 9999px 0;
-      }
-
-      .arti-brand-emblem {
-        width: 32px;
-        height: 32px;
-        border-radius: 10px;
       }
 
       .arti-brand-title {
@@ -1157,6 +1161,11 @@
       .arti-brand-sub {
         font-size: 9.5px;
         white-space: nowrap;
+      }
+
+      .arti-concave-center {
+        margin: 6px 6px;
+        padding: 0 8px;
       }
 
       .arti-nav-icon-btn,
@@ -1182,68 +1191,14 @@
       }
     }
 
-    @media (min-width: 768px) and (max-width: 1023px) {
-      .arti-brand-wing {
-        padding: 6px 26px 6px 12px;
-        gap: 7px;
-      }
-
-      .arti-profile-wing {
-        padding: 6px 10px 6px 24px;
-        gap: 6px;
-      }
-
-      .arti-brand-title {
-        font-size: 13px;
-      }
-
-      .arti-brand-sub {
-        font-size: 9.5px;
-      }
-
-      .arti-concave-center {
-        margin: 5px 4px;
-        padding: 0 6px;
-      }
-
-      .arti-nav-pill {
-        padding: 0 8px;
-        font-size: 11.5px;
-        gap: 4px;
-        height: 34px;
-      }
-
-      .arti-menu-sep {
-        height: 14px;
-        margin: 0 1px;
-      }
-
-      .arti-nav-icon-btn {
-        width: 32px;
-        height: 32px;
-      }
-
-      .arti-profile-btn {
-        height: 36px;
-        padding: 0 8px 0 4px;
-        gap: 5px;
-      }
-
-      .arti-avatar {
-        width: 26px;
-        height: 26px;
-        font-size: 11px;
-      }
-    }
-
     @media (min-width: 1024px) and (max-width: 1279px) {
-      .arti-brand-wing {
-        padding: 8px 30px 8px 14px;
+      .arti-brand-wing-body {
+        padding: 8px 8px 8px 14px;
         gap: 8px;
       }
 
-      .arti-profile-wing {
-        padding: 8px 12px 8px 28px;
+      .arti-profile-wing-body {
+        padding: 8px 12px 8px 8px;
       }
 
       .arti-brand-title {
@@ -1285,7 +1240,7 @@
       <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">Yüklənir...</div>
     </div>
   </div>
-  <script src="/app.js?v=2.8.3"></script>
+  <script src="/app.js?v=2.8.4"></script>
 </body>
 
 </html>
