@@ -4163,9 +4163,9 @@ const { useState, useEffect, useMemo } = React;
                         </div>
                       </div>
 
-                      {/* CONCAVE CENTER CHANNEL: Recessed Ice-Blue Glass Navigation (Search Removed) */}
+                      {/* CONCAVE CENTER CHANNEL: Recessed Ice-Blue Glass Navigation + Theme Toggle Inside */}
                       <div className="hidden lg:flex arti-concave-center">
-                        <nav className="flex items-center justify-center gap-1.5 xl:gap-2.5 min-w-0 overflow-x-auto no-scrollbar">
+                        <nav className="flex flex-1 items-center justify-center gap-1.5 xl:gap-2.5 min-w-0 overflow-x-auto no-scrollbar">
                           {isRts ? (
                             <button
                               onClick={() => setTab("center")}
@@ -4218,11 +4218,20 @@ const { useState, useEffect, useMemo } = React;
                             </>
                           )}
                         </nav>
+
+                        {/* Light / Dark Mode Toggle inside Concave Center Right */}
+                        <button
+                          type="button"
+                          onClick={toggleTheme}
+                          className="arti-nav-icon-btn ml-2 mr-0.5"
+                          title={lightMode ? "Qaranlıq rejimə keç" : "İşıqlı rejimə keç"}
+                        >
+                          <Icon name={lightMode ? "sun" : "moon"} size={16} />
+                        </button>
                       </div>
 
-                      {/* RIGHT CONVEX WING: Raised 3D Mirrored Profile Wing */}
-                      <div className="flex items-center gap-2 pr-1 sm:pr-1.5 py-2 shrink-0 ml-auto lg:ml-0">
-                        {/* Light / Dark Mode Toggle */}
+                      {/* MOBILE/TABLET ONLY Theme Toggle (< lg) */}
+                      <div className="flex lg:hidden items-center pr-1 py-2 shrink-0 ml-auto">
                         <button
                           type="button"
                           onClick={toggleTheme}
@@ -4233,6 +4242,7 @@ const { useState, useEffect, useMemo } = React;
                         </button>
                       </div>
 
+                      {/* RIGHT CONVEX WING: Raised 3D Mirrored Profile Wing */}
                       <div className="arti-profile-wing">
                         <div className="arti-profile-wing-bg">
                           <svg className="w-full h-full" viewBox="0 0 260 72" preserveAspectRatio="none" aria-hidden="true">
