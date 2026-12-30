@@ -3838,25 +3838,57 @@ const { useState, useEffect, useMemo } = React;
                   ))}
                 </div>
               </div>
-            ) : (
-              <div className="gd-card p-5 space-y-3.5">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5 flex-wrap">
-                    <h2 className="text-base font-bold text-white">Diqqət Mərkəzi</h2>
+            ) : null}
+
+            {/* ROW 5: BİRLƏŞDİRİLMİŞ STATİSTİK TƏHLİL VƏ DİQQƏT MƏRKƏZİ */}
+            <div className="gd-card p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h2 className="text-base font-bold text-white">Statistik Təhlil və Diqqət Mərkəzi</h2>
                     {selectedTeacher && (
                       <span className="px-2.5 py-0.5 rounded-full bg-[#1DB954]/15 text-[#4ADE80] text-xs font-bold">
                         {selectedTeacher}
                       </span>
                     )}
                   </div>
-                  <span className={`gd-mono px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0 ${alertCount > 0 ? "bg-[#E22134] text-white" : "bg-[#1DB954]/20 text-[#1DB954]"
-                    }`}>
-                    {alertCount}
-                  </span>
+                  <p className="text-xs text-[#A7A7A7] mt-0.5">
+                    Müəllimlər, fənlər, siniflər üzrə göstəricilər və metodiki dəstək tələb edən meyarlar
+                  </p>
                 </div>
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                  {[
+                    { id: "teachers", label: `Müəllimlər (${dashboardData.byTeacher.length})` },
+                    { id: "subjects", label: `Fənlər (${dashboardData.bySubject.length})` },
+                    { id: "grades", label: `Siniflər (${dashboardData.byGrade.length})` }
+                  ].map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => setAnalysisTab(t.id)}
+                      className={`gd-chip whitespace-nowrap !py-1.5 !px-3 !text-xs ${analysisTab === t.id ? "gd-chip-active" : ""}`}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={() => setAnalysisTab("attention")}
+                    className={`gd-chip whitespace-nowrap !py-1.5 !px-3 !text-xs flex items-center gap-1.5 ${analysisTab === "attention" ? "gd-chip-active" : ""}`}
+                  >
+                    <span>Diqqət Mərkəzi</span>
+                    <span className={`gd-mono px-1.5 py-0.5 rounded-full text-[10px] font-bold leading-none ${
+                      alertCount > 0 ? "bg-[#E22134] text-white" : "bg-[#1DB954]/20 text-[#1DB954]"
+                    }`}>
+                      {alertCount}
+                    </span>
+                  </button>
+                </div>
+              </div>
 
-                {alertCount === 0 ? (
-                  <div className="p-4 rounded-[12px] bg-[#282828] flex items-center gap-3">
+              {analysisTab === "attention" ? (
+                alertCount === 0 ? (
+                  <div className="p-4 rounded-[12px] bg-[#181818] border border-[#282828] flex items-center gap-3">
                     <Icon name="checkCircle" size={18} className="text-[#1DB954]" />
                     <div>
                       <div className="text-sm font-bold text-[#1DB954]">
@@ -3912,38 +3944,8 @@ const { useState, useEffect, useMemo } = React;
                       </div>
                     ))}
                   </div>
-                )}
-              </div>
-            )}
-
-            {/* ROW 5: MÜƏLLİMLƏR, FƏNLƏR VƏ SİNİFLƏR ÜZRƏ STATİSTİK TƏHLİL */}
-            <div className="gd-card p-5 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h2 className="text-base font-bold text-white">Statistik Təhlil</h2>
-                  <p className="text-xs text-[#A7A7A7] mt-0.5">
-                    Müəllimlər, fənlər və siniflər üzrə orta ARTİ balı və dinləmə göstəriciləri
-                  </p>
-                </div>
-                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                  {[
-                    { id: "teachers", label: `Müəllimlər (${dashboardData.byTeacher.length})` },
-                    { id: "subjects", label: `Fənlər (${dashboardData.bySubject.length})` },
-                    { id: "grades", label: `Siniflər (${dashboardData.byGrade.length})` }
-                  ].map((t) => (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => setAnalysisTab(t.id)}
-                      className={`gd-chip whitespace-nowrap !py-1.5 !px-3 !text-xs ${analysisTab === t.id ? "gd-chip-active" : ""}`}
-                    >
-                      {t.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {analysisRows.length === 0 ? (
+                )
+              ) : analysisRows.length === 0 ? (
                 <div className="py-8 text-center rounded-[12px] bg-[#181818] border border-[#282828] text-xs text-[#A7A7A7]">
                   Seçilmiş dövr üzrə statistik təhlil üçün məlumat yoxdur.
                 </div>
