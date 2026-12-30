@@ -4221,7 +4221,19 @@ const { useState, useEffect, useMemo } = React;
                       </div>
 
                       {/* RIGHT CONVEX WING: Raised 3D Mirrored Profile Wing */}
-                      <div className="arti-profile-wing ml-auto lg:ml-0">
+                      <div className="flex items-center gap-2 pr-1 sm:pr-1.5 py-2 shrink-0 ml-auto lg:ml-0">
+                        {/* Light / Dark Mode Toggle */}
+                        <button
+                          type="button"
+                          onClick={toggleTheme}
+                          className="arti-nav-icon-btn"
+                          title={lightMode ? "Qaranlıq rejimə keç" : "İşıqlı rejimə keç"}
+                        >
+                          <Icon name={lightMode ? "sun" : "moon"} size={16} />
+                        </button>
+                      </div>
+
+                      <div className="arti-profile-wing">
                         <div className="arti-profile-wing-bg">
                           <svg className="w-full h-full" viewBox="0 0 260 72" preserveAspectRatio="none" aria-hidden="true">
                             <defs>
