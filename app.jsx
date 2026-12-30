@@ -4130,9 +4130,9 @@ const { useState, useEffect, useMemo } = React;
               {/* MAIN CONTENT AREA (Clean, compact full-width layout) */}
               <div className="flex-1 pb-12 min-w-0">
                 {/* ARTİ MONITORING — 3D CONCAVE–CONVEX FUTURISTIC HEADER */}
-                <div className="sticky top-3 z-50 px-3 sm:px-6 pt-3">
+                <div className="sticky top-2.5 sm:top-3 z-50 px-2.5 sm:px-5 pt-2.5 sm:pt-3">
                   <header className="arti-navbar max-w-[1440px] mx-auto relative">
-                    <div className="flex items-stretch justify-between min-h-[56px] sm:min-h-[66px]">
+                    <div className="flex items-stretch justify-between min-h-[52px] md:min-h-[60px] lg:min-h-[66px]">
                       {/* LEFT CONVEX WING: Raised 3D Sculpted Royal-Navy to Electric-Blue Wing */}
                       <div className="arti-brand-wing">
                         <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 280 72" preserveAspectRatio="none" aria-hidden="true">
@@ -4155,23 +4155,23 @@ const { useState, useEffect, useMemo } = React;
                         <img
                           src="/logo.png"
                           alt="Babək RTŞ • ARTİ Monitoring"
-                          className="h-9 sm:h-11 w-auto object-contain shrink-0 relative z-10 drop-shadow-[0_3px_10px_rgba(0,0,0,0.40)]"
+                          className="h-8 md:h-9 lg:h-11 w-auto object-contain shrink-0 relative z-10 drop-shadow-[0_3px_10px_rgba(0,0,0,0.40)]"
                         />
-                        <div className="pr-2 relative z-10">
-                          <div className="arti-brand-title">Babək RTŞ</div>
-                          <div className="arti-brand-sub">{isRts ? "ARTİ Monitoring • Admin" : "ARTİ Monitoring"}</div>
+                        <div className="pr-1.5 sm:pr-2 relative z-10 min-w-0">
+                          <div className="arti-brand-title truncate">Babək RTŞ</div>
+                          <div className="arti-brand-sub truncate">{isRts ? "ARTİ Monitoring • Admin" : "ARTİ Monitoring"}</div>
                         </div>
                       </div>
 
-                      {/* CONCAVE CENTER CHANNEL: Recessed Ice-Blue Glass Navigation + Theme Toggle Inside */}
-                      <div className="hidden lg:flex arti-concave-center">
-                        <nav className="flex flex-1 items-center justify-center gap-1.5 xl:gap-2.5 min-w-0 overflow-x-auto no-scrollbar">
+                      {/* CONCAVE CENTER CHANNEL: Visible on Tablet (md+) & Desktop */}
+                      <div className="hidden md:flex arti-concave-center">
+                        <nav className="flex flex-1 items-center justify-center gap-0.5 lg:gap-1.5 xl:gap-2.5 min-w-0 overflow-x-auto no-scrollbar">
                           {isRts ? (
                             <button
                               onClick={() => setTab("center")}
                               className={`arti-nav-pill ${tab === "center" && !teachersModalOpen ? "arti-nav-pill-active" : ""}`}
                             >
-                              <Icon name="home" size={15} />
+                              <Icon name="home" size={14} />
                               <span>Rayon İcmalı</span>
                             </button>
                           ) : (
@@ -4180,7 +4180,7 @@ const { useState, useEffect, useMemo } = React;
                                 onClick={() => setTab("overview")}
                                 className={`arti-nav-pill ${tab === "overview" && !teachersModalOpen ? "arti-nav-pill-active" : ""}`}
                               >
-                                <Icon name="home" size={15} />
+                                <Icon name="home" size={14} />
                                 <span>Analitika</span>
                               </button>
                               <span className="arti-menu-sep" aria-hidden="true" />
@@ -4188,7 +4188,7 @@ const { useState, useEffect, useMemo } = React;
                                 onClick={() => { resetForm(); setTab("new"); }}
                                 className={`arti-nav-pill ${tab === "new" && !teachersModalOpen ? "arti-nav-pill-active" : ""}`}
                               >
-                                <Icon name="plus" size={15} />
+                                <Icon name="plus" size={14} />
                                 <span>Yeni Dərs Dinləmə</span>
                               </button>
                             </>
@@ -4198,7 +4198,7 @@ const { useState, useEffect, useMemo } = React;
                             onClick={() => setTab("list")}
                             className={`arti-nav-pill ${tab === "list" && !teachersModalOpen ? "arti-nav-pill-active" : ""}`}
                           >
-                            <Icon name="folder" size={15} />
+                            <Icon name="folder" size={14} />
                             <span>Arxiv</span>
                             <span className="gd-mono text-[11px] opacity-80">({visibleObservations.length})</span>
                           </button>
@@ -4211,7 +4211,7 @@ const { useState, useEffect, useMemo } = React;
                                 className={`arti-nav-pill ${teachersModalOpen ? "arti-nav-pill-active" : ""}`}
                                 title="Məktəbin müəllim siyahısı (Excel yüklə)"
                               >
-                                <Icon name="users" size={15} />
+                                <Icon name="users" size={14} />
                                 <span>Müəllimlər</span>
                                 <span className="gd-mono text-[11px] opacity-80">({mySchoolTeachers.length})</span>
                               </button>
@@ -4223,23 +4223,18 @@ const { useState, useEffect, useMemo } = React;
                         <button
                           type="button"
                           onClick={toggleTheme}
-                          className="arti-nav-icon-btn ml-2 mr-0.5"
+                          className="arti-nav-icon-btn ml-1.5 lg:ml-2 mr-0.5"
                           title={lightMode ? "Qaranlıq rejimə keç" : "İşıqlı rejimə keç"}
                         >
-                          <Icon name={lightMode ? "sun" : "moon"} size={16} />
+                          <Icon name={lightMode ? "sun" : "moon"} size={15} />
                         </button>
                       </div>
 
-                      {/* MOBILE/TABLET ONLY Theme Toggle (< lg) */}
-                      <div className="flex lg:hidden items-center pr-1 py-2 shrink-0 ml-auto">
-                        <button
-                          type="button"
-                          onClick={toggleTheme}
-                          className="arti-nav-icon-btn"
-                          title={lightMode ? "Qaranlıq rejimə keç" : "İşıqlı rejimə keç"}
-                        >
-                          <Icon name={lightMode ? "sun" : "moon"} size={16} />
-                        </button>
+                      {/* MOBILE CONCAVE BRIDGE (< md): Compact recessed spacer with subtle active tab label on >= 430px */}
+                      <div className="flex md:hidden flex-1 min-w-[8px] items-center justify-center px-1">
+                        <span className="hidden min-[440px]:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#1E82FF]/20 text-[#93C5FD] border border-[#38BDF8]/30 truncate max-w-[130px]">
+                          {teachersModalOpen ? "Müəllimlər" : tab === "new" ? "Yeni Dərs" : tab === "list" ? "Arxiv" : isRts ? "Rayon İcmalı" : "Analitika"}
+                        </span>
                       </div>
 
                       {/* RIGHT CONVEX WING: Raised 3D Mirrored Profile Wing */}
@@ -4274,7 +4269,7 @@ const { useState, useEffect, useMemo } = React;
                             <span className="arti-avatar">
                               {(user.full_name || "İ")[0].toUpperCase()}
                             </span>
-                            <span className="hidden sm:inline max-w-[140px] truncate">{user.full_name}</span>
+                            <span className="hidden xl:inline max-w-[140px] truncate">{user.full_name}</span>
                             <Icon name="chevronDown" size={13} className={userMenuOpen ? "rotate-180 transition" : "transition"} />
                           </button>
 
@@ -4372,11 +4367,11 @@ const { useState, useEffect, useMemo } = React;
                           )}
                         </div>
 
-                        {/* Mobile & Tablet Menu Button (< lg) */}
+                        {/* Mobile Menu Button (< md) */}
                         <button
                           type="button"
                           onClick={() => { setMobileNavOpen((v) => !v); setUserMenuOpen(false); }}
-                          className="lg:hidden relative z-10 arti-wing-icon-btn"
+                          className="md:hidden relative z-10 arti-wing-icon-btn"
                           title="Menyu"
                           aria-label="Menyu"
                         >
@@ -4385,11 +4380,11 @@ const { useState, useEffect, useMemo } = React;
                       </div>
                     </div>
 
-                    {/* MOBILE DROPDOWN MENU (< lg) */}
+                    {/* MOBILE DROPDOWN MENU (< md) */}
                     {mobileNavOpen && (
                       <>
-                        <div className="fixed inset-0 z-30 lg:hidden" onMouseDown={() => setMobileNavOpen(false)} />
-                        <div className="m3-menu lg:hidden absolute left-0 right-0 mt-2 z-50 p-3 space-y-2">
+                        <div className="fixed inset-0 z-30 md:hidden" onMouseDown={() => setMobileNavOpen(false)} />
+                        <div className="m3-menu md:hidden absolute left-0 right-0 mt-2 z-50 p-3 space-y-2">
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                             {isRts ? (
                               <button
@@ -4431,6 +4426,21 @@ const { useState, useEffect, useMemo } = React;
                                 <span className="gd-mono text-xs opacity-75">({mySchoolTeachers.length})</span>
                               </button>
                             )}
+                          </div>
+                          <div className="border-t border-[#282828] pt-2">
+                            <button
+                              type="button"
+                              onClick={() => toggleTheme()}
+                              className="m3-menu-item"
+                            >
+                              <span className="flex items-center gap-2.5">
+                                <Icon name={lightMode ? "sun" : "moon"} size={15} className="text-[#1E82FF]" />
+                                <span className="text-[13px] font-medium">{lightMode ? "Qaranlıq rejimə keç" : "İşıqlı rejimə keç"}</span>
+                              </span>
+                              <span className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${lightMode ? "bg-[#1E82FF]" : "bg-[#334155]"}`}>
+                                <span className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform ${lightMode ? "translate-x-[18px]" : "translate-x-[3px]"}`} />
+                              </span>
+                            </button>
                           </div>
                         </div>
                       </>
