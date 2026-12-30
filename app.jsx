@@ -764,6 +764,8 @@ const { useState, useEffect, useMemo } = React;
           return <svg {...p}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>;
         case "shield":
           return <svg {...p}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>;
+        case "info":
+          return <svg {...p}><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>;
         case "plus":
           return <svg {...p}><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>;
         case "folder":
@@ -2326,6 +2328,7 @@ const { useState, useEffect, useMemo } = React;
       const [lightMode, setLightMode] = useState(() => localStorage.getItem("babek_theme") === "light");
       const [userMenuOpen, setUserMenuOpen] = useState(false);
       const [mobileNavOpen, setMobileNavOpen] = useState(false);
+      const [headerInfoModal, setHeaderInfoModal] = useState(null);
       const [yearMenuOpen, setYearMenuOpen] = useState(false);
       const [monthMenuOpen, setMonthMenuOpen] = useState(false);
       const [analysisTab, setAnalysisTab] = useState("teachers"); // teachers | subjects | grades
@@ -4126,27 +4129,27 @@ const { useState, useEffect, useMemo } = React;
             <div className="flex flex-1 min-h-0">
               {/* MAIN CONTENT AREA (Clean, compact full-width layout) */}
               <div className="flex-1 pb-12 min-w-0">
-                {/* ARTİ MONITORING — SYMMETRIC DUAL-WING FUTURISTIC NAVBAR */}
+                {/* ARTİ MONITORING — 3D CONCAVE–CONVEX FUTURISTIC HEADER */}
                 <div className="sticky top-3 z-50 px-3 sm:px-6 pt-3">
                   <header className="arti-navbar max-w-[1440px] mx-auto relative">
-                    <div className="flex items-stretch justify-between min-h-[54px] sm:min-h-[64px]">
-                      {/* LEFT WING: Deep Royal-Navy to Electric-Blue S-Curved Brand Wing */}
+                    <div className="flex items-stretch justify-between min-h-[56px] sm:min-h-[66px]">
+                      {/* LEFT CONVEX WING: Raised 3D Sculpted Royal-Navy to Electric-Blue Wing */}
                       <div className="arti-brand-wing">
-                        <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 280 68" preserveAspectRatio="none" aria-hidden="true">
+                        <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 280 72" preserveAspectRatio="none" aria-hidden="true">
                           <defs>
                             <linearGradient id="artiBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                              <stop offset="0%" stopColor="#051748" />
-                              <stop offset="55%" stopColor="#0B3698" />
-                              <stop offset="100%" stopColor="#1463F3" />
+                              <stop offset="0%" stopColor="#041545" />
+                              <stop offset="52%" stopColor="#0B39A2" />
+                              <stop offset="100%" stopColor="#186DF7" />
                             </linearGradient>
                           </defs>
-                          <path d="M0,0 L276,0 C250,0 244,68 216,68 L0,68 Z" fill="url(#artiBrandGrad)" />
-                          <path d="M276,0 C250,0 244,68 216,68" fill="none" stroke="rgba(125,211,252,0.45)" strokeWidth="1.5" />
+                          <path d="M0,0 L276,0 C248,0 242,72 214,72 L0,72 Z" fill="url(#artiBrandGrad)" />
+                          <path d="M276,0 C248,0 242,72 214,72" fill="none" stroke="rgba(125,211,252,0.65)" strokeWidth="2" />
                         </svg>
                         <img
                           src="/logo.png"
                           alt="Babək RTŞ • ARTİ Monitoring"
-                          className="h-9 sm:h-11 w-auto object-contain shrink-0 relative z-10 drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]"
+                          className="h-9 sm:h-11 w-auto object-contain shrink-0 relative z-10 drop-shadow-[0_3px_10px_rgba(0,0,0,0.40)]"
                         />
                         <div className="pr-2 relative z-10">
                           <div className="arti-brand-title">Babək RTŞ</div>
@@ -4154,109 +4157,76 @@ const { useState, useEffect, useMemo } = React;
                         </div>
                       </div>
 
-                      {/* CENTER BAR: Navigation Pills with Subtle Hairline Dividers */}
-                      <nav className="hidden lg:flex flex-1 items-center justify-start gap-1 pl-1.5 xl:pl-3 pr-2 min-w-0 overflow-x-auto no-scrollbar">
-                        {isRts ? (
-                          <button
-                            onClick={() => setTab("center")}
-                            className={`arti-nav-pill ${tab === "center" && !teachersModalOpen ? "arti-nav-pill-active" : ""}`}
-                          >
-                            <Icon name="home" size={15} />
-                            <span>Rayon İcmalı</span>
-                          </button>
-                        ) : (
-                          <>
+                      {/* CONCAVE CENTER CHANNEL: Recessed Ice-Blue Glass Navigation (Search Removed) */}
+                      <div className="hidden lg:flex arti-concave-center">
+                        <nav className="flex items-center justify-center gap-1.5 xl:gap-2.5 min-w-0 overflow-x-auto no-scrollbar">
+                          {isRts ? (
                             <button
-                              onClick={() => setTab("overview")}
-                              className={`arti-nav-pill ${tab === "overview" && !teachersModalOpen ? "arti-nav-pill-active" : ""}`}
+                              onClick={() => setTab("center")}
+                              className={`arti-nav-pill ${tab === "center" && !teachersModalOpen ? "arti-nav-pill-active" : ""}`}
                             >
                               <Icon name="home" size={15} />
-                              <span>Analitika</span>
+                              <span>Rayon İcmalı</span>
                             </button>
-                            <span className="arti-menu-sep" aria-hidden="true" />
-                            <button
-                              onClick={() => { resetForm(); setTab("new"); }}
-                              className={`arti-nav-pill ${tab === "new" && !teachersModalOpen ? "arti-nav-pill-active" : ""}`}
-                            >
-                              <Icon name="plus" size={15} />
-                              <span>Yeni Dərs Dinləmə</span>
-                            </button>
-                          </>
-                        )}
-                        <span className="arti-menu-sep" aria-hidden="true" />
-                        <button
-                          onClick={() => setTab("list")}
-                          className={`arti-nav-pill ${tab === "list" && !teachersModalOpen ? "arti-nav-pill-active" : ""}`}
-                        >
-                          <Icon name="folder" size={15} />
-                          <span>Arxiv</span>
-                          <span className="gd-mono text-[11px] opacity-80">({visibleObservations.length})</span>
-                        </button>
-                        {!isRts && (
-                          <>
-                            <span className="arti-menu-sep" aria-hidden="true" />
-                            <button
-                              type="button"
-                              onClick={() => setTeachersModalOpen(true)}
-                              className={`arti-nav-pill ${teachersModalOpen ? "arti-nav-pill-active" : ""}`}
-                              title="Məktəbin müəllim siyahısı (Excel yüklə)"
-                            >
-                              <Icon name="users" size={15} />
-                              <span>Müəllimlər</span>
-                              <span className="gd-mono text-[11px] opacity-80">({mySchoolTeachers.length})</span>
-                            </button>
-                          </>
-                        )}
-                      </nav>
-
-                      {/* CENTER-RIGHT UTILITIES: Search Pill + Golden Sun / Moon Theme Pill */}
-                      <div className="flex items-center gap-2 pr-1 sm:pr-2 py-2 shrink-0 ml-auto lg:ml-0">
-                        <div className={`hidden md:block relative ${isRts ? "w-44 lg:w-60 xl:w-68" : "w-32 lg:w-36 xl:w-44 2xl:w-48"}`}>
-                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#1E6CEB] pointer-events-none">
-                            <Icon name="search" size={14} />
-                          </span>
-                          <input
-                            type="text"
-                            placeholder={isRts ? "Məktəb, müəllim..." : "Axtarış..."}
-                            value={globalSearch}
-                            onChange={(e) => setGlobalSearch(e.target.value)}
-                            className="arti-nav-search"
-                          />
-                          {globalSearch && (
-                            <button
-                              type="button"
-                              onClick={() => setGlobalSearch("")}
-                              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#1E6CEB] hover:text-[#0F2B6D]"
-                            >
-                              <Icon name="x" size={13} />
-                            </button>
+                          ) : (
+                            <>
+                              <button
+                                onClick={() => setTab("overview")}
+                                className={`arti-nav-pill ${tab === "overview" && !teachersModalOpen ? "arti-nav-pill-active" : ""}`}
+                              >
+                                <Icon name="home" size={15} />
+                                <span>Analitika</span>
+                              </button>
+                              <span className="arti-menu-sep" aria-hidden="true" />
+                              <button
+                                onClick={() => { resetForm(); setTab("new"); }}
+                                className={`arti-nav-pill ${tab === "new" && !teachersModalOpen ? "arti-nav-pill-active" : ""}`}
+                              >
+                                <Icon name="plus" size={15} />
+                                <span>Yeni Dərs Dinləmə</span>
+                              </button>
+                            </>
                           )}
-                        </div>
-
-                        {/* Light / Dark Mode Toggle */}
-                        <button
-                          type="button"
-                          onClick={toggleTheme}
-                          className="arti-nav-icon-btn"
-                          title={lightMode ? "Qaranlıq rejimə keç" : "İşıqlı rejimə keç"}
-                        >
-                          <Icon name={lightMode ? "sun" : "moon"} size={16} />
-                        </button>
+                          <span className="arti-menu-sep" aria-hidden="true" />
+                          <button
+                            onClick={() => setTab("list")}
+                            className={`arti-nav-pill ${tab === "list" && !teachersModalOpen ? "arti-nav-pill-active" : ""}`}
+                          >
+                            <Icon name="folder" size={15} />
+                            <span>Arxiv</span>
+                            <span className="gd-mono text-[11px] opacity-80">({visibleObservations.length})</span>
+                          </button>
+                          {!isRts && (
+                            <>
+                              <span className="arti-menu-sep" aria-hidden="true" />
+                              <button
+                                type="button"
+                                onClick={() => setTeachersModalOpen(true)}
+                                className={`arti-nav-pill ${teachersModalOpen ? "arti-nav-pill-active" : ""}`}
+                                title="Məktəbin müəllim siyahısı (Excel yüklə)"
+                              >
+                                <Icon name="users" size={15} />
+                                <span>Müəllimlər</span>
+                                <span className="gd-mono text-[11px] opacity-80">({mySchoolTeachers.length})</span>
+                              </button>
+                            </>
+                          )}
+                        </nav>
                       </div>
 
-                      {/* RIGHT WING: Symmetric Mirrored Deep-Blue S-Curved Profile Wing */}
-                      <div className="arti-profile-wing">
-                        <div className="absolute inset-0 overflow-hidden rounded-r-full pointer-events-none">
-                          <svg className="w-full h-full" viewBox="0 0 260 68" preserveAspectRatio="none" aria-hidden="true">
+                      {/* RIGHT CONVEX WING: Raised 3D Mirrored Profile Wing */}
+                      <div className="arti-profile-wing ml-auto lg:ml-0">
+                        <div className="arti-profile-wing-bg">
+                          <svg className="w-full h-full" viewBox="0 0 260 72" preserveAspectRatio="none" aria-hidden="true">
                             <defs>
                               <linearGradient id="artiProfileGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stopColor="#1463F3" />
-                                <stop offset="45%" stopColor="#0B3698" />
-                                <stop offset="100%" stopColor="#051748" />
+                                <stop offset="0%" stopColor="#186DF7" />
+                                <stop offset="48%" stopColor="#0B39A2" />
+                                <stop offset="100%" stopColor="#041545" />
                               </linearGradient>
                             </defs>
-                            <path d="M4,0 L260,0 L260,68 L48,68 C22,68 18,0 4,0 Z" fill="url(#artiProfileGrad)" />
-                            <path d="M4,0 C18,0 22,68 48,68" fill="none" stroke="rgba(125,211,252,0.45)" strokeWidth="1.5" />
+                            <path d="M4,0 L260,0 L260,72 L48,72 C22,72 18,0 4,0 Z" fill="url(#artiProfileGrad)" />
+                            <path d="M4,0 C18,0 22,72 48,72" fill="none" stroke="rgba(125,211,252,0.65)" strokeWidth="2" />
                           </svg>
                         </div>
 
@@ -4270,14 +4240,15 @@ const { useState, useEffect, useMemo } = React;
                             <span className="arti-avatar">
                               {(user.full_name || "İ")[0].toUpperCase()}
                             </span>
-                            <span className="hidden sm:inline max-w-[125px] truncate">{user.full_name}</span>
+                            <span className="hidden sm:inline max-w-[140px] truncate">{user.full_name}</span>
                             <Icon name="chevronDown" size={13} className={userMenuOpen ? "rotate-180 transition" : "transition"} />
                           </button>
 
                           {userMenuOpen && (
                             <>
                               <div className="fixed inset-0 z-40" onClick={() => setUserMenuOpen(false)} />
-                              <div className="m3-menu absolute right-0 mt-3 w-64 z-50 space-y-1 p-2">
+                              <div className="m3-menu absolute right-0 mt-3 w-64 max-w-[calc(100vw-24px)] z-50 space-y-1 p-2">
+                                {/* Profil məlumatları */}
                                 <div className="flex items-center gap-3 px-2.5 py-2.5 border-b border-[#282828] mb-1">
                                   <span className="arti-avatar !w-9 !h-9 !text-sm">
                                     {(user.full_name || "İ")[0].toUpperCase()}
@@ -4290,6 +4261,19 @@ const { useState, useEffect, useMemo } = React;
                                   </div>
                                 </div>
 
+                                {/* Parametrlər */}
+                                <button
+                                  type="button"
+                                  onClick={() => { setUserMenuOpen(false); setHeaderInfoModal("settings"); }}
+                                  className="m3-menu-item"
+                                >
+                                  <span className="flex items-center gap-2.5">
+                                    <Icon name="sliders" size={15} className="text-[#1E82FF]" />
+                                    <span className="text-[13px] font-medium">Parametrlər</span>
+                                  </span>
+                                </button>
+
+                                {/* İşıqlı / Qaranlıq rejim */}
                                 <button
                                   type="button"
                                   onClick={() => toggleTheme()}
@@ -4297,7 +4281,7 @@ const { useState, useEffect, useMemo } = React;
                                 >
                                   <span className="flex items-center gap-2.5">
                                     <Icon name={lightMode ? "sun" : "moon"} size={15} className="text-[#1E82FF]" />
-                                    <span className="text-[13px] font-medium">İşıq / Qaranlıq rejim</span>
+                                    <span className="text-[13px] font-medium">İşıqlı / Qaranlıq rejim</span>
                                   </span>
                                   <span
                                     className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${lightMode ? "bg-[#1E82FF]" : "bg-[#334155]"}`}
@@ -4308,30 +4292,31 @@ const { useState, useEffect, useMemo } = React;
                                   </span>
                                 </button>
 
-                                {installPrompt && (
-                                  <button
-                                    type="button"
-                                    onClick={() => { handleInstallApp(); setUserMenuOpen(false); }}
-                                    className="m3-menu-item"
-                                  >
-                                    <span className="flex items-center gap-2.5">
-                                      <Icon name="download" size={15} className="text-[#1DB954]" />
-                                      <span className="text-[13px]">Tətbiqi Yüklə (PWA)</span>
-                                    </span>
-                                  </button>
-                                )}
-
+                                {/* Təhlükəsizlik */}
                                 <button
                                   type="button"
-                                  onClick={() => { isRts ? exportRtsSummaryExcel() : exportArchiveExcel(); setUserMenuOpen(false); }}
+                                  onClick={() => { setUserMenuOpen(false); setHeaderInfoModal("security"); }}
                                   className="m3-menu-item"
                                 >
                                   <span className="flex items-center gap-2.5">
-                                    <Icon name="fileText" size={15} className="text-[#1E82FF]" />
-                                    <span className="text-[13px]">Excel Hesabat Yüklə</span>
+                                    <Icon name="shield" size={15} className="text-[#1E82FF]" />
+                                    <span className="text-[13px] font-medium">Təhlükəsizlik</span>
                                   </span>
                                 </button>
 
+                                {/* Haqqımızda */}
+                                <button
+                                  type="button"
+                                  onClick={() => { setUserMenuOpen(false); setHeaderInfoModal("about"); }}
+                                  className="m3-menu-item"
+                                >
+                                  <span className="flex items-center gap-2.5">
+                                    <Icon name="info" size={15} className="text-[#1E82FF]" />
+                                    <span className="text-[13px] font-medium">Haqqımızda</span>
+                                  </span>
+                                </button>
+
+                                {/* Çıxış */}
                                 <div className="border-t border-[#282828] my-1 pt-1">
                                   <button
                                     type="button"
@@ -4371,18 +4356,6 @@ const { useState, useEffect, useMemo } = React;
                       <>
                         <div className="fixed inset-0 z-30 lg:hidden" onMouseDown={() => setMobileNavOpen(false)} />
                         <div className="m3-menu lg:hidden absolute left-0 right-0 mt-2 z-50 p-3 space-y-2">
-                          <div className="md:hidden relative">
-                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#94A3B8] pointer-events-none">
-                              <Icon name="search" size={14} />
-                            </span>
-                            <input
-                              type="text"
-                              placeholder={isRts ? "Məktəb, müəllim axtar..." : "Müəllim, fənn axtar..."}
-                              value={globalSearch}
-                              onChange={(e) => setGlobalSearch(e.target.value)}
-                              className="arti-nav-search !h-9"
-                            />
-                          </div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                             {isRts ? (
                               <button
@@ -4430,6 +4403,96 @@ const { useState, useEffect, useMemo } = React;
                     )}
                   </header>
                 </div>
+
+                {/* HEADER PROFILE INFO MODAL (Parametrlər / Təhlükəsizlik / Haqqımızda) */}
+                {headerInfoModal && (
+                  <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={() => setHeaderInfoModal(null)}>
+                    <div className="gd-card w-full max-w-md p-6 space-y-4 relative" onClick={(e) => e.stopPropagation()}>
+                      <div className="flex items-center justify-between border-b border-[#282828] pb-3">
+                        <div className="flex items-center gap-2.5">
+                          <span className="w-8 h-8 rounded-full bg-[#1E82FF]/15 text-[#1E82FF] flex items-center justify-center">
+                            <Icon name={headerInfoModal === "settings" ? "sliders" : headerInfoModal === "security" ? "shield" : "info"} size={16} />
+                          </span>
+                          <h3 className="text-base font-bold text-white">
+                            {headerInfoModal === "settings" ? "Parametrlər" : headerInfoModal === "security" ? "Təhlükəsizlik" : "Haqqımızda"}
+                          </h3>
+                        </div>
+                        <button type="button" onClick={() => setHeaderInfoModal(null)} className="gd-btn gd-btn-ghost !p-1.5" aria-label="Bağla">
+                          <Icon name="x" size={16} />
+                        </button>
+                      </div>
+
+                      {headerInfoModal === "settings" && (
+                        <div className="space-y-3 text-sm">
+                          <div className="p-3 rounded-xl border border-[#282828] bg-[#181818]/60 space-y-1">
+                            <div className="text-[11px] uppercase tracking-wider text-[#A7A7A7] font-semibold">Hesab məlumatı</div>
+                            <div className="font-bold text-white">{user.full_name}</div>
+                            <div className="text-xs text-[#A7A7A7]">{getRoleLabel(user.role)} {!isRts ? `• ${getSchoolName(user.school_id)}` : ""}</div>
+                          </div>
+                          <div className="flex items-center justify-between p-3 rounded-xl border border-[#282828]">
+                            <span className="text-xs font-semibold text-white">İşıqlı / Qaranlıq rejim</span>
+                            <button
+                              type="button"
+                              onClick={toggleTheme}
+                              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${lightMode ? "bg-[#1E82FF]" : "bg-[#334155]"}`}
+                            >
+                              <span className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${lightMode ? "translate-x-[22px]" : "translate-x-[4px]"}`} />
+                            </button>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => { isRts ? exportRtsSummaryExcel() : exportArchiveExcel(); setHeaderInfoModal(null); }}
+                            className="gd-btn gd-btn-secondary w-full justify-center text-xs"
+                          >
+                            <Icon name="fileText" size={14} />
+                            <span>Excel Hesabat Yüklə</span>
+                          </button>
+                          {installPrompt && (
+                            <button
+                              type="button"
+                              onClick={() => { handleInstallApp(); setHeaderInfoModal(null); }}
+                              className="gd-btn gd-btn-primary w-full justify-center text-xs"
+                            >
+                              <Icon name="download" size={14} />
+                              <span>Tətbiqi Cihaza Yüklə (PWA)</span>
+                            </button>
+                          )}
+                        </div>
+                      )}
+
+                      {headerInfoModal === "security" && (
+                        <div className="space-y-3 text-xs text-[#A7A7A7] leading-relaxed">
+                          <div className="p-3 rounded-xl border border-[#282828] bg-[#181818]/60 flex items-center justify-between">
+                            <span className="font-semibold text-white">Bağlantı rejimi</span>
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#1DB954]/15 text-[#1DB954] font-bold">
+                              {user.mode === "cloud" ? "Bulud (Şifrəli HTTPS)" : "Lokal Sessiya"}
+                            </span>
+                          </div>
+                          <div className="p-3 rounded-xl border border-[#282828] bg-[#181818]/60 flex items-center justify-between">
+                            <span className="font-semibold text-white">Məlumat izolyasiyası (RLS)</span>
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#1E82FF]/15 text-[#1E82FF] font-bold">Aktiv</span>
+                          </div>
+                          <p>
+                            Hər bir məktəb rəhbəri yalnız öz məktəbinə aid müəllim siyahısını və dərs dinləmə məlumatlarını görə bilir. Məlumatlar qorunan bazada saxlanılır.
+                          </p>
+                        </div>
+                      )}
+
+                      {headerInfoModal === "about" && (
+                        <div className="space-y-3 text-xs text-[#A7A7A7] leading-relaxed text-center">
+                          <img src="/logo.png" alt="Babək RTŞ" className="h-14 w-auto mx-auto object-contain" />
+                          <div className="text-sm font-bold text-white">Babək RTŞ • ARTİ Monitoring Sistemi</div>
+                          <p>Ümumtəhsil məktəblərində dərs dinləmələrinin 11 ARTİ meyarı üzrə rəqəmsal qiymətləndirilməsi və analitik hesabat platforması.</p>
+                          <div className="pt-2 border-t border-[#282828] space-y-0.5">
+                            <div className="font-semibold text-white">Layihənin müəllifi və dizayneri</div>
+                            <div className="text-white font-bold">Rüstəmli Rəşad Kirman oğlu</div>
+                            <div className="text-[11px] opacity-80">İdeya müəllifi · Tərtibatçı · Saytın dizayneri · © 2026</div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
 
                 <main className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-6">
                   {/* DASHBOARD */}
