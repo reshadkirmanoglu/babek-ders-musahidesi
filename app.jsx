@@ -3713,10 +3713,15 @@ const { useState, useEffect, useMemo } = React;
                     ) : (
                       <>
                         {dashboardData.inactiveSchools > 0 && (
-                          <div className="p-3.5 rounded-[8px] bg-[#282828] border-l-4 border-[#F59B23] space-y-1">
-                            <div className="flex items-center justify-between text-xs font-bold text-white">
-                              <span>Müşahidə daxil etməyən məktəb</span>
-                              <span className="gd-mono text-[#F59B23]">{dashboardData.inactiveSchools} / {SCHOOLS.length}</span>
+                          <div className="p-3.5 rounded-[12px] bg-[#181818] border border-[#282828] space-y-2">
+                            <div className="flex items-center justify-between gap-2 text-xs font-bold text-white">
+                              <span className="flex items-center gap-2 min-w-0">
+                                <span className="w-2 h-2 rounded-full bg-[#F59B23] shrink-0" />
+                                <span className="truncate">Müşahidə daxil etməyən məktəb</span>
+                              </span>
+                              <span className="gd-mono px-2 py-0.5 rounded-full bg-[#F59B23]/12 text-[#F59B23] text-[11px] shrink-0">
+                                {dashboardData.inactiveSchools} / {SCHOOLS.length}
+                              </span>
                             </div>
                             <div className="text-xs text-[#A7A7A7]">
                               {formatMonthLabel(monthFilter)} üzrə hələ qeyd yoxdur.
@@ -3724,10 +3729,18 @@ const { useState, useEffect, useMemo } = React;
                           </div>
                         )}
                         {activeWeakCriteria.map((wc) => (
-                          <div key={wc.id} className="p-3.5 rounded-[8px] bg-[#282828] border-l-4 border-[#F59B23] space-y-1">
+                          <div key={wc.id} className="p-3.5 rounded-[12px] bg-[#181818] border border-[#282828] space-y-2">
                             <div className="flex items-center justify-between gap-2 text-xs font-bold text-white">
-                              <span className="truncate">{wc.fullLabel}</span>
-                              <span className="gd-mono text-[#F59B23] shrink-0">{wc.value.toFixed(1)} / 4</span>
+                              <span className="flex items-center gap-2 min-w-0">
+                                <span className="w-2 h-2 rounded-full bg-[#F59B23] shrink-0" />
+                                <span className="truncate">{wc.fullLabel}</span>
+                              </span>
+                              <span className="gd-mono px-2 py-0.5 rounded-full bg-[#F59B23]/12 text-[#F59B23] text-[11px] shrink-0">
+                                {wc.value.toFixed(1)} / 4
+                              </span>
+                            </div>
+                            <div className="w-full h-1 rounded-full bg-[#282828] overflow-hidden">
+                              <div className="h-full rounded-full bg-[#F59B23]" style={{ width: `${Math.min(100, Math.round((wc.value / 4) * 100))}%` }} />
                             </div>
                             <div className="text-xs text-[#A7A7A7]">Metodiki dəstək tövsiyə olunur</div>
                           </div>
@@ -3736,11 +3749,16 @@ const { useState, useEffect, useMemo } = React;
                           <div
                             key={obs.id}
                             onClick={() => setViewingObs(obs)}
-                            className="p-3.5 rounded-[8px] bg-[#282828] hover:bg-[#333333] border-l-4 border-[#E22134] space-y-1 cursor-pointer transition"
+                            className="p-3.5 rounded-[12px] bg-[#181818] hover:bg-[#222222] border border-[#282828] space-y-1.5 cursor-pointer transition"
                           >
                             <div className="flex items-center justify-between gap-2 text-xs font-bold text-white">
-                              <span className="truncate">{obs.teacher_name}</span>
-                              <span className="gd-mono text-[#E22134] shrink-0">{obs.total_score} / 100</span>
+                              <span className="flex items-center gap-2 min-w-0">
+                                <span className="w-2 h-2 rounded-full bg-[#E22134] shrink-0" />
+                                <span className="truncate">{obs.teacher_name}</span>
+                              </span>
+                              <span className="gd-mono px-2 py-0.5 rounded-full bg-[#E22134]/12 text-[#E22134] text-[11px] shrink-0">
+                                {obs.total_score} / 100
+                              </span>
                             </div>
                             <div className="text-xs text-[#A7A7A7] truncate">
                               {obs.subject} ({obs.grade}) • {obs.lesson_date}
@@ -3854,10 +3872,18 @@ const { useState, useEffect, useMemo } = React;
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {activeWeakCriteria.map((wc) => (
-                      <div key={wc.id} className="p-3.5 rounded-[10px] bg-[#282828] border-l-4 border-[#F59B23] space-y-1">
+                      <div key={wc.id} className="p-3.5 rounded-[12px] bg-[#181818] border border-[#282828] space-y-2">
                         <div className="flex items-center justify-between gap-2 text-xs font-bold text-white">
-                          <span className="truncate">{wc.fullLabel}</span>
-                          <span className="gd-mono text-[#F59B23] shrink-0">{wc.value.toFixed(1)} / 4</span>
+                          <span className="flex items-center gap-2 min-w-0">
+                            <span className="w-2 h-2 rounded-full bg-[#F59B23] shrink-0" />
+                            <span className="truncate">{wc.fullLabel}</span>
+                          </span>
+                          <span className="gd-mono px-2 py-0.5 rounded-full bg-[#F59B23]/12 text-[#F59B23] text-[11px] shrink-0">
+                            {wc.value.toFixed(1)} / 4
+                          </span>
+                        </div>
+                        <div className="w-full h-1 rounded-full bg-[#282828] overflow-hidden">
+                          <div className="h-full rounded-full bg-[#F59B23]" style={{ width: `${Math.min(100, Math.round((wc.value / 4) * 100))}%` }} />
                         </div>
                         <div className="text-xs text-[#A7A7A7]">
                           {selectedTeacher ? `${selectedTeacher} — metodiki dəstək tövsiyə olunur` : "Metodiki dəstək tövsiyə olunur"}
@@ -3869,11 +3895,16 @@ const { useState, useEffect, useMemo } = React;
                       <div
                         key={obs.id}
                         onClick={() => setViewingObs(obs)}
-                        className="p-3.5 rounded-[10px] bg-[#282828] hover:bg-[#333333] border-l-4 border-[#E22134] space-y-1 cursor-pointer transition"
+                        className="p-3.5 rounded-[12px] bg-[#181818] hover:bg-[#222222] border border-[#282828] space-y-1.5 cursor-pointer transition"
                       >
                         <div className="flex items-center justify-between gap-2 text-xs font-bold text-white">
-                          <span className="truncate">{obs.teacher_name}</span>
-                          <span className="gd-mono text-[#E22134] shrink-0">{obs.total_score} / 100</span>
+                          <span className="flex items-center gap-2 min-w-0">
+                            <span className="w-2 h-2 rounded-full bg-[#E22134] shrink-0" />
+                            <span className="truncate">{obs.teacher_name}</span>
+                          </span>
+                          <span className="gd-mono px-2 py-0.5 rounded-full bg-[#E22134]/12 text-[#E22134] text-[11px] shrink-0">
+                            {obs.total_score} / 100
+                          </span>
                         </div>
                         <div className="text-xs text-[#A7A7A7] truncate">
                           {obs.subject} ({obs.grade}) • {obs.lesson_date}
@@ -4684,10 +4715,15 @@ const { useState, useEffect, useMemo } = React;
 
                       {/* Previous Teacher Observation Callout */}
                       {previousTeacherObs && (
-                        <div className="gd-card p-5 border-l-4 border-[#1DB954] space-y-1">
-                          <div className="flex items-center justify-between text-xs font-bold text-[#1DB954]">
-                            <span>Əvvəlki müşahidə xatırlatması — {previousTeacherObs.teacher_name}</span>
-                            <span className="gd-mono">{previousTeacherObs.lesson_date} • {previousTeacherObs.total_score}/100</span>
+                        <div className="gd-card p-4 space-y-1.5">
+                          <div className="flex items-center justify-between gap-2 text-xs font-bold text-white">
+                            <span className="flex items-center gap-2">
+                              <span className="w-2 h-2 rounded-full bg-[#1DB954] shrink-0" />
+                              <span>Əvvəlki müşahidə xatırlatması — {previousTeacherObs.teacher_name}</span>
+                            </span>
+                            <span className="gd-mono px-2.5 py-0.5 rounded-full bg-[#1DB954]/12 text-[#1DB954] text-[11px]">
+                              {previousTeacherObs.lesson_date} • {previousTeacherObs.total_score}/100
+                            </span>
                           </div>
                           <div className="text-xs text-[#B3B3B3]">
                             <b className="text-white">Növbəti diqqət nöqtəsi:</b> {previousTeacherObs.next_focus || "Qeyd edilməyib"}
