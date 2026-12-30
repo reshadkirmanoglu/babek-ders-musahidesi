@@ -190,11 +190,12 @@
     }
 
     .arti-nav-pill {
+      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      height: 36px;
-      padding: 0 13px;
+      height: 38px;
+      padding: 0 14px;
       border-radius: 10px;
       background: transparent;
       border: 1px solid transparent;
@@ -202,36 +203,70 @@
       font-size: 13.5px;
       font-weight: 500;
       white-space: nowrap;
-      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .arti-nav-pill::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 3px;
+      height: 2px;
+      border-radius: 9999px;
+      background: rgba(226, 232, 240, 0.72);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+      pointer-events: none;
     }
 
     .arti-nav-pill svg {
       stroke-width: 1.75 !important;
       color: #71717A;
-      transition: color 140ms ease;
+      transition: color 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .arti-nav-pill:hover {
-      background: rgba(255, 255, 255, 0.06);
-      color: #F4F4F5;
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .arti-nav-pill:hover::after {
+      transform: scaleX(1);
     }
 
     .arti-nav-pill:hover svg {
-      color: #D4D4D8;
+      color: #F8FAFC;
+      transform: translateY(-1px);
+    }
+
+    .arti-nav-pill:active {
+      transform: translateY(0);
     }
 
     .arti-nav-pill-active,
     .arti-nav-pill-active:hover {
       background: rgba(255, 255, 255, 0.11) !important;
-      border-color: rgba(255, 255, 255, 0.12) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
       color: #FFFFFF !important;
       font-weight: 600;
+      transform: none;
+    }
+
+    .arti-nav-pill-active::after,
+    .arti-nav-pill-active:hover::after {
+      background: #60A5FA;
+      transform: scaleX(1);
     }
 
     .arti-nav-pill-active *,
     .arti-nav-pill-active svg {
       color: #FFFFFF !important;
       stroke: #FFFFFF !important;
+      transform: none;
     }
 
     .arti-nav-icon-btn {
@@ -244,19 +279,28 @@
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.10);
       color: #CBD5E1;
-      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
       flex-shrink: 0;
+    }
+
+    .arti-nav-icon-btn svg {
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .arti-nav-icon-btn:hover {
       background: rgba(255, 255, 255, 0.10);
-      border-color: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.20);
       color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .arti-nav-icon-btn:hover svg {
+      transform: rotate(15deg);
     }
 
     .arti-profile-btn {
       height: 36px;
-      padding: 0 10px 0 5px;
+      padding: 0 11px 0 5px;
       border-radius: 10px;
       display: inline-flex;
       align-items: center;
@@ -266,13 +310,14 @@
       color: #F4F4F5;
       font-size: 13px;
       font-weight: 600;
-      transition: background-color 140ms ease, border-color 140ms ease;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
       flex-shrink: 0;
     }
 
     .arti-profile-btn:hover {
       background: rgba(255, 255, 255, 0.10);
-      border-color: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.20);
+      transform: translateY(-1px);
     }
 
     .arti-avatar {
@@ -650,17 +695,22 @@
       color: #475569 !important;
     }
 
+    html.theme-light .arti-nav-pill::after {
+      background: #1769AA;
+    }
+
     html.theme-light .arti-nav-pill svg {
       color: #64748B !important;
     }
 
     html.theme-light .arti-nav-pill:hover {
-      background: #F1F5F9;
+      background: #F1F6FC;
+      border-color: #DCE8F6;
       color: #0F172A !important;
     }
 
     html.theme-light .arti-nav-pill:hover svg {
-      color: #334155 !important;
+      color: #1769AA !important;
     }
 
     html.theme-light .arti-nav-pill-active,
@@ -669,6 +719,11 @@
       border-color: #C5DCF5 !important;
       color: #1769AA !important;
       font-weight: 600;
+    }
+
+    html.theme-light .arti-nav-pill-active::after,
+    html.theme-light .arti-nav-pill-active:hover::after {
+      background: #1769AA;
     }
 
     html.theme-light .arti-nav-pill-active *,
