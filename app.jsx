@@ -2233,12 +2233,6 @@ const { useState, useEffect, useMemo } = React;
                           strokeDasharray={circumference}
                           strokeDashoffset={dashOffset}
                           className="transition-all duration-500 ease-out"
-                          style={{
-                            filter:
-                              activeItem.value > 0
-                                ? `drop-shadow(0 0 8px ${activeItem.tone.bright})`
-                                : "none",
-                          }}
                         />
                       </svg>
                       <div className="absolute flex flex-col items-center text-center">
