@@ -2213,7 +2213,7 @@ const { useState, useEffect, useMemo } = React;
                   {/* Dairəvi SVG progress halqası */}
                   <div className="my-5 flex items-center justify-center">
                     <div className="relative flex items-center justify-center">
-                      <svg width={ringSize} height={ringSize} className="-rotate-90">
+                      <svg width={ringSize} height={ringSize} className="-rotate-90 overflow-visible">
                         <circle
                           cx={ringSize / 2}
                           cy={ringSize / 2}
