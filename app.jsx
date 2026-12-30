@@ -4165,7 +4165,7 @@ const { useState, useEffect, useMemo } = React;
 
                       {/* CONCAVE CENTER CHANNEL: Visible on Tablet (md+) & Desktop */}
                       <div className="hidden md:flex arti-concave-center">
-                        <nav className="flex flex-1 items-center justify-center gap-0.5 lg:gap-1.5 xl:gap-2.5 min-w-0 overflow-x-auto no-scrollbar">
+                        <nav className="flex flex-1 items-center justify-evenly gap-1 lg:gap-2 min-w-0 overflow-x-auto no-scrollbar px-1">
                           {isRts ? (
                             <button
                               onClick={() => setTab("center")}
@@ -4219,11 +4219,13 @@ const { useState, useEffect, useMemo } = React;
                           )}
                         </nav>
 
+                        <span className="arti-menu-sep !mr-2" aria-hidden="true" />
+
                         {/* Light / Dark Mode Toggle inside Concave Center Right */}
                         <button
                           type="button"
                           onClick={toggleTheme}
-                          className="arti-nav-icon-btn ml-1.5 lg:ml-2 mr-0.5"
+                          className="arti-nav-icon-btn mr-0.5"
                           title={lightMode ? "Qaranlıq rejimə keç" : "İşıqlı rejimə keç"}
                         >
                           <Icon name={lightMode ? "sun" : "moon"} size={15} />
