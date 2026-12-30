@@ -4227,8 +4227,23 @@ const { useState, useEffect, useMemo } = React;
                         </button>
                       </div>
 
-                      {/* TABLET & MOBILE TOP BRIDGE (< lg): Subtle spacer so wings sit cleanly at left & right */}
-                      <div className="flex lg:hidden flex-1" />
+                      {/* TABLET & MOBILE CONCAVE CENTER (< lg): Symmetrical Centered Active Section + Theme Toggle */}
+                      <div className="flex lg:hidden flex-1 min-w-0 items-center justify-center px-1.5">
+                        <div className="hidden sm:flex arti-concave-center !my-[6px] !mx-1 w-full max-w-[340px] justify-between items-center !px-3 h-[42px]">
+                          <span className="arti-nav-pill arti-nav-pill-active !h-[30px] !px-3 !text-xs">
+                            <Icon name={teachersModalOpen ? "users" : tab === "new" ? "plus" : tab === "list" ? "folder" : "home"} size={13} />
+                            <span>{teachersModalOpen ? "Müəllimlər" : tab === "new" ? "Yeni Dərs Dinləmə" : tab === "list" ? `Arxiv (${visibleObservations.length})` : isRts ? "Rayon İcmalı" : "Analitika"}</span>
+                          </span>
+                          <button
+                            type="button"
+                            onClick={toggleTheme}
+                            className="arti-nav-icon-btn !w-8 !h-8"
+                            title={lightMode ? "Qaranlıq rejimə keç" : "İşıqlı rejimə keç"}
+                          >
+                            <Icon name={lightMode ? "sun" : "moon"} size={14} />
+                          </button>
+                        </div>
+                      </div>
 
                       {/* RIGHT CONVEX WING: Exact Mirrored Fixed-Angle S-Curve Cap + Solid Gradient Body */}
                       <div className="arti-profile-wing">
@@ -4243,15 +4258,6 @@ const { useState, useEffect, useMemo } = React;
                           <path d="M1,0 C14,0 14,68 27,68" fill="none" stroke="rgba(125,211,252,0.70)" strokeWidth="1.8" />
                         </svg>
                         <div className="arti-profile-wing-body">
-                          {/* Theme Toggle inside Right Wing on Mobile & Tablet (< lg) */}
-                          <button
-                            type="button"
-                            onClick={toggleTheme}
-                            className="lg:hidden relative z-10 arti-wing-icon-btn"
-                            title={lightMode ? "Qaranlıq rejimə keç" : "İşıqlı rejimə keç"}
-                          >
-                            <Icon name={lightMode ? "sun" : "moon"} size={15} />
-                          </button>
 
                         {/* User Profile Dropdown */}
                         <div className="relative z-10 shrink-0">
@@ -4361,62 +4367,85 @@ const { useState, useEffect, useMemo } = React;
                           )}
                         </div>
 
+                        {/* Mobile & Tablet Menu Button (< lg) */}
+                        <button
+                          type="button"
+                          onClick={() => { setMobileNavOpen((v) => !v); setUserMenuOpen(false); }}
+                          className="lg:hidden relative z-10 arti-wing-icon-btn"
+                          title="Menyu"
+                          aria-label="Menyu"
+                        >
+                          <Icon name={mobileNavOpen ? "x" : "menu"} size={16} />
+                        </button>
                         </div>
                       </div>
                     </div>
 
-                    {/* MOBILE & TABLET ALWAYS-VISIBLE STANDARD CONCAVE NAV BAR (< lg) */}
-                    <div className="lg:hidden px-2 pb-2 pt-1">
-                      <nav className={`arti-concave-center grid ${isRts ? "grid-cols-2" : "grid-cols-4"} gap-1 w-full`}>
-                        {isRts ? (
-                          <button
-                            type="button"
-                            onClick={() => setTab("center")}
-                            className={`arti-mobile-nav-btn ${tab === "center" && !teachersModalOpen ? "arti-mobile-nav-btn-active" : ""}`}
-                          >
-                            <Icon name="home" size={14} />
-                            <span>Rayon İcmalı</span>
-                          </button>
-                        ) : (
-                          <>
+                    {/* MOBILE & TABLET DROPDOWN MENU (< lg) */}
+                    {mobileNavOpen && (
+                      <>
+                        <div className="fixed inset-0 z-30 lg:hidden" onMouseDown={() => setMobileNavOpen(false)} />
+                        <div className="m3-menu lg:hidden absolute left-0 right-0 mt-2 z-50 p-3 space-y-2">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                            {isRts ? (
+                              <button
+                                onClick={() => { setTab("center"); setMobileNavOpen(false); }}
+                                className={`m3-menu-item ${tab === "center" && !teachersModalOpen ? "m3-menu-item-active" : ""}`}
+                              >
+                                <span className="flex items-center gap-2.5"><Icon name="home" size={15} /><span>Rayon İcmalı</span></span>
+                              </button>
+                            ) : (
+                              <>
+                                <button
+                                  onClick={() => { setTab("overview"); setMobileNavOpen(false); }}
+                                  className={`m3-menu-item ${tab === "overview" && !teachersModalOpen ? "m3-menu-item-active" : ""}`}
+                                >
+                                  <span className="flex items-center gap-2.5"><Icon name="home" size={15} /><span>Analitika</span></span>
+                                </button>
+                                <button
+                                  onClick={() => { resetForm(); setTab("new"); setMobileNavOpen(false); }}
+                                  className={`m3-menu-item ${tab === "new" && !teachersModalOpen ? "m3-menu-item-active" : ""}`}
+                                >
+                                  <span className="flex items-center gap-2.5"><Icon name="plus" size={15} /><span>Yeni Dərs Dinləmə</span></span>
+                                </button>
+                              </>
+                            )}
+                            <button
+                              onClick={() => { setTab("list"); setMobileNavOpen(false); }}
+                              className={`m3-menu-item ${tab === "list" && !teachersModalOpen ? "m3-menu-item-active" : ""}`}
+                            >
+                              <span className="flex items-center gap-2.5"><Icon name="folder" size={15} /><span>Arxiv</span></span>
+                              <span className="gd-mono text-xs opacity-75">({visibleObservations.length})</span>
+                            </button>
+                            {!isRts && (
+                              <button
+                                type="button"
+                                onClick={() => { setTeachersModalOpen(true); setMobileNavOpen(false); }}
+                                className={`m3-menu-item ${teachersModalOpen ? "m3-menu-item-active" : ""}`}
+                              >
+                                <span className="flex items-center gap-2.5"><Icon name="users" size={15} /><span>Müəllimlər</span></span>
+                                <span className="gd-mono text-xs opacity-75">({mySchoolTeachers.length})</span>
+                              </button>
+                            )}
+                          </div>
+                          <div className="border-t border-[#282828] pt-2">
                             <button
                               type="button"
-                              onClick={() => setTab("overview")}
-                              className={`arti-mobile-nav-btn ${tab === "overview" && !teachersModalOpen ? "arti-mobile-nav-btn-active" : ""}`}
+                              onClick={() => toggleTheme()}
+                              className="m3-menu-item"
                             >
-                              <Icon name="home" size={13} className="hidden min-[400px]:inline shrink-0" />
-                              <span className="truncate">Analitika</span>
+                              <span className="flex items-center gap-2.5">
+                                <Icon name={lightMode ? "sun" : "moon"} size={15} className="text-[#1E82FF]" />
+                                <span className="text-[13px] font-medium">{lightMode ? "Qaranlıq rejimə keç" : "İşıqlı rejimə keç"}</span>
+                              </span>
+                              <span className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${lightMode ? "bg-[#1E82FF]" : "bg-[#334155]"}`}>
+                                <span className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform ${lightMode ? "translate-x-[18px]" : "translate-x-[3px]"}`} />
+                              </span>
                             </button>
-                            <button
-                              type="button"
-                              onClick={() => { resetForm(); setTab("new"); }}
-                              className={`arti-mobile-nav-btn ${tab === "new" && !teachersModalOpen ? "arti-mobile-nav-btn-active" : ""}`}
-                            >
-                              <Icon name="plus" size={13} className="hidden min-[400px]:inline shrink-0" />
-                              <span className="truncate">Yeni Dərs</span>
-                            </button>
-                          </>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => setTab("list")}
-                          className={`arti-mobile-nav-btn ${tab === "list" && !teachersModalOpen ? "arti-mobile-nav-btn-active" : ""}`}
-                        >
-                          <Icon name="folder" size={13} className="hidden min-[400px]:inline shrink-0" />
-                          <span className="truncate">Arxiv ({visibleObservations.length})</span>
-                        </button>
-                        {!isRts && (
-                          <button
-                            type="button"
-                            onClick={() => setTeachersModalOpen(true)}
-                            className={`arti-mobile-nav-btn ${teachersModalOpen ? "arti-mobile-nav-btn-active" : ""}`}
-                          >
-                            <Icon name="users" size={13} className="hidden min-[400px]:inline shrink-0" />
-                            <span className="truncate">Müəllimlər</span>
-                          </button>
-                        )}
-                      </nav>
-                    </div>
+                          </div>
+                        </div>
+                      </>
+                    )}
                   </header>
                 </div>
 
