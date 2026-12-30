@@ -4132,39 +4132,34 @@ const { useState, useEffect, useMemo } = React;
                 {/* ARTİ MONITORING — 3D CONCAVE–CONVEX FUTURISTIC HEADER */}
                 <div className="sticky top-2.5 sm:top-3 z-50 px-2.5 sm:px-5 pt-2.5 sm:pt-3">
                   <header className="arti-navbar max-w-[1440px] mx-auto relative">
-                    <div className="flex items-stretch justify-between min-h-[52px] md:min-h-[60px] lg:min-h-[66px]">
-                      {/* LEFT CONVEX WING: Raised 3D Sculpted Royal-Navy to Electric-Blue Wing */}
+                    <div className="flex items-stretch justify-between min-h-[54px] sm:min-h-[60px] lg:min-h-[66px]">
+                      {/* LEFT CONVEX WING: Fixed-Angle Symmetric S-Curve Cap + Solid Gradient Body */}
                       <div className="arti-brand-wing">
-                        <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 280 72" preserveAspectRatio="none" aria-hidden="true">
+                        <div className="arti-brand-wing-body">
+                          <img
+                            src="/logo.png"
+                            alt="Babək RTŞ • ARTİ Monitoring"
+                            className="h-8 sm:h-9 lg:h-11 w-auto object-contain shrink-0 drop-shadow-[0_3px_10px_rgba(0,0,0,0.40)]"
+                          />
+                          <div className="min-w-0">
+                            <div className="arti-brand-title truncate">Babək RTŞ</div>
+                            <div className="arti-brand-sub truncate">{isRts ? "ARTİ Monitoring • Admin" : "ARTİ Monitoring"}</div>
+                          </div>
+                        </div>
+                        <svg className="w-[22px] sm:w-[28px] h-full -ml-[1px] shrink-0 pointer-events-none" viewBox="0 0 28 68" preserveAspectRatio="none" aria-hidden="true">
                           <defs>
-                            <linearGradient id="artiBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                              <stop offset="0%" stopColor="#041545" />
-                              <stop offset="52%" stopColor="#0B39A2" />
+                            <linearGradient id="artiLeftCapGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                              <stop offset="0%" stopColor="#0B39A2" />
                               <stop offset="100%" stopColor="#186DF7" />
                             </linearGradient>
-                            <linearGradient id="artiBrandGloss" x1="0%" y1="0%" x2="0%" y2="100%">
-                              <stop offset="0%" stopColor="#BAE6FD" stopOpacity="0.34" />
-                              <stop offset="42%" stopColor="#FFFFFF" stopOpacity="0" />
-                              <stop offset="100%" stopColor="#020B26" stopOpacity="0.38" />
-                            </linearGradient>
                           </defs>
-                          <path d="M0,0 L276,0 C248,0 242,72 214,72 L0,72 Z" fill="url(#artiBrandGrad)" />
-                          <path d="M0,0 L276,0 C248,0 242,72 214,72 L0,72 Z" fill="url(#artiBrandGloss)" />
-                          <path d="M276,0 C248,0 242,72 214,72" fill="none" stroke="rgba(125,211,252,0.65)" strokeWidth="2" />
+                          <path d="M0,0 L28,0 C14,0 14,68 0,68 Z" fill="url(#artiLeftCapGrad)" />
+                          <path d="M27,0 C14,0 14,68 1,68" fill="none" stroke="rgba(125,211,252,0.70)" strokeWidth="1.8" />
                         </svg>
-                        <img
-                          src="/logo.png"
-                          alt="Babək RTŞ • ARTİ Monitoring"
-                          className="h-8 md:h-9 lg:h-11 w-auto object-contain shrink-0 relative z-10 drop-shadow-[0_3px_10px_rgba(0,0,0,0.40)]"
-                        />
-                        <div className="pr-1.5 sm:pr-2 relative z-10 min-w-0">
-                          <div className="arti-brand-title truncate">Babək RTŞ</div>
-                          <div className="arti-brand-sub truncate">{isRts ? "ARTİ Monitoring • Admin" : "ARTİ Monitoring"}</div>
-                        </div>
                       </div>
 
-                      {/* CONCAVE CENTER CHANNEL: Visible on Tablet (md+) & Desktop */}
-                      <div className="hidden md:flex arti-concave-center">
+                      {/* CONCAVE CENTER CHANNEL (Desktop lg+) */}
+                      <div className="hidden lg:flex arti-concave-center">
                         <nav className="flex flex-1 items-center justify-evenly gap-1 lg:gap-2 min-w-0 overflow-x-auto no-scrollbar px-1">
                           {isRts ? (
                             <button
@@ -4232,34 +4227,37 @@ const { useState, useEffect, useMemo } = React;
                         </button>
                       </div>
 
-                      {/* MOBILE CONCAVE BRIDGE (< md): Compact recessed spacer with subtle active tab label on >= 430px */}
-                      <div className="flex md:hidden flex-1 min-w-[8px] items-center justify-center px-1">
-                        <span className="hidden min-[440px]:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#1E82FF]/20 text-[#93C5FD] border border-[#38BDF8]/30 truncate max-w-[130px]">
-                          {teachersModalOpen ? "Müəllimlər" : tab === "new" ? "Yeni Dərs" : tab === "list" ? "Arxiv" : isRts ? "Rayon İcmalı" : "Analitika"}
-                        </span>
+                      {/* TABLET & MOBILE CONCAVE CENTER (< lg): Symmetrical Centered Active Section + Theme Toggle */}
+                      <div className="flex lg:hidden flex-1 min-w-0 items-center justify-center px-1.5">
+                        <div className="hidden sm:flex arti-concave-center !my-[6px] !mx-1 w-full max-w-[340px] justify-between items-center !px-3 h-[42px]">
+                          <span className="arti-nav-pill arti-nav-pill-active !h-[30px] !px-3 !text-xs">
+                            <Icon name={teachersModalOpen ? "users" : tab === "new" ? "plus" : tab === "list" ? "folder" : "home"} size={13} />
+                            <span>{teachersModalOpen ? "Müəllimlər" : tab === "new" ? "Yeni Dərs Dinləmə" : tab === "list" ? `Arxiv (${visibleObservations.length})` : isRts ? "Rayon İcmalı" : "Analitika"}</span>
+                          </span>
+                          <button
+                            type="button"
+                            onClick={toggleTheme}
+                            className="arti-nav-icon-btn !w-8 !h-8"
+                            title={lightMode ? "Qaranlıq rejimə keç" : "İşıqlı rejimə keç"}
+                          >
+                            <Icon name={lightMode ? "sun" : "moon"} size={14} />
+                          </button>
+                        </div>
                       </div>
 
-                      {/* RIGHT CONVEX WING: Raised 3D Mirrored Profile Wing */}
+                      {/* RIGHT CONVEX WING: Exact Mirrored Fixed-Angle S-Curve Cap + Solid Gradient Body */}
                       <div className="arti-profile-wing">
-                        <div className="arti-profile-wing-bg">
-                          <svg className="w-full h-full" viewBox="0 0 260 72" preserveAspectRatio="none" aria-hidden="true">
-                            <defs>
-                              <linearGradient id="artiProfileGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stopColor="#186DF7" />
-                                <stop offset="48%" stopColor="#0B39A2" />
-                                <stop offset="100%" stopColor="#041545" />
-                              </linearGradient>
-                              <linearGradient id="artiProfileGloss" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stopColor="#BAE6FD" stopOpacity="0.34" />
-                                <stop offset="42%" stopColor="#FFFFFF" stopOpacity="0" />
-                                <stop offset="100%" stopColor="#020B26" stopOpacity="0.38" />
-                              </linearGradient>
-                            </defs>
-                            <path d="M4,0 L260,0 L260,72 L48,72 C22,72 18,0 4,0 Z" fill="url(#artiProfileGrad)" />
-                            <path d="M4,0 L260,0 L260,72 L48,72 C22,72 18,0 4,0 Z" fill="url(#artiProfileGloss)" />
-                            <path d="M4,0 C18,0 22,72 48,72" fill="none" stroke="rgba(125,211,252,0.65)" strokeWidth="2" />
-                          </svg>
-                        </div>
+                        <svg className="w-[22px] sm:w-[28px] h-full -mr-[1px] shrink-0 pointer-events-none" viewBox="0 0 28 68" preserveAspectRatio="none" aria-hidden="true">
+                          <defs>
+                            <linearGradient id="artiRightCapGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                              <stop offset="0%" stopColor="#186DF7" />
+                              <stop offset="100%" stopColor="#0B39A2" />
+                            </linearGradient>
+                          </defs>
+                          <path d="M0,0 L28,0 L28,68 C14,68 14,0 0,0 Z" fill="url(#artiRightCapGrad)" />
+                          <path d="M1,0 C14,0 14,68 27,68" fill="none" stroke="rgba(125,211,252,0.70)" strokeWidth="1.8" />
+                        </svg>
+                        <div className="arti-profile-wing-body">
 
                         {/* User Profile Dropdown */}
                         <div className="relative z-10 shrink-0">
@@ -4369,24 +4367,25 @@ const { useState, useEffect, useMemo } = React;
                           )}
                         </div>
 
-                        {/* Mobile Menu Button (< md) */}
+                        {/* Mobile & Tablet Menu Button (< lg) */}
                         <button
                           type="button"
                           onClick={() => { setMobileNavOpen((v) => !v); setUserMenuOpen(false); }}
-                          className="md:hidden relative z-10 arti-wing-icon-btn"
+                          className="lg:hidden relative z-10 arti-wing-icon-btn"
                           title="Menyu"
                           aria-label="Menyu"
                         >
                           <Icon name={mobileNavOpen ? "x" : "menu"} size={16} />
                         </button>
+                        </div>
                       </div>
                     </div>
 
-                    {/* MOBILE DROPDOWN MENU (< md) */}
+                    {/* MOBILE & TABLET DROPDOWN MENU (< lg) */}
                     {mobileNavOpen && (
                       <>
-                        <div className="fixed inset-0 z-30 md:hidden" onMouseDown={() => setMobileNavOpen(false)} />
-                        <div className="m3-menu md:hidden absolute left-0 right-0 mt-2 z-50 p-3 space-y-2">
+                        <div className="fixed inset-0 z-30 lg:hidden" onMouseDown={() => setMobileNavOpen(false)} />
+                        <div className="m3-menu lg:hidden absolute left-0 right-0 mt-2 z-50 p-3 space-y-2">
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                             {isRts ? (
                               <button
