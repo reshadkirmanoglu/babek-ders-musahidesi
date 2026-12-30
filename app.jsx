@@ -4128,11 +4128,11 @@ const { useState, useEffect, useMemo } = React;
               <div className="flex-1 pb-12 min-w-0">
                 {/* ARTİ MONITORING — SYMMETRIC DUAL-WING FUTURISTIC NAVBAR */}
                 <div className="sticky top-3 z-50 px-3 sm:px-6 pt-3">
-                  <header className="arti-navbar max-w-[1440px] mx-auto relative">
-                    <div className="flex items-stretch justify-between min-h-[54px] sm:min-h-[64px]">
+                  <header className="arti-navbar max-w-[1520px] mx-auto relative">
+                    <div className="flex items-stretch justify-between min-h-[60px] sm:min-h-[76px]">
                       {/* LEFT WING: Deep Royal-Navy to Electric-Blue S-Curved Brand Wing */}
                       <div className="arti-brand-wing">
-                        <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 280 68" preserveAspectRatio="none" aria-hidden="true">
+                        <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 280 76" preserveAspectRatio="none" aria-hidden="true">
                           <defs>
                             <linearGradient id="artiBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                               <stop offset="0%" stopColor="#051748" />
@@ -4140,13 +4140,13 @@ const { useState, useEffect, useMemo } = React;
                               <stop offset="100%" stopColor="#1463F3" />
                             </linearGradient>
                           </defs>
-                          <path d="M0,0 L276,0 C250,0 244,68 216,68 L0,68 Z" fill="url(#artiBrandGrad)" />
-                          <path d="M276,0 C250,0 244,68 216,68" fill="none" stroke="rgba(125,211,252,0.45)" strokeWidth="1.5" />
+                          <path d="M0,0 L276,0 C250,0 244,76 216,76 L0,76 Z" fill="url(#artiBrandGrad)" />
+                          <path d="M276,0 C250,0 244,76 216,76" fill="none" stroke="rgba(125,211,252,0.45)" strokeWidth="1.5" />
                         </svg>
                         <img
                           src="/logo.png"
                           alt="Babək RTŞ • ARTİ Monitoring"
-                          className="h-9 sm:h-11 w-auto object-contain shrink-0 relative z-10 drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]"
+                          className="h-11 sm:h-14 w-auto object-contain shrink-0 relative z-10 drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]"
                         />
                         <div className="pr-2 relative z-10">
                           <div className="arti-brand-title">Babək RTŞ</div>
@@ -4155,13 +4155,13 @@ const { useState, useEffect, useMemo } = React;
                       </div>
 
                       {/* CENTER BAR: Navigation Pills with Subtle Hairline Dividers */}
-                      <nav className="hidden lg:flex flex-1 items-center justify-start gap-1 pl-1.5 xl:pl-3 pr-2 min-w-0 overflow-x-auto no-scrollbar">
+                      <nav className="hidden lg:flex flex-1 items-center justify-start gap-1.5 pl-2 xl:pl-4 pr-2 min-w-0 overflow-x-auto no-scrollbar">
                         {isRts ? (
                           <button
                             onClick={() => setTab("center")}
                             className={`arti-nav-pill ${tab === "center" && !teachersModalOpen ? "arti-nav-pill-active" : ""}`}
                           >
-                            <Icon name="home" size={15} />
+                            <Icon name="home" size={17} />
                             <span>Rayon İcmalı</span>
                           </button>
                         ) : (
@@ -4170,7 +4170,7 @@ const { useState, useEffect, useMemo } = React;
                               onClick={() => setTab("overview")}
                               className={`arti-nav-pill ${tab === "overview" && !teachersModalOpen ? "arti-nav-pill-active" : ""}`}
                             >
-                              <Icon name="home" size={15} />
+                              <Icon name="home" size={17} />
                               <span>Analitika</span>
                             </button>
                             <span className="arti-menu-sep" aria-hidden="true" />
@@ -4178,7 +4178,7 @@ const { useState, useEffect, useMemo } = React;
                               onClick={() => { resetForm(); setTab("new"); }}
                               className={`arti-nav-pill ${tab === "new" && !teachersModalOpen ? "arti-nav-pill-active" : ""}`}
                             >
-                              <Icon name="plus" size={15} />
+                              <Icon name="plus" size={17} />
                               <span>Yeni Dərs Dinləmə</span>
                             </button>
                           </>
@@ -4188,9 +4188,9 @@ const { useState, useEffect, useMemo } = React;
                           onClick={() => setTab("list")}
                           className={`arti-nav-pill ${tab === "list" && !teachersModalOpen ? "arti-nav-pill-active" : ""}`}
                         >
-                          <Icon name="folder" size={15} />
+                          <Icon name="folder" size={17} />
                           <span>Arxiv</span>
-                          <span className="gd-mono text-[11px] opacity-80">({visibleObservations.length})</span>
+                          <span className="gd-mono text-[12px] opacity-80">({visibleObservations.length})</span>
                         </button>
                         {!isRts && (
                           <>
@@ -4201,19 +4201,19 @@ const { useState, useEffect, useMemo } = React;
                               className={`arti-nav-pill ${teachersModalOpen ? "arti-nav-pill-active" : ""}`}
                               title="Məktəbin müəllim siyahısı (Excel yüklə)"
                             >
-                              <Icon name="users" size={15} />
+                              <Icon name="users" size={17} />
                               <span>Müəllimlər</span>
-                              <span className="gd-mono text-[11px] opacity-80">({mySchoolTeachers.length})</span>
+                              <span className="gd-mono text-[12px] opacity-80">({mySchoolTeachers.length})</span>
                             </button>
                           </>
                         )}
                       </nav>
 
                       {/* CENTER-RIGHT UTILITIES: Search Pill + Golden Sun / Moon Theme Pill */}
-                      <div className="flex items-center gap-2 pr-1 sm:pr-2 py-2 shrink-0 ml-auto lg:ml-0">
-                        <div className={`hidden md:block relative ${isRts ? "w-44 lg:w-60 xl:w-68" : "w-32 lg:w-36 xl:w-44 2xl:w-48"}`}>
-                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#1E6CEB] pointer-events-none">
-                            <Icon name="search" size={14} />
+                      <div className="flex items-center gap-2.5 pr-1.5 sm:pr-2.5 py-2 shrink-0 ml-auto lg:ml-0">
+                        <div className={`hidden md:block relative ${isRts ? "w-48 lg:w-64 xl:w-72" : "w-36 lg:w-40 xl:w-48 2xl:w-56"}`}>
+                          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#1E6CEB] pointer-events-none">
+                            <Icon name="search" size={16} />
                           </span>
                           <input
                             type="text"
@@ -4226,9 +4226,9 @@ const { useState, useEffect, useMemo } = React;
                             <button
                               type="button"
                               onClick={() => setGlobalSearch("")}
-                              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#1E6CEB] hover:text-[#0F2B6D]"
+                              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#1E6CEB] hover:text-[#0F2B6D]"
                             >
-                              <Icon name="x" size={13} />
+                              <Icon name="x" size={14} />
                             </button>
                           )}
                         </div>
@@ -4240,14 +4240,14 @@ const { useState, useEffect, useMemo } = React;
                           className="arti-nav-icon-btn"
                           title={lightMode ? "Qaranlıq rejimə keç" : "İşıqlı rejimə keç"}
                         >
-                          <Icon name={lightMode ? "sun" : "moon"} size={16} />
+                          <Icon name={lightMode ? "sun" : "moon"} size={18} />
                         </button>
                       </div>
 
                       {/* RIGHT WING: Symmetric Mirrored Deep-Blue S-Curved Profile Wing */}
                       <div className="arti-profile-wing">
                         <div className="absolute inset-0 overflow-hidden rounded-r-full pointer-events-none">
-                          <svg className="w-full h-full" viewBox="0 0 260 68" preserveAspectRatio="none" aria-hidden="true">
+                          <svg className="w-full h-full" viewBox="0 0 260 76" preserveAspectRatio="none" aria-hidden="true">
                             <defs>
                               <linearGradient id="artiProfileGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                                 <stop offset="0%" stopColor="#1463F3" />
@@ -4255,8 +4255,8 @@ const { useState, useEffect, useMemo } = React;
                                 <stop offset="100%" stopColor="#051748" />
                               </linearGradient>
                             </defs>
-                            <path d="M4,0 L260,0 L260,68 L48,68 C22,68 18,0 4,0 Z" fill="url(#artiProfileGrad)" />
-                            <path d="M4,0 C18,0 22,68 48,68" fill="none" stroke="rgba(125,211,252,0.45)" strokeWidth="1.5" />
+                            <path d="M4,0 L260,0 L260,76 L48,76 C22,76 18,0 4,0 Z" fill="url(#artiProfileGrad)" />
+                            <path d="M4,0 C18,0 22,76 48,76" fill="none" stroke="rgba(125,211,252,0.45)" strokeWidth="1.5" />
                           </svg>
                         </div>
 
