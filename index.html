@@ -184,21 +184,10 @@
       align-items: center;
       gap: 10px;
       padding: 8px 38px 8px 18px;
-      margin: -3px 0 -3px -1px;
       border-radius: 9999px 0 0 9999px;
       overflow: hidden;
       flex-shrink: 0;
-      filter: drop-shadow(4px 6px 12px rgba(4, 18, 56, 0.55));
-    }
-
-    .arti-brand-wing::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 9999px 0 0 9999px;
-      background: linear-gradient(180deg, rgba(186, 230, 253, 0.28) 0%, rgba(255, 255, 255, 0) 42%, rgba(3, 12, 40, 0.35) 100%);
-      box-shadow: inset 0 2px 3px rgba(186, 230, 253, 0.55), inset 0 -2px 5px rgba(3, 12, 40, 0.5);
-      pointer-events: none;
+      filter: drop-shadow(3px 4px 10px rgba(4, 18, 56, 0.48));
     }
 
     .arti-profile-wing {
@@ -207,10 +196,9 @@
       align-items: center;
       gap: 8px;
       padding: 8px 14px 8px 36px;
-      margin: -3px -1px -3px 0;
       border-radius: 0 9999px 9999px 0;
       flex-shrink: 0;
-      filter: drop-shadow(-4px 6px 12px rgba(4, 18, 56, 0.55));
+      filter: drop-shadow(-3px 4px 10px rgba(4, 18, 56, 0.48));
     }
 
     .arti-profile-wing-bg {
@@ -218,16 +206,6 @@
       inset: 0;
       overflow: hidden;
       border-radius: 0 9999px 9999px 0;
-      pointer-events: none;
-    }
-
-    .arti-profile-wing-bg::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 0 9999px 9999px 0;
-      background: linear-gradient(180deg, rgba(186, 230, 253, 0.28) 0%, rgba(255, 255, 255, 0) 42%, rgba(3, 12, 40, 0.35) 100%);
-      box-shadow: inset 0 2px 3px rgba(186, 230, 253, 0.55), inset 0 -2px 5px rgba(3, 12, 40, 0.5);
       pointer-events: none;
     }
 
@@ -1135,23 +1113,16 @@
       .arti-brand-wing {
         padding: 6px 26px 6px 12px;
         gap: 8px;
-        margin: -2px 0 -2px -1px;
-        border-radius: 20px 0 0 20px;
-      }
-
-      .arti-brand-wing::after {
         border-radius: 20px 0 0 20px;
       }
 
       .arti-profile-wing {
         padding: 6px 10px 6px 22px;
         gap: 6px;
-        margin: -2px -1px -2px 0;
         border-radius: 0 20px 20px 0;
       }
 
-      .arti-profile-wing-bg,
-      .arti-profile-wing-bg::after {
+      .arti-profile-wing-bg {
         border-radius: 0 20px 20px 0;
       }
 
@@ -1236,7 +1207,7 @@
       <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">Yüklənir...</div>
     </div>
   </div>
-  <script src="/app.js?v=2.7.8"></script>
+  <script src="/app.js?v=2.7.9"></script>
 </body>
 
 </html>
