@@ -1,4 +1,4 @@
-const { useState, useEffect, useMemo } = React;
+const { useState, useEffect, useMemo, useRef } = React;
 
     // =========================================================================
     // SUPABASE KONFİQURASİYASI
@@ -2407,7 +2407,7 @@ const { useState, useEffect, useMemo } = React;
       const [hoveredGradeNum, setHoveredGradeNum] = useState(null);
       const [selectedTeacher, setSelectedTeacher] = useState(null);
       const [sessionLoading, setSessionLoading] = useState(() => isSupabaseConfigured());
-      const APP_VERSION = "2.7.0";
+      const APP_VERSION = "2.9.3";
       const [installPrompt, setInstallPrompt] = useState(null);
       const [updateAvailable, setUpdateAvailable] = useState(false);
       const [updatingApp, setUpdatingApp] = useState(false);
