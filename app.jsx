@@ -2334,12 +2334,49 @@ const { useState, useEffect, useMemo } = React;
       const [mobileNavOpen, setMobileNavOpen] = useState(false);
       const [headerInfoModal, setHeaderInfoModal] = useState(null);
       const [isFullscreen, setIsFullscreen] = useState(false);
+      const userExitedFsRef = useRef(false);
 
       useEffect(() => {
-        const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement || document.webkitFullscreenElement));
+        const enterFs = () => {
+          if (userExitedFsRef.current) return;
+          if (document.fullscreenElement || document.webkitFullscreenElement) return;
+          const el = document.documentElement;
+          try {
+            if (el.requestFullscreen) {
+              const p = el.requestFullscreen();
+              if (p && typeof p.catch === "function") p.catch(() => {});
+            } else if (el.webkitRequestFullscreen) {
+              el.webkitRequestFullscreen();
+            }
+          } catch (_) {}
+        };
+
+        // Try immediately on load (succeeds in PWA / kiosk / trusted contexts)
+        enterFs();
+
+        // Fallback for standard browsers that require 1st user gesture
+        const onFirstGesture = () => {
+          if (!userExitedFsRef.current && !(document.fullscreenElement || document.webkitFullscreenElement)) {
+            enterFs();
+          }
+          window.removeEventListener("pointerdown", onFirstGesture, true);
+          window.removeEventListener("keydown", onFirstGesture, true);
+        };
+        window.addEventListener("pointerdown", onFirstGesture, true);
+        window.addEventListener("keydown", onFirstGesture, true);
+
+        const onFsChange = () => {
+          const active = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+          setIsFullscreen(active);
+          if (!active) {
+            userExitedFsRef.current = true;
+          }
+        };
         document.addEventListener("fullscreenchange", onFsChange);
         document.addEventListener("webkitfullscreenchange", onFsChange);
         return () => {
+          window.removeEventListener("pointerdown", onFirstGesture, true);
+          window.removeEventListener("keydown", onFirstGesture, true);
           document.removeEventListener("fullscreenchange", onFsChange);
           document.removeEventListener("webkitfullscreenchange", onFsChange);
         };
@@ -2349,9 +2386,11 @@ const { useState, useEffect, useMemo } = React;
         const doc = document;
         const el = doc.documentElement;
         if (doc.fullscreenElement || doc.webkitFullscreenElement) {
+          userExitedFsRef.current = true;
           if (doc.exitFullscreen) doc.exitFullscreen().catch(() => {});
           else if (doc.webkitExitFullscreen) doc.webkitExitFullscreen();
         } else {
+          userExitedFsRef.current = false;
           if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
           else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
         }
