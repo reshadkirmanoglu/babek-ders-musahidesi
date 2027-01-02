@@ -766,6 +766,10 @@ const { useState, useEffect, useMemo } = React;
           return <svg {...p}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>;
         case "info":
           return <svg {...p}><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>;
+        case "maximize":
+          return <svg {...p}><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>;
+        case "minimize":
+          return <svg {...p}><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" y1="10" x2="21" y2="3" /><line x1="3" y1="21" x2="10" y2="14" /></svg>;
         case "plus":
           return <svg {...p}><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>;
         case "folder":
@@ -1503,7 +1507,7 @@ const { useState, useEffect, useMemo } = React;
 
     function SiteFooter({ compact = false }) {
       return (
-        <footer className={`w-full text-center ${compact ? "pt-3 mt-2 border-t border-white/10" : "max-w-[1440px] mx-auto px-4 sm:px-8 mt-10 pt-5 pb-4 border-t border-white/10"}`}>
+        <footer className={`w-full text-center ${compact ? "pt-3 mt-2 border-t border-white/10" : "w-full px-4 sm:px-6 lg:px-8 mt-10 pt-5 pb-4 border-t border-white/10"}`}>
           <div className="space-y-0.5 text-[11px] leading-relaxed text-[#8E8E93]">
             <div className="font-bold text-white/80">Layihənin müəllifi və dizayneri</div>
             <div className="font-semibold text-white">Rüstəmli Rəşad Kirman oğlu</div>
@@ -2329,6 +2333,29 @@ const { useState, useEffect, useMemo } = React;
       const [userMenuOpen, setUserMenuOpen] = useState(false);
       const [mobileNavOpen, setMobileNavOpen] = useState(false);
       const [headerInfoModal, setHeaderInfoModal] = useState(null);
+      const [isFullscreen, setIsFullscreen] = useState(false);
+
+      useEffect(() => {
+        const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement || document.webkitFullscreenElement));
+        document.addEventListener("fullscreenchange", onFsChange);
+        document.addEventListener("webkitfullscreenchange", onFsChange);
+        return () => {
+          document.removeEventListener("fullscreenchange", onFsChange);
+          document.removeEventListener("webkitfullscreenchange", onFsChange);
+        };
+      }, []);
+
+      const toggleFullscreen = () => {
+        const doc = document;
+        const el = doc.documentElement;
+        if (doc.fullscreenElement || doc.webkitFullscreenElement) {
+          if (doc.exitFullscreen) doc.exitFullscreen().catch(() => {});
+          else if (doc.webkitExitFullscreen) doc.webkitExitFullscreen();
+        } else {
+          if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+          else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+        }
+      };
       const [yearMenuOpen, setYearMenuOpen] = useState(false);
       const [monthMenuOpen, setMonthMenuOpen] = useState(false);
       const [analysisTab, setAnalysisTab] = useState("teachers"); // teachers | subjects | grades
@@ -4131,7 +4158,7 @@ const { useState, useEffect, useMemo } = React;
               <div className="flex-1 pb-12 min-w-0">
                 {/* ARTİ MONITORING — CLEAN STANDARD EXECUTIVE HEADER (SCHOOL & ADMIN) */}
                 <header className="arti-navbar sticky top-0 z-50 w-full">
-                  <div className="max-w-[1440px] mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3 relative">
+                  <div className="w-full px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3 relative">
                     {/* LEFT: Logo & Brand */}
                     <div className="flex items-center gap-3 min-w-0 shrink-0">
                       <img
@@ -4195,8 +4222,18 @@ const { useState, useEffect, useMemo } = React;
                       )}
                     </nav>
 
-                    {/* RIGHT: Theme Toggle + Profile Dropdown + Mobile/Tablet Menu Button */}
+                    {/* RIGHT: Fullscreen + Theme Toggle + Profile Dropdown + Mobile/Tablet Menu Button */}
                     <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={toggleFullscreen}
+                        className="hidden sm:inline-flex arti-nav-icon-btn"
+                        title={isFullscreen ? "Tam ekrandan çıx" : "Tam ekran rejimi"}
+                        aria-label={isFullscreen ? "Tam ekrandan çıx" : "Tam ekran rejimi"}
+                      >
+                        <Icon name={isFullscreen ? "minimize" : "maximize"} size={15} />
+                      </button>
+
                       <button
                         type="button"
                         onClick={toggleTheme}
@@ -4469,7 +4506,7 @@ const { useState, useEffect, useMemo } = React;
                   </div>
                 )}
 
-                <main className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-6">
+                <main className="w-full px-3 sm:px-6 lg:px-8 pt-5">
                   {/* DASHBOARD */}
                   {((tab === "center" && isRts) || (tab === "overview" && !isRts)) && renderDashboard()}
 
